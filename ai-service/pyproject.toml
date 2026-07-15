@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contractmind-ai-service"
+version = "0.1.0"
+description = "ContractMind AI service"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi==0.115.14",
+    "pydantic-settings==2.10.1",
+    "uvicorn[standard]==0.34.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx==0.28.1",
+    "pytest==8.4.1",
+    "ruff==0.12.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+

@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: contractmind-ai-service
+Version: 0.1.0
+Summary: ContractMind AI service
+Requires-Python: <3.12,>=3.11
+Requires-Dist: fastapi==0.115.14
+Requires-Dist: pydantic-settings==2.10.1
+Requires-Dist: uvicorn[standard]==0.34.3
+Provides-Extra: dev
+Requires-Dist: httpx==0.28.1; extra == "dev"
+Requires-Dist: pytest==8.4.1; extra == "dev"
+Requires-Dist: ruff==0.12.1; extra == "dev"

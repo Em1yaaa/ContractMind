@@ -1,0 +1,20 @@
+.env
+.idea/
+.vscode/*.local.json
+*.iml
+.DS_Store
+Thumbs.db
+
+# Runtime/build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+backend/target/
+.m2/
+ai-service/.venv/
+ai-service/__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+logs/
