@@ -7,6 +7,11 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import com.contractmind.contract.exception.ContractNotFoundException;
+import com.contractmind.contract.exception.DuplicateContractFileException;
+import com.contractmind.contract.exception.InvalidFileException;
+import com.contractmind.storage.StorageException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -25,4 +30,28 @@ public class GlobalExceptionHandler {
                 .collect(Collectors.joining("；"));
         return ApiError.of("REQUEST_INVALID", message);
     }
+
+    @ExceptionHandler(InvalidFileException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    ApiError handleInvalidFile(InvalidFileException exception) {
+        return ApiError.of("FILE_INVALID", exception.getMessage());
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    @ResponseStatus(HttpStatus.PAYLOAD_TOO_LARGE)
+    ApiError handleTooLarge() { return ApiError.of("FILE_TOO_LARGE", "File must not exceed 50 MB"); }
+
+    @ExceptionHandler(ContractNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    ApiError handleNotFound() { return ApiError.of("CONTRACT_NOT_FOUND", "Contract not found"); }
+
+    @ExceptionHandler(DuplicateContractFileException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    ApiError handleDuplicate(DuplicateContractFileException exception) {
+        return ApiError.of("CONTRACT_FILE_DUPLICATE", exception.getMessage());
+    }
+
+    @ExceptionHandler(StorageException.class)
+    @ResponseStatus(HttpStatus.BAD_GATEWAY)
+    ApiError handleStorage() { return ApiError.of("STORAGE_UNAVAILABLE", "File storage is temporarily unavailable"); }
 }

@@ -15,6 +15,12 @@ const router = createRouter({
       component: DashboardView,
       meta: { requiresAuth: true },
     },
+    {
+      path: '/contracts',
+      name: 'contracts',
+      component: () => import('../views/ContractsView.vue'),
+      meta: { requiresAuth: true },
+    },
   ],
 })
 
