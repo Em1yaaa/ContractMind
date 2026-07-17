@@ -1,16 +1,18 @@
 # ContractMind
 
-当前已完成第三阶段“合同上传与 MinIO 文件存储”。启动、迁移、接口验收及学习路线见 [第三阶段文档](docs/phase-3-contract-storage.md)。
+> 当前已完成第五阶段：基于 RabbitMQ 的合同异步解析、可靠发布确认、手动 ACK、数据库幂等、TTL 重试、死信、心跳恢复、前端轮询与 ADMIN 任务管理。启动、迁移和验收见 [第五阶段文档](docs/phase-5-async-parsing.md)。尚未开发 LLM、RAG、合同分类、要素抽取或风险审核。
+
+当前已完成第四阶段“合同文档解析与文本预处理”：支持 PDFBox、POI、PaddleOCR 服务、文本清洗、分段、解析状态与前端预览。启动、迁移和验收见 [第四阶段文档](docs/phase-4-document-parsing.md)。第三阶段资料仍见 [合同上传与 MinIO 文档](docs/phase-3-contract-storage.md)。
 
 ContractMind 是一套基于大语言模型的企业合同智能审核与风险预警系统。目标流程为：合同上传 → 文档解析 → 合同类型识别 → 关键要素抽取 → 风险条款识别 → 标准条款比对 → 审核报告生成 → 用户反馈优化。
 
-当前仓库已完成第二阶段：包含基础设施、三个应用骨架、数据库用户认证、JWT 鉴权、Vue 登录页和受保护控制台，不包含合同审核业务、AI Prompt 或模型调用。
+当前仓库已完成应用骨架、登录与角色鉴权、合同上传与 MinIO 私有存储、PDF/DOCX/图片解析和文本预处理。尚未开发合同分类、要素抽取、风险审核、LLM、RAG、Milvus 检索或审核报告。
 
 ## 技术架构
 
 - 前端：Vue 3、TypeScript、Vite、Element Plus
 - 后端：Java 17、Spring Boot 3.x、Maven、MyBatis Plus、Spring Security、JWT
-- AI 服务：Python 3.11、FastAPI、LangChain、Qwen API、Embedding 模型
+- OCR 服务：Python 3.11、FastAPI、PaddleOCR（当前只负责图片 OCR）
 - 数据与中间件：MySQL 8.0、Redis 7、RabbitMQ 3、MinIO、Milvus 2、Etcd
 - 部署：Docker、Docker Compose、Nginx（应用接入阶段引入）
 

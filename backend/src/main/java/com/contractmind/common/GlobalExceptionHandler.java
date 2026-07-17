@@ -12,6 +12,7 @@ import com.contractmind.contract.exception.ContractNotFoundException;
 import com.contractmind.contract.exception.DuplicateContractFileException;
 import com.contractmind.contract.exception.InvalidFileException;
 import com.contractmind.storage.StorageException;
+import com.contractmind.parsing.exception.*;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -54,4 +55,20 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(StorageException.class)
     @ResponseStatus(HttpStatus.BAD_GATEWAY)
     ApiError handleStorage() { return ApiError.of("STORAGE_UNAVAILABLE", "File storage is temporarily unavailable"); }
+
+    @ExceptionHandler(ParseConflictException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    ApiError handleParseConflict(ParseConflictException exception) { return ApiError.of("PARSE_ALREADY_RUNNING", exception.getMessage()); }
+
+    @ExceptionHandler(ParsedContentNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    ApiError handleParsedContentMissing(ParsedContentNotFoundException exception) { return ApiError.of("PARSED_CONTENT_NOT_FOUND", exception.getMessage()); }
+
+    @ExceptionHandler(DocumentParseException.class)
+    @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
+    ApiError handleDocumentParse(DocumentParseException exception) { return ApiError.of(exception.getCode().name(), exception.getMessage()); }
+
+    @ExceptionHandler(RabbitPublishException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    ApiError handleRabbitPublish() { return ApiError.of("PARSE_QUEUE_UNAVAILABLE", "Parsing queue is temporarily unavailable; the pending task will be recovered automatically"); }
 }

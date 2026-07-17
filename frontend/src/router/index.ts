@@ -21,6 +21,12 @@ const router = createRouter({
       component: () => import('../views/ContractsView.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/admin/parse-tasks',
+      name: 'admin-parse-tasks',
+      component: () => import('../views/AdminParseTasksView.vue'),
+      meta: { requiresAuth: true, adminOnly: true },
+    },
   ],
 })
 
@@ -35,6 +41,7 @@ router.beforeEach(async (to) => {
   if (to.meta.guestOnly && auth.isAuthenticated) {
     return { name: 'dashboard' }
   }
+  if (to.meta.adminOnly && auth.user?.roleCode !== 'ADMIN') return { name: 'dashboard' }
   return true
 })
 

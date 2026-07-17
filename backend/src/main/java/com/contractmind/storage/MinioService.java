@@ -72,6 +72,15 @@ public class MinioService {
         }
     }
 
+    public InputStream openStream(String objectKey) {
+        try {
+            return minioClient.getObject(
+                    GetObjectArgs.builder().bucket(properties.bucket()).object(objectKey).build());
+        } catch (Exception exception) {
+            throw new StorageException("MinIO file stream could not be opened", exception);
+        }
+    }
+
     public void delete(String objectKey) {
         try {
             minioClient.removeObject(

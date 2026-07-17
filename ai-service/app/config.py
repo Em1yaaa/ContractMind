@@ -6,6 +6,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     app_name: str = "contractmind-ai-service"
     app_env: str = "development"
+    ocr_max_file_size: int = 50 * 1024 * 1024
+    ocr_max_pixels: int = 40_000_000
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -17,4 +19,3 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
-

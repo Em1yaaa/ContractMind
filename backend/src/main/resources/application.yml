@@ -13,6 +13,18 @@ spring:
   jackson:
     time-zone: Asia/Shanghai
     default-property-inclusion: non_null
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:contractmind}
+    password: ${RABBITMQ_PASSWORD:contractmind_rabbitmq_password}
+    virtual-host: ${RABBITMQ_VHOST:contractmind}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        default-requeue-rejected: false
 
 server:
   port: ${BACKEND_PORT:8080}
@@ -33,6 +45,18 @@ contractmind:
       secret-key: ${MINIO_SECRET_KEY:${MINIO_ROOT_PASSWORD:contractmind_minio_password}}
       bucket: ${MINIO_BUCKET:contract-files}
       presigned-expiry-seconds: ${MINIO_PRESIGNED_EXPIRY_SECONDS:600}
+  ocr:
+    base-url: ${OCR_SERVICE_BASE_URL:http://localhost:8000}
+    connect-timeout-seconds: ${OCR_CONNECT_TIMEOUT_SECONDS:5}
+    read-timeout-seconds: ${OCR_READ_TIMEOUT_SECONDS:120}
+  parsing:
+    async:
+      max-attempts: ${PARSE_RETRY_MAX_ATTEMPTS:3}
+      retry-delay-milliseconds: ${PARSE_RETRY_DELAY_MILLISECONDS:30000}
+      stuck-timeout-seconds: ${PARSE_STUCK_TIMEOUT_SECONDS:300}
+      recovery-scan-milliseconds: ${PARSE_RECOVERY_SCAN_MILLISECONDS:60000}
+      recovery-enabled: ${PARSE_RECOVERY_ENABLED:true}
+      publish-confirm-timeout-seconds: ${RABBITMQ_PUBLISH_CONFIRM_TIMEOUT_SECONDS:5}
 
 mybatis-plus:
   configuration:
@@ -45,7 +69,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,metrics
   endpoint:
     health:
       show-details: never

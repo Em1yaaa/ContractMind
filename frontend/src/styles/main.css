@@ -125,6 +125,7 @@ body {
 .contracts-content { width: min(1280px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0; }
 .page-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
 .contracts-content .el-pagination { justify-content: flex-end; margin-top: 24px; }
+.chunk-text { white-space: pre-wrap; word-break: break-word; font-family: inherit; line-height: 1.7; }
 
 .milestone-grid {
   display: grid;
