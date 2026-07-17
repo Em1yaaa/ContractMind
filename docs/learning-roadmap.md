@@ -60,7 +60,7 @@ docker compose --env-file .env up -d etcd milvus
 - REST Controller 和 Actuator health。
 - Spring Security 的过滤器链、无状态 Session、公开与受保护接口。
 
-练习：访问 `/api/health`；再创建一个临时接口，观察未认证请求为何返回 403，理解后删除临时接口。
+练习：访问 `/api/health`；再访问受保护接口，观察未认证请求返回 401、已认证但权限不足返回 403 的区别。
 
 ### 前端需要学
 
@@ -134,4 +134,3 @@ docker compose --env-file .env up -d etcd milvus
 - 10%：补文档、提交记录和演示素材。
 
 每个阶段结束保留截图、测试结果、关键决策和问题记录，这些可以直接用于比赛要求的开发过程记录、详细方案与演示材料。
-

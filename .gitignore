@@ -12,6 +12,8 @@ frontend/.vite/
 *.tsbuildinfo
 backend/target/
 .m2/
+.npm-cache/
+.tmp/
 ai-service/.venv/
 ai-service/__pycache__/
 .pytest_cache/

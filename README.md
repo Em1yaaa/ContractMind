@@ -2,7 +2,7 @@
 
 ContractMind 是一套基于大语言模型的企业合同智能审核与风险预警系统。目标流程为：合同上传 → 文档解析 → 合同类型识别 → 关键要素抽取 → 风险条款识别 → 标准条款比对 → 审核报告生成 → 用户反馈优化。
 
-当前仓库已进入第一阶段开发：包含基础设施编排、Spring Boot/Vue/FastAPI 最小可运行骨架与健康检查，不包含合同审核业务、AI Prompt 或模型调用。
+当前仓库已完成第二阶段：包含基础设施、三个应用骨架、数据库用户认证、JWT 鉴权、Vue 登录页和受保护控制台，不包含合同审核业务、AI Prompt 或模型调用。
 
 ## 技术架构
 
@@ -41,6 +41,8 @@ ContractMind/
 详细安装说明见 [开发环境初始化文档](docs/environment.md)。
 
 如果你正在边学边做，请先阅读 [学习与开发路线](docs/learning-roadmap.md)，再按 [第一阶段启动指南](docs/phase-1-quickstart.md) 验证三个应用。
+
+登录鉴权的配置、启动和学习说明见 [第二阶段 JWT 鉴权文档](docs/phase-2-auth.md)。
 
 ## 第一次安装与启动
 
@@ -90,6 +92,8 @@ bash scripts/stop.sh
 ```bash
 docker compose --env-file .env down -v
 ```
+
+> 当前已有数据库包含需保留的用户与中文显示名称，角色升级必须执行 `docker/mysql/migrations/V002__add_user_role_code.sql`。当前项目禁止执行上述 `down -v`，除非未来已完成独立备份并明确决定废弃全部数据。
 
 ## 开发启动流程
 

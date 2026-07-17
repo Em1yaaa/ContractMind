@@ -14,10 +14,19 @@ server:
   port: ${BACKEND_PORT:8080}
   shutdown: graceful
 
+contractmind:
+  security:
+    jwt-secret: ${JWT_SECRET}
+    jwt-expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  bootstrap:
+    admin-username: ${INITIAL_ADMIN_USERNAME:admin}
+    admin-password: ${INITIAL_ADMIN_PASSWORD:}
+    admin-display-name: ${INITIAL_ADMIN_DISPLAY_NAME:系统管理员}
+
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
   global-config:
     banner: false
 
@@ -29,4 +38,3 @@ management:
   endpoint:
     health:
       show-details: never
-
