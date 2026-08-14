@@ -1,0 +1,3 @@
+package com.contractmind.graph;
+import java.util.List;
+public record ContractGraph(Long contractId,Long version,List<Node> nodes,List<Edge> edges,List<CrossClauseRisk> crossClauseRisks){public record Node(Long id,String nodeCode,String nodeType,String nodeName,String normalizedValue,String propertiesJson,Long paragraphId,Integer pageNumber,Integer startOffset,Integer endOffset,String boundingBox,double confidence,String modelName,String promptVersion){}public record Edge(Long id,Long sourceNodeId,Long targetNodeId,String relationType,String relationName,String propertiesJson,String reason,Long paragraphId,double confidence){} }

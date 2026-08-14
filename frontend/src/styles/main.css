@@ -123,7 +123,27 @@ body {
 }
 
 .contracts-content { width: min(1280px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0; }
+.audit-content { width: min(1280px, calc(100% - 48px)); margin: 0 auto; padding: 42px 0 80px; }
+.audit-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+.stage-card { margin-bottom: 24px; }
+.stage-status { margin: 24px 0 0; text-align: center; color: #667085; }
+.status-alert { margin-top: 20px; }
+.result-tabs { border-radius: 12px; overflow: hidden; }
+.metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.metric-grid .el-card__body { display: flex; flex-direction: column; gap: 7px; }
+.metric-grid span,.metric-grid small { color: #718096; }.metric-grid strong { font-size: 26px; color: #19376d; }
+.risk-title { margin-left: 12px; }.evidence-box { white-space: pre-wrap; padding: 12px; background: #f6f8fb; border-radius: 8px; }
+.graph-wrap { overflow: auto; min-height: 320px; border: 1px solid #e4eaf2; border-radius: 12px; background: radial-gradient(circle at 20% 20%,#f5f9ff,#fff); }
+.graph-wrap svg { width: 100%; min-width: 780px; }.node-type { font-size: 9px; fill: #2f6fec; font-weight: 700; }.node-name { font-size: 10px; fill: #24324a; }
+.report-frame { width: 100%; min-height: 520px; border: 1px solid #e4eaf2; border-radius: 10px; margin-bottom: 18px; background: white; }.feedback-button { margin-top: 12px; }
+.report-actions { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: #667085; font-size: 14px; }
+.feedback-card { margin-top: 18px; }
+.feedback-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.feedback-card .el-textarea + .el-textarea { margin-top: 12px; }
 .page-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
+.page-actions { display: flex; align-items: center; gap: 12px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.sort-label { margin: 0 12px 0 24px; color: #606266; }
 .contracts-content .el-pagination { justify-content: flex-end; margin-top: 24px; }
 .chunk-text { white-space: pre-wrap; word-break: break-word; font-family: inherit; line-height: 1.7; }
 
@@ -187,4 +207,10 @@ h1 {
   .milestone-grid {
     grid-template-columns: 1fr;
   }
+  .metric-grid { grid-template-columns: 1fr 1fr; }
+  .audit-hero { align-items: flex-start; flex-direction: column; }
+  .page-heading,.page-actions { align-items: stretch; flex-direction: column; gap: 12px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .feedback-grid { grid-template-columns: 1fr; }
+  .report-actions { align-items: flex-start; flex-direction: column; }
 }

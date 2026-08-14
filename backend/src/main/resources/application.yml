@@ -5,7 +5,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_EXPOSE_PORT:3306}/${MYSQL_DATABASE:contractmind}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
     username: ${MYSQL_USERNAME:contractmind}
-    password: ${MYSQL_PASSWORD:contractmind_dev_password}
+    password: ${MYSQL_PASSWORD}
   servlet:
     multipart:
       max-file-size: 50MB
@@ -17,7 +17,7 @@ spring:
     host: ${RABBITMQ_HOST:localhost}
     port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USERNAME:contractmind}
-    password: ${RABBITMQ_PASSWORD:contractmind_rabbitmq_password}
+    password: ${RABBITMQ_PASSWORD}
     virtual-host: ${RABBITMQ_VHOST:contractmind}
     publisher-confirm-type: correlated
     publisher-returns: true
@@ -37,12 +37,12 @@ contractmind:
   bootstrap:
     admin-username: ${INITIAL_ADMIN_USERNAME:admin}
     admin-password: ${INITIAL_ADMIN_PASSWORD:}
-    admin-display-name: ${INITIAL_ADMIN_DISPLAY_NAME:系统管理员}
+    admin-display-name: ${INITIAL_ADMIN_DISPLAY_NAME:System Administrator}
   storage:
     minio:
       endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
       access-key: ${MINIO_ACCESS_KEY:${MINIO_ROOT_USER:contractmind}}
-      secret-key: ${MINIO_SECRET_KEY:${MINIO_ROOT_PASSWORD:contractmind_minio_password}}
+      secret-key: ${MINIO_SECRET_KEY:${MINIO_ROOT_PASSWORD}}
       bucket: ${MINIO_BUCKET:contract-files}
       presigned-expiry-seconds: ${MINIO_PRESIGNED_EXPIRY_SECONDS:600}
   ocr:
@@ -57,6 +57,27 @@ contractmind:
       recovery-scan-milliseconds: ${PARSE_RECOVERY_SCAN_MILLISECONDS:60000}
       recovery-enabled: ${PARSE_RECOVERY_ENABLED:true}
       publish-confirm-timeout-seconds: ${RABBITMQ_PUBLISH_CONFIRM_TIMEOUT_SECONDS:5}
+  classification:
+    max-attempts: ${CLASSIFICATION_MAX_ATTEMPTS:3}
+    retry-delay-milliseconds: ${CLASSIFICATION_RETRY_DELAY_MILLISECONDS:30000}
+    stuck-timeout-seconds: ${CLASSIFICATION_STUCK_TIMEOUT_SECONDS:300}
+    recovery-scan-milliseconds: ${CLASSIFICATION_RECOVERY_SCAN_MILLISECONDS:60000}
+    recovery-enabled: ${CLASSIFICATION_RECOVERY_ENABLED:true}
+    qwen-enabled: ${CLASSIFICATION_QWEN_ENABLED:false}
+    qwen-threshold: ${CLASSIFICATION_QWEN_THRESHOLD:0.55}
+    qwen-fallback-other: ${CLASSIFICATION_QWEN_FALLBACK_OTHER:true}
+    qwen-timeout-seconds: ${QWEN_TIMEOUT_SECONDS:20}
+    ai-service-base-url: ${AI_SERVICE_BASE_URL:http://localhost:8000}
+  audit:
+    max-attempts: ${AUDIT_MAX_ATTEMPTS:3}
+    retry-delay-milliseconds: ${AUDIT_RETRY_DELAY_MILLISECONDS:30000}
+    stuck-timeout-seconds: ${AUDIT_STUCK_TIMEOUT_SECONDS:300}
+    recovery-scan-milliseconds: ${AUDIT_RECOVERY_SCAN_MILLISECONDS:60000}
+    recovery-enabled: ${AUDIT_RECOVERY_ENABLED:true}
+    publish-confirm-timeout-seconds: ${RABBITMQ_PUBLISH_CONFIRM_TIMEOUT_SECONDS:5}
+  ai-service:
+    base-url: ${AI_SERVICE_BASE_URL:http://localhost:8000}
+    timeout-seconds: ${QWEN_TIMEOUT_SECONDS:90}
 
 mybatis-plus:
   configuration:

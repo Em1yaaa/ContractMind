@@ -1,0 +1,1 @@
+"""ContractMind offline evaluation utilities."""

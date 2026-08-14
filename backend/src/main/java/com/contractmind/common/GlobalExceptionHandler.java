@@ -13,6 +13,10 @@ import com.contractmind.contract.exception.DuplicateContractFileException;
 import com.contractmind.contract.exception.InvalidFileException;
 import com.contractmind.storage.StorageException;
 import com.contractmind.parsing.exception.*;
+import com.contractmind.classification.exception.ClassificationConflictException;
+import com.contractmind.messaging.MessagingPublishException;
+import com.contractmind.audit.service.AuditTaskService.AuditConflictException;
+import com.contractmind.audit.service.AuditResultService.AuditResultNotFoundException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -71,4 +75,24 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(RabbitPublishException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     ApiError handleRabbitPublish() { return ApiError.of("PARSE_QUEUE_UNAVAILABLE", "Parsing queue is temporarily unavailable; the pending task will be recovered automatically"); }
+
+    @ExceptionHandler(MessagingPublishException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    ApiError handleMessagingPublish() { return ApiError.of("QUEUE_UNAVAILABLE", "Task queue is temporarily unavailable; the pending task will be recovered automatically"); }
+
+    @ExceptionHandler(ClassificationConflictException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    ApiError handleClassificationConflict(ClassificationConflictException exception) { return ApiError.of("CLASSIFICATION_CONFLICT", exception.getMessage()); }
+
+    @ExceptionHandler(AuditConflictException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    ApiError handleAuditConflict(AuditConflictException exception) { return ApiError.of("AUDIT_ALREADY_RUNNING", exception.getMessage()); }
+
+    @ExceptionHandler(AuditResultNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    ApiError handleAuditResultMissing(AuditResultNotFoundException exception) { return ApiError.of("AUDIT_RESULT_NOT_FOUND", exception.getMessage()); }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    ApiError handleIllegalArgument(IllegalArgumentException exception) { return ApiError.of("REQUEST_INVALID", exception.getMessage()); }
 }

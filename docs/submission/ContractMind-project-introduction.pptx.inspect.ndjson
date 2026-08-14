@@ -1,0 +1,201 @@
+{"kind":"deck","id":"pr/jkdjhn","name":"Deck"}
+{"kind":"layout","layoutId":"01ad5bd9-afe5-4ccc-a9c5-2a67e617ca86","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"1b3f885f-71a6-493b-bde1-3abdc9cd919c","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/yiiudg","slide":1,"title":"企业合同智能审核与风险预警系统","textShapes":6}
+{"kind":"textbox","id":"sh/9o7u983i","slide":1,"text":"企业合同智能审核与风险预警系统","textPreview":"企业合同智能审核与风险预警系统","textChars":15,"textLines":1,"bbox":[72,62,700,28]}
+{"kind":"textbox","id":"sh/mlgvyd4r","slide":1,"text":"ContractMind","textPreview":"ContractMind","textChars":12,"textLines":1,"bbox":[72,204,720,92]}
+{"kind":"textbox","id":"sh/nmpc7ilc","slide":1,"text":"让合同从“人工逐页查找”变成可追溯、可复核的统一审核流程","textPreview":"让合同从“人工逐页查找”变成可追溯、可复核的统一审核流程","textChars":28,"textLines":1,"bbox":[72,322,760,74]}
+{"kind":"shape","id":"sh/0jedw3m1","slide":1,"bbox":[932,62,276,576]}
+{"kind":"textbox","id":"sh/lknu5836","slide":1,"text":"上传\n解析\n识别\n审核\n报告","textPreview":"上传 | 解析 | 识别 | 审核 | 报告","textChars":14,"textLines":5,"bbox":[978,132,190,390]}
+{"kind":"textbox","id":"sh/yhwvut4v","slide":1,"text":"Java · Vue · FastAPI · RabbitMQ","textPreview":"Java · Vue · FastAPI · RabbitMQ","textChars":31,"textLines":1,"bbox":[72,604,600,30]}
+{"kind":"textbox","id":"sh/zi5c3ylg","slide":1,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[1164,680,44,18]}
+{"kind":"notes","id":"nt/yiiudg","slide":1,"text":"[Sources]\n- ContractMind repository README.md and docs/verification/final-completion-audit-2026-08-14.md (verified 2026-08-14)\n- A24.docx competition requirements supplied with the project"}
+{"kind":"slide","id":"sl/pfkevn","slide":2,"title":"CONTRACTMIND","textShapes":13}
+{"kind":"textbox","id":"sh/cbq9gz2t","slide":2,"text":"CONTRACTMIND","textPreview":"CONTRACTMIND","textChars":12,"textLines":1,"bbox":[72,38,260,24]}
+{"kind":"textbox","id":"sh/bahs7el8","slide":2,"text":"合同审核的难点，不只在“看懂文本”","textPreview":"合同审核的难点，不只在“看懂文本”","textChars":17,"textLines":1,"bbox":[72,76,1136,58]}
+{"kind":"shape","id":"sh/ap8re9kn","slide":2,"bbox":[72,146,1136,2]}
+{"kind":"textbox","id":"sh/lgjado3a","slide":2,"text":"传统流程","textPreview":"传统流程","textChars":4,"textLines":1,"bbox":[72,184,500,34]}
+{"kind":"textbox","id":"sh/kfatkj25","slide":2,"text":"ContractMind","textPreview":"ContractMind","textChars":12,"textLines":1,"bbox":[680,184,500,34]}
+{"kind":"shape","id":"sh/ze1sbelk","slide":2,"bbox":[72,251,10,10]}
+{"kind":"textbox","id":"sh/yd8bi9kz","slide":2,"text":"扫描件、PDF、DOCX 格式混杂","textPreview":"扫描件、PDF、DOCX 格式混杂","textChars":17,"textLines":1,"bbox":[98,242,474,44]}
+{"kind":"shape","id":"sh/9kjaho3m","slide":2,"bbox":[72,323,10,10]}
+{"kind":"textbox","id":"sh/8jatoj21","slide":2,"text":"关键信息分散，人工定位耗时","textPreview":"关键信息分散，人工定位耗时","textChars":13,"textLines":1,"bbox":[98,314,474,44]}
+{"kind":"shape","id":"sh/md87axwn","slide":2,"bbox":[72,395,10,10]}
+{"kind":"textbox","id":"sh/neho32x8","slide":2,"text":"风险判断缺少统一口径","textPreview":"风险判断缺少统一口径","textChars":10,"textLines":1,"bbox":[98,386,474,44]}
+{"kind":"shape","id":"sh/ofqpc7et","slide":2,"bbox":[72,467,10,10]}
+{"kind":"textbox","id":"sh/9gj65cfe","slide":2,"text":"结果难复用、难追踪、难反馈","textPreview":"结果难复用、难追踪、难反馈","textChars":13,"textLines":1,"bbox":[98,458,474,44]}
+{"kind":"shape","id":"sh/ahs7ehwj","slide":2,"bbox":[680,251,10,10]}
+{"kind":"textbox","id":"sh/bi187mx4","slide":2,"text":"统一上传并自动解析与 OCR","textPreview":"统一上传并自动解析与 OCR","textChars":14,"textLines":1,"bbox":[706,242,474,44]}
+{"kind":"shape","id":"sh/wjapgrep","slide":2,"bbox":[680,323,10,10]}
+{"kind":"textbox","id":"sh/xkjq9wfa","slide":2,"text":"抽取要素、分类、识别风险与缺失条款","textPreview":"抽取要素、分类、识别风险与缺失条款","textChars":17,"textLines":1,"bbox":[706,314,474,44]}
+{"kind":"shape","id":"sh/qlo72dwf","slide":2,"bbox":[680,395,10,10]}
+{"kind":"textbox","id":"sh/rmxovix0","slide":2,"text":"标准条款比对并生成结构化报告","textPreview":"标准条款比对并生成结构化报告","textChars":14,"textLines":1,"bbox":[706,386,474,44]}
+{"kind":"shape","id":"sh/fqd43eds","slide":2,"bbox":[680,467,10,10]}
+{"kind":"textbox","id":"sh/up43a9c7","slide":2,"text":"保留审核版本、证据与人工反馈","textPreview":"保留审核版本、证据与人工反馈","textChars":14,"textLines":1,"bbox":[706,458,474,44]}
+{"kind":"textbox","id":"sh/hsvm5ovy","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1164,680,44,18]}
+{"kind":"notes","id":"nt/pfkevn","slide":2,"text":"[Sources]\n- ContractMind repository README.md and docs/verification/final-completion-audit-2026-08-14.md (verified 2026-08-14)\n- A24.docx competition requirements supplied with the project"}
+{"kind":"slide","id":"sl/doj3lr","slide":3,"title":"CONTRACTMIND","textShapes":20}
+{"kind":"textbox","id":"sh/6lkvip4r","slide":3,"text":"CONTRACTMIND","textPreview":"CONTRACTMIND","textChars":12,"textLines":1,"bbox":[72,38,260,24]}
+{"kind":"textbox","id":"sh/tobed4n2","slide":3,"text":"一条链路覆盖从文档到可执行审核结论","textPreview":"一条链路覆盖从文档到可执行审核结论","textChars":17,"textLines":1,"bbox":[72,76,1136,58]}
+{"kind":"shape","id":"sh/sn2dkzmh","slide":3,"bbox":[72,146,1136,2]}
+{"kind":"shape","id":"sh/ji9c7u50","slide":3,"bbox":[72,196,246,112]}
+{"kind":"textbox","id":"sh/ih0vepof","slide":3,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[90,212,42,25]}
+{"kind":"textbox","id":"sh/5kru9kn6","slide":3,"text":"合同上传","textPreview":"合同上传","textChars":4,"textLines":1,"bbox":[90,246,210,35]}
+{"kind":"shape","id":"sh/kjidgfml","slide":3,"bbox":[356,196,246,112]}
+{"kind":"textbox","id":"sh/3edwje54","slide":3,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[374,212,42,25]}
+{"kind":"textbox","id":"sh/2d4vq94j","slide":3,"text":"文档解析","textPreview":"文档解析","textChars":4,"textLines":1,"bbox":[374,246,210,35]}
+{"kind":"shape","id":"sh/gza9kfmd","slide":3,"bbox":[640,196,246,112]}
+{"kind":"textbox","id":"sh/103adkny","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[658,212,42,25]}
+{"kind":"textbox","id":"sh/exsri547","slide":3,"text":"类型识别","textPreview":"类型识别","textChars":4,"textLines":1,"bbox":[658,246,210,35]}
+{"kind":"shape","id":"sh/fy1sba5s","slide":3,"bbox":[924,196,246,112]}
+{"kind":"textbox","id":"sh/sba9gv61","slide":3,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[942,212,42,25]}
+{"kind":"textbox","id":"sh/twja90nm","slide":3,"text":"要素抽取","textPreview":"要素抽取","textChars":4,"textLines":1,"bbox":[942,246,210,35]}
+{"kind":"shape","id":"sh/69sre5ob","slide":3,"bbox":[72,386,246,112]}
+{"kind":"textbox","id":"sh/ra1s7a5w","slide":3,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[90,402,42,25]}
+{"kind":"textbox","id":"sh/47q9cv65","slide":3,"text":"风险识别","textPreview":"风险识别","textChars":4,"textLines":1,"bbox":[90,436,210,35]}
+{"kind":"shape","id":"sh/58ja50nq","slide":3,"bbox":[356,386,246,112]}
+{"kind":"textbox","id":"sh/lsrytsb2","slide":3,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[374,402,42,25]}
+{"kind":"textbox","id":"sh/0rihknux","slide":3,"text":"条款比对","textPreview":"条款比对","textChars":4,"textLines":1,"bbox":[374,436,210,35]}
+{"kind":"shape","id":"sh/zqpgritc","slide":3,"bbox":[640,386,246,112]}
+{"kind":"textbox","id":"sh/ypgzidcr","slide":3,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[658,402,42,25]}
+{"kind":"textbox","id":"sh/do7yp8b6","slide":3,"text":"图谱构建","textPreview":"图谱构建","textChars":4,"textLines":1,"bbox":[658,436,210,35]}
+{"kind":"shape","id":"sh/cnyxgnul","slide":3,"bbox":[924,386,246,112]}
+{"kind":"textbox","id":"sh/bmpgnit0","slide":3,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[942,402,42,25]}
+{"kind":"textbox","id":"sh/qlgfedcf","slide":3,"text":"报告生成","textPreview":"报告生成","textChars":4,"textLines":1,"bbox":[942,436,210,35]}
+{"kind":"textbox","id":"sh/xkby1cba","slide":3,"text":"RabbitMQ 异步编排贯穿全流程；每次审核以稳定 auditVersionId 关联结果与证据。","textPreview":"RabbitMQ 异步编排贯穿全流程；每次审核以稳定 auditVersionId 关联结果与证据。","textChars":50,"textLines":1,"bbox":[72,606,1100,35]}
+{"kind":"textbox","id":"sh/wj2hs7up","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1164,680,44,18]}
+{"kind":"notes","id":"nt/doj3lr","slide":3,"text":"[Sources]\n- ContractMind repository README.md and docs/verification/final-completion-audit-2026-08-14.md (verified 2026-08-14)\n- A24.docx competition requirements supplied with the project"}
+{"kind":"slide","id":"sl/2b6luv","slide":4,"title":"CONTRACTMIND","textShapes":11}
+{"kind":"textbox","id":"sh/lkvqpcrm","slide":4,"text":"CONTRACTMIND","textPreview":"CONTRACTMIND","textChars":12,"textLines":1,"bbox":[72,38,260,24]}
+{"kind":"textbox","id":"sh/yhk7exsb","slide":4,"text":"前后端、AI 与基础设施职责清晰分离","textPreview":"前后端、AI 与基础设施职责清晰分离","textChars":18,"textLines":1,"bbox":[72,76,1136,58]}
+{"kind":"shape","id":"sh/jid8n29w","slide":4,"bbox":[72,146,1136,2]}
+{"kind":"shape","id":"sh/8nmpk7ad","slide":4,"bbox":[72,190,250,354]}
+{"kind":"textbox","id":"sh/t8vqtcry","slide":4,"text":"交互层","textPreview":"交互层","textChars":3,"textLines":1,"bbox":[94,216,205,34]}
+{"kind":"shape","id":"sh/6l47ixs7","slide":4,"bbox":[94,270,48,4]}
+{"kind":"textbox","id":"sh/7md8r29s","slide":4,"text":"Vue 3 + TypeScript\n上传、状态轮询、结果展示\n反馈、打印 / PDF 导出","textPreview":"Vue 3 + TypeScript | 上传、状态轮询、结果展示 | 反馈、打印 / PDF 导出","textChars":46,"textLines":3,"bbox":[94,306,205,180]}
+{"kind":"shape","id":"sh/or2p8na9","slide":4,"bbox":[380,190,250,354]}
+{"kind":"textbox","id":"sh/9sb6hsre","slide":4,"text":"业务层","textPreview":"业务层","textChars":3,"textLines":1,"bbox":[402,216,205,34]}
+{"kind":"shape","id":"sh/hcvetori","slide":4,"bbox":[402,270,48,4]}
+{"kind":"textbox","id":"sh/gbmx0jqx","slide":4,"text":"Spring Boot 3 + Java 17\nJWT / RBAC、合同与审核编排\n幂等、重试、管理接口","textPreview":"Spring Boot 3 + Java 17 | JWT / RBAC、合同与审核编排 | 幂等、重试、管理接口","textChars":53,"textLines":3,"bbox":[402,306,205,180]}
+{"kind":"shape","id":"sh/vadwre9c","slide":4,"bbox":[688,190,250,354]}
+{"kind":"textbox","id":"sh/u94fy98r","slide":4,"text":"智能层","textPreview":"智能层","textChars":3,"textLines":1,"bbox":[710,216,205,34]}
+{"kind":"shape","id":"sh/p0fyx8re","slide":4,"bbox":[710,270,48,4]}
+{"kind":"textbox","id":"sh/4z6x43q9","slide":4,"text":"FastAPI + Python 3.11\nOCR、规则 + Qwen 分类\n要素、风险与报告能力","textPreview":"FastAPI + Python 3.11 | OCR、规则 + Qwen 分类 | 要素、风险与报告能力","textChars":49,"textLines":3,"bbox":[710,306,205,180]}
+{"kind":"shape","id":"sh/3yxgvy9o","slide":4,"bbox":[996,190,250,354]}
+{"kind":"textbox","id":"sh/2xof2t83","slide":4,"text":"数据层","textPreview":"数据层","textChars":3,"textLines":1,"bbox":[1018,216,205,34]}
+{"kind":"shape","id":"sh/d4zy18rq","slide":4,"bbox":[1018,270,48,4]}
+{"kind":"textbox","id":"sh/c36x83q5","slide":4,"text":"MySQL · MinIO · RabbitMQ\n结构化数据、原文件、任务消息\n持久化与健康检查","textPreview":"MySQL · MinIO · RabbitMQ | 结构化数据、原文件、任务消息 | 持久化与健康检查","textChars":48,"textLines":3,"bbox":[1018,306,205,180]}
+{"kind":"textbox","id":"sh/wjy9kb2d","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1164,680,44,18]}
+{"kind":"notes","id":"nt/2b6luv","slide":4,"text":"[Sources]\n- ContractMind repository README.md and docs/verification/final-completion-audit-2026-08-14.md (verified 2026-08-14)\n- A24.docx competition requirements supplied with the project"}
+{"kind":"slide","id":"sl/80eoxt","slide":5,"title":"CONTRACTMIND","textShapes":11}
+{"kind":"textbox","id":"sh/eh87epkf","slide":5,"text":"CONTRACTMIND","textPreview":"CONTRACTMIND","textChars":12,"textLines":1,"bbox":[72,38,260,24]}
+{"kind":"textbox","id":"sh/14jq9k36","slide":5,"text":"异步审核把失败当作可恢复状态，而不是黑盒异常","textPreview":"异步审核把失败当作可恢复状态，而不是黑盒异常","textChars":22,"textLines":1,"bbox":[72,76,1136,58]}
+{"kind":"shape","id":"sh/0japgf2l","slide":5,"bbox":[72,146,1136,2]}
+{"kind":"shape","id":"sh/reh83al4","slide":5,"bbox":[72,203,10,10]}
+{"kind":"textbox","id":"sh/qd87a5kj","slide":5,"text":"事务提交后发布，persistent JSON + publisher confirm / return","textPreview":"事务提交后发布，persistent JSON + publisher confirm / return","textChars":52,"textLines":1,"bbox":[98,194,694,44]}
+{"kind":"shape","id":"sh/dgzq5k3u","slide":5,"bbox":[72,271,10,10]}
+{"kind":"textbox","id":"sh/sfqpcf29","slide":5,"text":"消费者手动 ACK；数据库条件更新实现任务幂等领取","textPreview":"消费者手动 ACK；数据库条件更新实现任务幂等领取","textChars":25,"textLines":1,"bbox":[98,262,694,44]}
+{"kind":"shape","id":"sh/bal8fel8","slide":5,"bbox":[72,339,10,10]}
+{"kind":"textbox","id":"sh/a9srm9kn","slide":5,"text":"TTL 延迟重试，默认最多 3 次；非法消息进入死信","textPreview":"TTL 延迟重试，默认最多 3 次；非法消息进入死信","textChars":26,"textLines":1,"bbox":[98,330,694,44]}
+{"kind":"shape","id":"sh/8fq1kvil","slide":5,"bbox":[72,407,10,10]}
+{"kind":"textbox","id":"sh/tgj2t0z6","slide":5,"text":"PENDING 补偿扫描、心跳与卡死任务恢复","textPreview":"PENDING 补偿扫描、心跳与卡死任务恢复","textChars":22,"textLines":1,"bbox":[98,398,694,44]}
+{"kind":"shape","id":"sh/6d8jil0f","slide":5,"bbox":[72,475,10,10]}
+{"kind":"textbox","id":"sh/7ehkrqh0","slide":5,"text":"同一 task 复用唯一 audit version，重复投递不重复写结果","textPreview":"同一 task 复用唯一 audit version，重复投递不重复写结果","textChars":37,"textLines":1,"bbox":[98,466,694,44]}
+{"kind":"shape","id":"sh/kbq1gbip","slide":5,"bbox":[866,206,286,286]}
+{"kind":"textbox","id":"sh/lcz2pgza","slide":5,"text":"稳定业务标识","textPreview":"稳定业务标识","textChars":6,"textLines":1,"bbox":[900,242,218,28]}
+{"kind":"textbox","id":"sh/y98je10j","slide":5,"text":"auditVersionId","textPreview":"auditVersionId","textChars":14,"textLines":1,"bbox":[900,302,218,45]}
+{"kind":"textbox","id":"sh/jah0n614","slide":5,"text":"分类、要素、风险、条款、图谱与报告均围绕同一版本原子替换。","textPreview":"分类、要素、风险、条款、图谱与报告均围绕同一版本原子替换。","textChars":29,"textLines":1,"bbox":[900,374,218,90]}
+{"kind":"textbox","id":"sh/w761cbid","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1164,680,44,18]}
+{"kind":"notes","id":"nt/80eoxt","slide":5,"text":"[Sources]\n- ContractMind repository README.md and docs/verification/final-completion-audit-2026-08-14.md (verified 2026-08-14)\n- A24.docx competition requirements supplied with the project"}
+{"kind":"slide","id":"sl/kg1zak","slide":6,"title":"CONTRACTMIND","textShapes":10}
+{"kind":"textbox","id":"sh/5g72psbm","slide":6,"text":"CONTRACTMIND","textPreview":"CONTRACTMIND","textChars":12,"textLines":1,"bbox":[72,38,260,24]}
+{"kind":"textbox","id":"sh/idg3exsb","slide":6,"text":"权限与数据边界在后端真正生效","textPreview":"权限与数据边界在后端真正生效","textChars":14,"textLines":1,"bbox":[72,76,1136,58]}
+{"kind":"shape","id":"sh/jepkn2tw","slide":6,"bbox":[72,146,1136,2]}
+{"kind":"textbox","id":"sh/wrelcna5","slide":6,"text":"ADMIN","textPreview":"ADMIN","textChars":5,"textLines":1,"bbox":[72,190,220,36]}
+{"kind":"textbox","id":"sh/xsn2lsbq","slide":6,"text":"任务管理、重试与系统级查看","textPreview":"任务管理、重试与系统级查看","textChars":13,"textLines":1,"bbox":[326,190,620,36]}
+{"kind":"shape","id":"sh/apw3adsz","slide":6,"bbox":[72,252,980,1]}
+{"kind":"textbox","id":"sh/vq5kjitk","slide":6,"text":"LAW_USER","textPreview":"LAW_USER","textChars":8,"textLines":1,"bbox":[72,318,220,36]}
+{"kind":"textbox","id":"sh/gnilora9","slide":6,"text":"面向法律审核场景的授权角色","textPreview":"面向法律审核场景的授权角色","textChars":13,"textLines":1,"bbox":[326,318,620,36]}
+{"kind":"shape","id":"sh/hormxcbu","slide":6,"bbox":[72,380,980,1]}
+{"kind":"textbox","id":"sh/dsvepkvq","slide":6,"text":"USER","textPreview":"USER","textChars":4,"textLines":1,"bbox":[72,446,220,36]}
+{"kind":"textbox","id":"sh/crmdgzu5","slide":6,"text":"仅访问本人合同及允许的业务接口","textPreview":"仅访问本人合同及允许的业务接口","textChars":15,"textLines":1,"bbox":[326,446,620,36]}
+{"kind":"shape","id":"sh/rqdwnudk","slide":6,"bbox":[72,508,980,1]}
+{"kind":"textbox","id":"sh/qp4vepcz","slide":6,"text":"JWT 只承载身份线索，实际权限重新从数据库加载；401 与 403 统一返回 JSON。","textPreview":"JWT 只承载身份线索，实际权限重新从数据库加载；401 与 403 统一返回 JSON。","textChars":45,"textLines":1,"bbox":[72,598,1060,38]}
+{"kind":"textbox","id":"sh/povulkve","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1164,680,44,18]}
+{"kind":"notes","id":"nt/kg1zak","slide":6,"text":"[Sources]\n- ContractMind repository README.md and docs/verification/final-completion-audit-2026-08-14.md (verified 2026-08-14)\n- A24.docx competition requirements supplied with the project"}
+{"kind":"slide","id":"sl/u2qrvd","slide":7,"title":"CONTRACTMIND","textShapes":14}
+{"kind":"textbox","id":"sh/wfedgnyh","slide":7,"text":"CONTRACTMIND","textPreview":"CONTRACTMIND","textChars":12,"textLines":1,"bbox":[72,38,260,24]}
+{"kind":"textbox","id":"sh/bu5w7ihw","slide":7,"text":"工程链路已通过可重复的自动化验证","textPreview":"工程链路已通过可重复的自动化验证","textChars":16,"textLines":1,"bbox":[72,76,1136,58]}
+{"kind":"shape","id":"sh/atwvedgb","slide":7,"bbox":[72,146,1136,2]}
+{"kind":"shape","id":"sh/9sne5szq","slide":7,"bbox":[72,194,246,232]}
+{"kind":"textbox","id":"sh/orudcnyl","slide":7,"text":"103","textPreview":"103","textChars":3,"textLines":1,"bbox":[92,232,206,70]}
+{"kind":"textbox","id":"sh/nqlw3ih0","slide":7,"text":"后端测试通过","textPreview":"后端测试通过","textChars":6,"textLines":1,"bbox":[92,326,206,52]}
+{"kind":"shape","id":"sh/mpcvadgf","slide":7,"bbox":[356,194,246,232]}
+{"kind":"textbox","id":"sh/to7ehcza","slide":7,"text":"20","textPreview":"20","textChars":2,"textLines":1,"bbox":[376,232,206,70]}
+{"kind":"textbox","id":"sh/8nyxo7yp","slide":7,"text":"AI pytest 通过","textPreview":"AI pytest 通过","textChars":12,"textLines":1,"bbox":[376,326,206,52]}
+{"kind":"shape","id":"sh/mxo7idwv","slide":7,"bbox":[640,194,246,232]}
+{"kind":"textbox","id":"sh/7ix8ridg","slide":7,"text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[660,232,206,70]}
+{"kind":"textbox","id":"sh/8jqpkne1","slide":7,"text":"评测工具测试通过","textPreview":"评测工具测试通过","textChars":8,"textLines":1,"bbox":[660,326,206,52]}
+{"kind":"shape","id":"sh/9kzqtsv6","slide":7,"bbox":[924,194,246,232]}
+{"kind":"textbox","id":"sh/yto7edwj","slide":7,"text":"0","textPreview":"0","textChars":1,"textLines":1,"bbox":[944,232,206,70]}
+{"kind":"textbox","id":"sh/zux8nyd4","slide":7,"text":"任务版本重复","textPreview":"任务版本重复","textChars":6,"textLines":1,"bbox":[944,326,206,52]}
+{"kind":"shape","id":"sh/kv6pg3ep","slide":7,"bbox":[72,489,10,10]}
+{"kind":"textbox","id":"sh/lwfqp8va","slide":7,"text":"前端 type-check 与 production build 通过","textPreview":"前端 type-check 与 production build 通过","textChars":35,"textLines":1,"bbox":[98,480,1084,44]}
+{"kind":"shape","id":"sh/ip8rqxw3","slide":7,"bbox":[72,543,10,10]}
+{"kind":"textbox","id":"sh/jqh8z2do","slide":7,"text":"Docker Compose 配置、基础服务健康检查与端到端只读验证通过","textPreview":"Docker Compose 配置、基础服务健康检查与端到端只读验证通过","textChars":36,"textLines":1,"bbox":[98,534,1084,44]}
+{"kind":"shape","id":"sh/fi9wvqpo","slide":7,"bbox":[72,597,10,10]}
+{"kind":"textbox","id":"sh/ux0v2583","slide":7,"text":"现有数据中：5 个审核任务、5 个审核版本、1 个成功版本、31 次模型调用","textPreview":"现有数据中：5 个审核任务、5 个审核版本、1 个成功版本、31 次模型调用","textChars":38,"textLines":1,"bbox":[98,588,1084,44]}
+{"kind":"textbox","id":"sh/hkrex07u","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1164,680,44,18]}
+{"kind":"notes","id":"nt/u2qrvd","slide":7,"text":"[Sources]\n- ContractMind repository README.md and docs/verification/final-completion-audit-2026-08-14.md (verified 2026-08-14)\n- A24.docx competition requirements supplied with the project"}
+{"kind":"slide","id":"sl/x3cbqg","slide":8,"title":"CONTRACTMIND","textShapes":11}
+{"kind":"textbox","id":"sh/mp47q503","slide":8,"text":"CONTRACTMIND","textPreview":"CONTRACTMIND","textChars":12,"textLines":1,"bbox":[72,38,260,24]}
+{"kind":"textbox","id":"sh/9svq1kje","slide":8,"text":"用户看到的是一份可定位、可解释、可修正的审核结果","textPreview":"用户看到的是一份可定位、可解释、可修正的审核结果","textChars":24,"textLines":1,"bbox":[72,76,1136,58]}
+{"kind":"shape","id":"sh/ormpsfit","slide":8,"bbox":[72,146,1136,2]}
+{"kind":"shape","id":"sh/bed83a1k","slide":8,"bbox":[72,197,10,10]}
+{"kind":"textbox","id":"sh/ad47u50z","slide":8,"text":"合同类型与置信度","textPreview":"合同类型与置信度","textChars":8,"textLines":1,"bbox":[98,188,674,44]}
+{"kind":"shape","id":"sh/xgfq5kjq","slide":8,"bbox":[72,259,10,10]}
+{"kind":"textbox","id":"sh/wfmpwfi5","slide":8,"text":"甲乙方、日期、金额、期限等关键要素","textPreview":"甲乙方、日期、金额、期限等关键要素","textChars":17,"textLines":1,"bbox":[98,250,674,44]}
+{"kind":"shape","id":"sh/jix87u1g","slide":8,"bbox":[72,321,10,10]}
+{"kind":"textbox","id":"sh/yho7yp0b","slide":8,"text":"风险位置、风险等级、原因与修改建议","textPreview":"风险位置、风险等级、原因与修改建议","textChars":17,"textLines":1,"bbox":[98,312,674,44]}
+{"kind":"shape","id":"sh/w3ux0761","slide":8,"bbox":[72,383,10,10]}
+{"kind":"textbox","id":"sh/x43y9cnm","slide":8,"text":"标准条款差异与缺失条款","textPreview":"标准条款差异与缺失条款","textChars":11,"textLines":1,"bbox":[98,374,674,44]}
+{"kind":"shape","id":"sh/a1cfyxob","slide":8,"bbox":[72,445,10,10]}
+{"kind":"textbox","id":"sh/v2lg725g","slide":8,"text":"合同知识图谱与结构化审核报告","textPreview":"合同知识图谱与结构化审核报告","textChars":14,"textLines":1,"bbox":[98,436,674,44]}
+{"kind":"shape","id":"sh/k7ex47md","slide":8,"bbox":[72,507,10,10]}
+{"kind":"textbox","id":"sh/58nydcny","slide":8,"text":"针对分类 / 要素 / 风险 / 条款 / 报告的反馈","textPreview":"针对分类 / 要素 / 风险 / 条款 / 报告的反馈","textChars":27,"textLines":1,"bbox":[98,498,674,44]}
+{"kind":"shape","id":"sh/i5cf2h47","slide":8,"bbox":[850,198,302,328]}
+{"kind":"textbox","id":"sh/j65gb25s","slide":8,"text":"输出不是一次性答案","textPreview":"输出不是一次性答案","textChars":9,"textLines":1,"bbox":[884,238,236,70]}
+{"kind":"textbox","id":"sh/svex8rm9","slide":8,"text":"每条结论保留来源、证据和版本；人工修正不会绕过后端权限控制。","textPreview":"每条结论保留来源、证据和版本；人工修正不会绕过后端权限控制。","textChars":30,"textLines":1,"bbox":[884,344,236,125]}
+{"kind":"textbox","id":"sh/twnyhwnu","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1164,680,44,18]}
+{"kind":"notes","id":"nt/x3cbqg","slide":8,"text":"[Sources]\n- ContractMind repository README.md and docs/verification/final-completion-audit-2026-08-14.md (verified 2026-08-14)\n- A24.docx competition requirements supplied with the project"}
+{"kind":"slide","id":"sl/ul4hed","slide":9,"title":"CONTRACTMIND","textShapes":13}
+{"kind":"textbox","id":"sh/6143ylgf","slide":9,"text":"CONTRACTMIND","textPreview":"CONTRACTMIND","textChars":12,"textLines":1,"bbox":[72,38,260,24]}
+{"kind":"textbox","id":"sh/t4v2t0zq","slide":9,"text":"完成品可以演示，但比赛指标必须由真实标注数据证明","textPreview":"完成品可以演示，但比赛指标必须由真实标注数据证明","textChars":24,"textLines":1,"bbox":[72,76,1136,58]}
+{"kind":"shape","id":"sh/s3ml0vy5","slide":9,"bbox":[72,146,1136,2]}
+{"kind":"textbox","id":"sh/jetkn6ho","slide":9,"text":"已完成","textPreview":"已完成","textChars":3,"textLines":1,"bbox":[72,190,240,34]}
+{"kind":"shape","id":"sh/idkjulg3","slide":9,"bbox":[72,253,10,10]}
+{"kind":"textbox","id":"sh/50v2pgzu","slide":9,"text":"完整业务流程与管理端","textPreview":"完整业务流程与管理端","textChars":10,"textLines":1,"bbox":[98,244,454,44]}
+{"kind":"shape","id":"sh/4zmlwby9","slide":9,"bbox":[72,317,10,10]}
+{"kind":"textbox","id":"sh/vatkj6hs","slide":9,"text":"真实服务启动及端到端验证","textPreview":"真实服务启动及端到端验证","textChars":12,"textLines":1,"bbox":[98,308,454,44]}
+{"kind":"shape","id":"sh/u9kjq1g7","slide":9,"bbox":[72,381,10,10]}
+{"kind":"textbox","id":"sh/o36x0nut","slide":9,"text":"源码、脚本、文档与脱敏交付包","textPreview":"源码、脚本、文档与脱敏交付包","textChars":14,"textLines":1,"bbox":[98,372,454,44]}
+{"kind":"textbox","id":"sh/94fy98ve","slide":9,"text":"仍需人工完成","textPreview":"仍需人工完成","textChars":6,"textLines":1,"bbox":[680,190,360,34]}
+{"kind":"shape","id":"sh/m14fydcn","slide":9,"bbox":[680,253,10,10]}
+{"kind":"textbox","id":"sh/n2dg7id8","slide":9,"text":"50+ 份获授权、脱敏、盲标合同","textPreview":"50+ 份获授权、脱敏、盲标合同","textChars":16,"textLines":1,"bbox":[706,244,474,44]}
+{"kind":"shape","id":"sh/0zmxw3uh","slide":9,"bbox":[680,317,10,10]}
+{"kind":"textbox","id":"sh/10vy58v2","slide":9,"text":"独立复核与 development / test 拆分","textPreview":"独立复核与 development / test 拆分","textChars":27,"textLines":1,"bbox":[706,308,474,44]}
+{"kind":"shape","id":"sh/ex4futcr","slide":9,"bbox":[680,381,10,10]}
+{"kind":"textbox","id":"sh/zydg3ydc","slide":9,"text":"冻结版本后的 Accuracy / F1 / Precision / Recall","textPreview":"冻结版本后的 Accuracy / F1 / Precision / Recall","textChars":41,"textLines":1,"bbox":[706,372,474,44]}
+{"kind":"shape","id":"sh/kvqh87u1","slide":9,"bbox":[680,445,10,10]}
+{"kind":"textbox","id":"sh/lwzyhsvm","slide":9,"text":"演示视频与真实团队过程记录","textPreview":"演示视频与真实团队过程记录","textChars":13,"textLines":1,"bbox":[706,436,474,44]}
+{"kind":"textbox","id":"sh/tgb658je","slide":9,"text":"当前评测状态：NOT_EVALUATED（拒绝用样例或模型自标结果冒充比赛指标）","textPreview":"当前评测状态：NOT_EVALUATED（拒绝用样例或模型自标结果冒充比赛指标）","textChars":40,"textLines":1,"bbox":[72,600,1100,30]}
+{"kind":"textbox","id":"sh/8f2pc3it","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1164,680,44,18]}
+{"kind":"notes","id":"nt/ul4hed","slide":9,"text":"[Sources]\n- ContractMind repository README.md and docs/verification/final-completion-audit-2026-08-14.md (verified 2026-08-14)\n- A24.docx competition requirements supplied with the project"}
+{"kind":"slide","id":"sl/y5vz6l","slide":10,"title":"ContractMind","textShapes":5}
+{"kind":"textbox","id":"sh/e5wv25gz","slide":10,"text":"ContractMind","textPreview":"ContractMind","textChars":12,"textLines":1,"bbox":[72,66,320,28]}
+{"kind":"textbox","id":"sh/18nedkfq","slide":10,"text":"把合同审核变成一条\n可追溯、可恢复、可复核的工程链路","textPreview":"把合同审核变成一条 | 可追溯、可恢复、可复核的工程链路","textChars":26,"textLines":2,"bbox":[72,190,900,150]}
+{"kind":"shape","id":"sh/g7ed4fy5","slide":10,"bbox":[72,390,112,5]}
+{"kind":"textbox","id":"sh/nupwfuxg","slide":10,"text":"下一步：完成真实盲标数据集与指标验收，形成可提交的比赛证据。","textPreview":"下一步：完成真实盲标数据集与指标验收，形成可提交的比赛证据。","textChars":30,"textLines":1,"bbox":[72,444,920,66]}
+{"kind":"textbox","id":"sh/2twv6pgb","slide":10,"text":"DEMO READY · METRICS PENDING HUMAN GOLD DATA","textPreview":"DEMO READY · METRICS PENDING HUMAN GOLD DATA","textChars":44,"textLines":1,"bbox":[72,620,760,24]}
+{"kind":"textbox","id":"sh/pw7ehkfm","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1164,680,44,18]}
+{"kind":"notes","id":"nt/y5vz6l","slide":10,"text":"[Sources]\n- ContractMind repository README.md and docs/verification/final-completion-audit-2026-08-14.md (verified 2026-08-14)\n- A24.docx competition requirements supplied with the project"}

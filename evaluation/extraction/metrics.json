@@ -1,0 +1,5 @@
+{
+  "status": "NOT_EVALUATED",
+  "reason": "需要独立人工标注的字段 gold 数据和模型预测数据",
+  "sampleCount": 0
+}

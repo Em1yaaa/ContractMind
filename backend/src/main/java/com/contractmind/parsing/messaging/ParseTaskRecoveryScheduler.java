@@ -13,6 +13,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 @Component
+@org.springframework.context.annotation.Profile("legacy-stage-api")
 public class ParseTaskRecoveryScheduler {
     private static final Logger log = LoggerFactory.getLogger(ParseTaskRecoveryScheduler.class);
     private final ContractParseTaskMapper tasks;

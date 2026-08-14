@@ -17,6 +17,7 @@ import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
 @Component
+@org.springframework.context.annotation.Profile("legacy-stage-api")
 public class ContractParseMessageListener {
     private static final Logger log = LoggerFactory.getLogger(ContractParseMessageListener.class);
     private final ContractParseTaskMapper tasks;

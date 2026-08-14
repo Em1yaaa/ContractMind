@@ -1,0 +1,4 @@
+-- OPTIONAL ONLY. Do not run for the competition refactor or against an unbacked-up database.
+-- The legacy parse/classification tables are deliberately retained to preserve existing data.
+-- After final acceptance and a verified backup, a future maintainer may design a separate
+-- archival migration. This file intentionally contains no DROP or DELETE statement.

@@ -1,151 +1,120 @@
 # ContractMind
 
-> 当前已完成第五阶段：基于 RabbitMQ 的合同异步解析、可靠发布确认、手动 ACK、数据库幂等、TTL 重试、死信、心跳恢复、前端轮询与 ADMIN 任务管理。启动、迁移和验收见 [第五阶段文档](docs/phase-5-async-parsing.md)。尚未开发 LLM、RAG、合同分类、要素抽取或风险审核。
+ContractMind 是基于 Qwen API 的企业合同智能审核与风险预警系统。浏览器只访问 Spring Boot；Spring Boot 负责鉴权、合同数据、MinIO 文件和 RabbitMQ 任务，FastAPI 负责 PaddleOCR 与 qwen-plus 协议适配。
 
-当前已完成第四阶段“合同文档解析与文本预处理”：支持 PDFBox、POI、PaddleOCR 服务、文本清洗、分段、解析状态与前端预览。启动、迁移和验收见 [第四阶段文档](docs/phase-4-document-parsing.md)。第三阶段资料仍见 [合同上传与 MinIO 文档](docs/phase-3-contract-storage.md)。
+## 当前真实能力
 
-ContractMind 是一套基于大语言模型的企业合同智能审核与风险预警系统。目标流程为：合同上传 → 文档解析 → 合同类型识别 → 关键要素抽取 → 风险条款识别 → 标准条款比对 → 审核报告生成 → 用户反馈优化。
+- JWT 登录、`ADMIN / LAW_USER / USER` 角色及合同所有者隔离。
+- PDF、DOCX、JPG/JPEG/PNG 上传到私有 MinIO；50 MB、MIME、文件签名和 SHA-256 校验。
+- DOCX、文本 PDF、扫描 PDF、图片解析；EXIF 与 0/90/180/270 度 OCR 校正。
+- `contract.audit.*` 统一 RabbitMQ 审核任务：持久消息、Confirm/Return、manual ACK、有限重试、死信、心跳和恢复扫描。
+- Qwen 严格 JSON 分类、五类关键要素、12 类风险、MySQL 标准条款比对和证据定位。
+- 版本化 MySQL 合同图谱、跨条款风险、HTML 报告、浏览器打印/导出 PDF、结构化反馈与人工修正、合同修改咨询。
+- ADMIN 审核任务与标准条款管理。
 
-当前仓库已完成应用骨架、登录与角色鉴权、合同上传与 MinIO 私有存储、PDF/DOCX/图片解析和文本预处理。尚未开发合同分类、要素抽取、风险审核、LLM、RAG、Milvus 检索或审核报告。
+正式模型路线仅为 `QwenApiProvider / qwen-plus`，未进行参数微调。不使用 Redis、Milvus、Etcd、Neo4j、ChatGLM、LoRA、本地模型或双模型。分类 Accuracy、要素 F1、风险 Precision/Recall 均为 `NOT_EVALUATED`，不能用置信度或工程测试通过率代替指标。
 
-## 技术架构
+第八阶段的离线评测基础设施已就绪，但仓库没有独立人工标注的 50 份测试合同。准备合规脱敏数据后，使用 `ai-service\.venv\Scripts\python.exe -m evaluation.run_all`；标准答案与模型预测必须分离，测试集不得用于 Prompt 优化。
 
-- 前端：Vue 3、TypeScript、Vite、Element Plus
-- 后端：Java 17、Spring Boot 3.x、Maven、MyBatis Plus、Spring Security、JWT
-- OCR 服务：Python 3.11、FastAPI、PaddleOCR（当前只负责图片 OCR）
-- 数据与中间件：MySQL 8.0、Redis 7、RabbitMQ 3、MinIO、Milvus 2、Etcd
-- 部署：Docker、Docker Compose、Nginx（应用接入阶段引入）
+## 技术栈
 
-浏览器/客户端 → Nginx → Vue 前端与 Spring Boot API；后端通过 RabbitMQ 调度 AI 服务，业务数据进入 MySQL，缓存进入 Redis，原始合同进入 MinIO，Embedding 向量进入 Milvus。Milvus 使用 Etcd 保存元数据并使用 MinIO 保存对象数据。
+- 前端：Vue 3、TypeScript、Vite、Element Plus、Pinia、Axios。
+- 后端：Java 17、Spring Boot 3.5、Spring Security、MyBatis-Plus、MySQL 8。
+- AI：Python 3.11、FastAPI、PaddleOCR、Qwen API。
+- 中间件：RabbitMQ 3、MinIO、Docker Compose。
 
-## 目录结构
+## 环境与 D 盘约束
 
-```text
-ContractMind/
-├── frontend/                 # Vue 3 前端工程骨架
-├── backend/                  # Spring Boot 后端工程骨架
-├── ai-service/               # FastAPI AI 服务工程骨架
-├── docker/
-│   ├── mysql/init.sql        # 数据库与 sys_user 基础表初始化
-│   ├── redis/redis.conf      # Redis 持久化配置
-│   ├── rabbitmq/             # RabbitMQ 扩展配置预留目录
-│   ├── minio/                # MinIO 扩展配置预留目录
-│   └── milvus/               # Milvus 扩展配置预留目录
-├── scripts/                  # 环境检查、启动和停止脚本
-├── docs/environment.md       # 完整开发环境初始化文档
-├── .env.example              # 环境变量模板（可提交）
-├── docker-compose.yml        # 本地基础服务编排
-└── README.md
+推荐 Windows 11 + PowerShell + Docker Desktop，安装 Java 17、Maven 3.9+、Node.js 20.19+、Python 3.11 和 Git。项目位于 `D:\Code\workspace\fwwb_ContractMind`。项目脚本仅设置子进程环境，TEMP、pip、Paddle、npm 和 Maven 临时目录在 `.runtime`；不修改 Java/Maven/Node/Python/Docker Desktop 全局配置。
+
+Docker Desktop 数据磁盘由用户在 `Settings > Resources > Advanced > Disk image location` 手工设置到 D 盘，项目不会自动修改。详见 [开发环境](docs/environment.md) 和 [低资源部署与恢复](docs/submission/low-resource-deployment.md)。
+
+## 首次部署
+
+```powershell
+Set-Location D:\Code\workspace\fwwb_ContractMind
+Copy-Item .env.example .env
+notepad .env
 ```
 
-## 环境要求
+用户手工填写数据库、RabbitMQ、MinIO 密码、JWT_SECRET 和 QWEN_API_KEY；不得提交 `.env`。保持 `COMPETITION_MODEL_ROUTE=QWEN_API_ONLY`、`LLM_PROVIDER=qwen_api`。现有数据库只执行尚未应用的向前迁移，不重建卷。
 
-推荐 Windows 11 + WSL2 + Docker Desktop；Linux 和 macOS 也受支持。最低需要 Git、Java 17、Maven 3.9、Node.js 20 LTS、Python 3.11、Docker Engine/Desktop 与 Docker Compose v2。建议为 Docker 分配至少 8 GB 内存、4 核 CPU 和 20 GB 可用磁盘；运行 Milvus 时推荐 12 GB 以上内存。
+## 一键分步启动
 
-详细安装说明见 [开发环境初始化文档](docs/environment.md)。
-
-如果你正在边学边做，请先阅读 [学习与开发路线](docs/learning-roadmap.md)，再按 [第一阶段启动指南](docs/phase-1-quickstart.md) 验证三个应用。
-
-登录鉴权的配置、启动和学习说明见 [第二阶段 JWT 鉴权文档](docs/phase-2-auth.md)。
-
-## 第一次安装与启动
-
-在 WSL2、Linux、macOS 的 Bash 中执行：
-
-```bash
-git clone <repository-url> ContractMind
-cd ContractMind
-cp .env.example .env
-
-# 必须修改 .env 中的示例密码；QWEN_API_KEY 可在开发 AI 服务前再配置
-bash scripts/check-env.sh
-bash scripts/start.sh
+```powershell
+Set-Location D:\Code\workspace\fwwb_ContractMind
+.\scripts\start-infrastructure.ps1
+.\scripts\start-ai-service.ps1 -QwenTimeoutSeconds 120
+.\scripts\start-backend.ps1 -QwenTimeoutSeconds 120
+.\scripts\start-frontend.ps1
+.\scripts\verify-running.ps1
+.\scripts\verify-end-to-end.ps1
 ```
 
-查看服务状态：
+基础设施脚本只启动 MySQL、RabbitMQ、MinIO。Windows 主机连接它们使用 localhost；Docker 容器之间才使用 Compose 服务名。脚本只输出 `QWEN_API_KEY loaded=True/False`，不输出 Key。访问 `http://127.0.0.1:5173`。
 
-```bash
-docker compose --env-file .env ps
-docker compose --env-file .env logs -f
+## 安全停止
+
+```powershell
+.\scripts\stop-applications.ps1
 ```
 
-基础入口：
+该脚本只停止由上述脚本登记且创建时间匹配的 AI/后端/前端进程，不按名称终止陌生 java/python/node，也不停止 Docker 数据服务。禁止执行 `docker compose down -v`，禁止删除命名卷。
 
-- MySQL：`localhost:3306`
-- Redis：`localhost:6379`
-- RabbitMQ AMQP：`localhost:5672`
-- RabbitMQ 管理台：<http://localhost:15672>
-- MinIO API：<http://localhost:9000>
-- MinIO Console：<http://localhost:9001>
-- Milvus gRPC：`localhost:19530`
-- Milvus metrics/health：<http://localhost:9091>
-- Etcd：`localhost:2379`（仅用于本地诊断）
+## 测试与构建
 
-登录用户名和密码以本机 `.env` 为准。
-
-## 停止与清理
-
-停止容器并保留数据：
-
-```bash
-bash scripts/stop.sh
+```powershell
+Set-Location D:\Code\workspace\fwwb_ContractMind\backend
+mvn.cmd test
+Set-Location ..\ai-service
+.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider
+.\.venv\Scripts\python.exe -m ruff check . --no-cache
+Set-Location ..\frontend
+npm.cmd run type-check
+npm.cmd run build
+Set-Location ..
+docker compose config --quiet
 ```
 
-重新启动仍会使用原命名卷。只有在明确需要清空本地数据时，才执行以下破坏性命令：
+安全比赛包：
 
-```bash
-docker compose --env-file .env down -v
+```powershell
+.\scripts\build-competition-package.ps1
 ```
 
-> 当前已有数据库包含需保留的用户与中文显示名称，角色升级必须执行 `docker/mysql/migrations/V002__add_user_role_code.sql`。当前项目禁止执行上述 `down -v`，除非未来已完成独立备份并明确决定废弃全部数据。
+输出为 `dist\competition-package` 和 `dist\ContractMind-competition-package.zip`，包含构建报告和 SHA-256 清单；排除 `.env`、真实合同、缓存、依赖、构建目录和 Docker 数据，并执行源目录/成品双重敏感扫描。
 
-## 开发启动流程
+## 主要 API
 
-第一次运行的完整顺序：
-
-1. 按 `docs/environment.md` 安装并验证开发工具。
-2. 将 `.env.example` 复制为 `.env`，修改所有示例密码并配置必要密钥。
-3. 执行 `bash scripts/start.sh` 启动 Docker 基础设施。
-4. 首次创建 MySQL 命名卷时，镜像会自动执行 `docker/mysql/init.sql`。
-5. 后续在 `backend/` 启动 Spring Boot 后端。
-6. 后续在 `frontend/` 启动 Vite 前端。
-7. 后续在 `ai-service/` 激活 Python 虚拟环境并启动 FastAPI。
-
-> 当前阶段只有第 1–4 步可执行；三个应用目录刻意保持为空。
+- `POST /api/auth/login`、`GET /api/auth/me`。
+- `POST /api/contracts`、`GET /api/contracts`、`GET /api/contracts/{id}`、下载地址和删除。
+- `POST /api/contracts/{id}/audit`（202）、`GET /audit-status`、`GET /audit-result`、`GET /audit-report`、`GET /graph`。
+- `POST /api/contracts/{id}/feedback`（正确/错误/遗漏/人工修改）、`POST /api/contracts/{id}/chat-advice`。
+- `GET /api/admin/audit-tasks`、`POST /api/admin/audit-tasks/{taskId}/retry`、死信摘要。
+- `/api/admin/standard-clauses` 的查询、新增、修改和删除。
 
 ## 常见问题
 
-- Docker 启动后服务仍显示 `starting`：Milvus 首次启动可能需要下载镜像和初始化存储；先执行 `docker compose ps`，再查看对应服务日志。
-- 修改 `init.sql` 没有效果：初始化脚本只在 MySQL 数据目录为空时执行。开发期需重新初始化时先确认数据可删除，再执行 `docker compose down -v` 后重启。
-- `.env` 中改了容器端口却无法连接：应用在容器网络内使用服务名和容器端口，例如 `mysql:3306`；宿主机才使用映射端口。
-- Windows 无法执行 `.sh`：在 WSL2 终端执行；也可以直接运行等价的 `docker compose --env-file .env up -d`。
-- 其他问题：参见 [故障排查](docs/environment.md#九故障排查)。
+- RabbitMQ 主机名无法解析：Windows 后端必须使用 localhost；`start-backend.ps1` 已做进程级覆盖，不修改 `.env`。
+- 图谱阶段超时：20 秒通常不足，使用 `-QwenTimeoutSeconds 120`。
+- Qwen 401/403：仅在本机检查 `.env` Key，不分享 Key 或日志全文。
+- 端口冲突：脚本显示 PID、进程名和路径，但不自动终止；由用户确认后处理。
+- DOCX 被 `FILE_INVALID` 拒绝：检查文件是否实际为旧 `.doc` 却使用 `.docx` 扩展名。
+- 审核失败：查看 audit-status 明确错误码、RabbitMQ 队列和 ADMIN 任务页；旧成功版本仍保留。
 
-## 开发规范
+## 提交材料
 
-- 分支建议：`main` 保持可发布，功能使用 `feature/<scope>`，修复使用 `fix/<scope>`。
-- Commit 建议遵循 Conventional Commits，例如 `feat: ...`、`fix: ...`、`docs: ...`、`chore: ...`。
-- 禁止提交 `.env`、API Key、真实合同、客户数据、密码、私钥和生产日志。
-- 配置通过环境变量注入；仓库只保存无敏感信息的 `.env.example`。
-- Java 使用 UTF-8、Java 17；TypeScript 开启严格模式；Python 使用独立虚拟环境并固定依赖版本。
-- 数据库结构变更在业务开发阶段统一引入 Flyway 或 Liquibase；不要依赖手工修改数据库。
-- API 使用统一错误码、请求追踪 ID 和结构化日志；敏感字段不得写入日志。
-- Pull Request 至少通过格式检查、单元测试、依赖安全检查和配置验证。
-- 合同文件与模型输入按敏感数据处理，开发数据必须脱敏并遵守最小权限原则。
+- [项目概览](docs/submission/project-overview.md)
+- [详细方案](docs/submission/detailed-solution.md)
+- [用户手册](docs/submission/user-manual.md)
+- [演示视频脚本](docs/submission/demo-video-script.md)
+- [PPT 大纲](docs/submission/ppt-outline.md)
+- [项目介绍 PPT](docs/submission/ContractMind-project-introduction.pptx)
+- [模型开发记录](docs/submission/model-development-record.md)
+- [数据集说明](docs/submission/dataset-description.md)
+- [团队日志模板](docs/submission/team-work-log-template.md)
+- [低资源部署与恢复](docs/submission/low-resource-deployment.md)
 
-## 版本基线
+## 开发约束
 
-| 组件 | 推荐/固定版本 |
-|---|---|
-| Java | 17 LTS |
-| Spring Boot | 3.x（创建工程时固定补丁版本） |
-| Maven | 3.9.x |
-| Node.js | 20 LTS |
-| Python | 3.11.x |
-| MySQL 镜像 | 8.0.40 |
-| Redis 镜像 | 7.4.2-alpine |
-| RabbitMQ 镜像 | 3.13.7-management-alpine |
-| MinIO 镜像 | RELEASE.2024-05-28T17-19-04Z |
-| Etcd 镜像 | v3.5.16 |
-| Milvus 镜像 | v2.4.23 |
-| Docker | 当前稳定版，Compose v2 |
+不得记录合同全文、Key、密码或完整 Token。模型输出必须通过白名单、严格 Schema 和证据校验；后端授权不能依赖前端。数据库只使用向前迁移，不自动 DROP。真实合同、评测原始数据和秘密禁止进入 Git 与比赛包。

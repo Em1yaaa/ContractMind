@@ -6,6 +6,7 @@
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "types": ["node"],
+    "tsBuildInfoFile": "../.runtime/cache/typescript/tsconfig.node.tsbuildinfo",
     "noEmit": true
   },
   "include": ["vite.config.ts"]

@@ -1,0 +1,1 @@
+package com.contractmind.classification.mapper;import com.baomidou.mybatisplus.core.mapper.BaseMapper;import com.contractmind.classification.entity.ClassificationResultEntity;import org.apache.ibatis.annotations.Mapper;@Mapper public interface ClassificationResultMapper extends BaseMapper<ClassificationResultEntity>{}

@@ -1,0 +1,1 @@
+"""ContractMind competition model boundary."""

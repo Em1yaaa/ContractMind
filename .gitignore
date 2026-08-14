@@ -24,3 +24,7 @@ ai-service/__pycache__/
 .ruff_cache/
 *.py[cod]
 logs/
+
+# Licensed evaluation source documents and human annotations stay local.
+.runtime/evaluation-sources/
+evaluation/private/

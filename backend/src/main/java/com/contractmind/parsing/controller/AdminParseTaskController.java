@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@org.springframework.context.annotation.Profile("legacy-stage-api")
 @RequestMapping("/api/admin")
 @SecurityRequirement(name = "bearerAuth")
 public class AdminParseTaskController {

@@ -17,6 +17,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.amqp.core.AcknowledgeMode;
 
 @Configuration
+@org.springframework.context.annotation.Profile("legacy-stage-api")
 @EnableConfigurationProperties(AsyncParsingProperties.class)
 public class RabbitParseConfiguration {
     @Bean MessageConverter parseMessageConverter(ObjectMapper objectMapper) {

@@ -1,0 +1,11 @@
+package com.contractmind.classification.mapper;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;import com.contractmind.classification.entity.ClassificationTaskEntity;import java.time.LocalDateTime;import java.util.List;import org.apache.ibatis.annotations.*;
+@Mapper public interface ClassificationTaskMapper extends BaseMapper<ClassificationTaskEntity>{
+ @Update("UPDATE contract_classification_task SET status='CLASSIFYING',attempt_count=attempt_count+1,worker_id=#{worker},started_at=COALESCE(started_at,CURRENT_TIMESTAMP(3)),heartbeat_at=CURRENT_TIMESTAMP(3),next_retry_at=NULL,updated_at=CURRENT_TIMESTAMP(3) WHERE id=#{id} AND status='PENDING'")int claim(@Param("id")Long id,@Param("worker")String worker);
+ @Update("UPDATE contract_classification_task SET heartbeat_at=CURRENT_TIMESTAMP(3),updated_at=CURRENT_TIMESTAMP(3) WHERE id=#{id} AND status='CLASSIFYING'")int heartbeat(@Param("id")Long id);
+ @Update("UPDATE contract_classification_task SET status='PENDING',worker_id=NULL,heartbeat_at=NULL,next_retry_at=#{next},failure_type='RETRYABLE',error_code=#{code},error_message=#{message},updated_at=CURRENT_TIMESTAMP(3) WHERE id=#{id} AND status='CLASSIFYING'")int markRetry(@Param("id")Long id,@Param("next")LocalDateTime next,@Param("code")String code,@Param("message")String message);
+ @Select("SELECT * FROM contract_classification_task WHERE status='PENDING' AND updated_at<#{cutoff} AND (next_retry_at IS NULL OR next_retry_at<=CURRENT_TIMESTAMP(3)) ORDER BY id LIMIT 100")List<ClassificationTaskEntity> pending(@Param("cutoff")LocalDateTime cutoff);
+ @Update("UPDATE contract_classification_task SET updated_at=CURRENT_TIMESTAMP(3) WHERE id=#{id} AND status='PENDING' AND updated_at<#{cutoff}")int reservePending(@Param("id")Long id,@Param("cutoff")LocalDateTime cutoff);
+ @Select("SELECT * FROM contract_classification_task WHERE status='CLASSIFYING' AND heartbeat_at<#{cutoff} ORDER BY id LIMIT 100")List<ClassificationTaskEntity> stuck(@Param("cutoff")LocalDateTime cutoff);
+ @Update("UPDATE contract_classification_task SET status='PENDING',worker_id=NULL,heartbeat_at=NULL,updated_at=CURRENT_TIMESTAMP(3) WHERE id=#{id} AND status='CLASSIFYING' AND heartbeat_at<#{cutoff}")int recoverStuck(@Param("id")Long id,@Param("cutoff")LocalDateTime cutoff);
+}
