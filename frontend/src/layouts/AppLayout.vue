@@ -1,0 +1,182 @@
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import {
+  LayoutDashboard,
+  ScanText,
+  Files,
+  ShieldCheck,
+  BookOpen,
+  MessageSquareText,
+  Tags,
+  ChartNoAxesCombined,
+  Settings,
+  Search,
+  Bell,
+  Menu,
+  LogOut,
+  ChevronRight,
+  CircleHelp,
+} from 'lucide-vue-next'
+import { useAuthStore } from '../stores/auth'
+import { useSystemStore } from '../stores/system'
+const route = useRoute(),
+  router = useRouter(),
+  auth = useAuthStore(),
+  system = useSystemStore()
+const open = ref(false),
+  search = ref(''),
+  offline = ref(!navigator.onLine)
+const navigation = [
+  { path: '/', label: '智能总览', icon: LayoutDashboard },
+  { path: '/review', label: '合同智能审核', icon: ScanText },
+  { path: '/contracts', label: '合同管理', icon: Files },
+  { path: '/risk-rules', label: '风险规则库', icon: ShieldCheck },
+  { path: '/standard-clauses', label: '标准条款库', icon: BookOpen },
+  { path: '/chat', label: 'AI 合同助手', icon: MessageSquareText },
+  { path: '/feedback', label: '反馈数据', icon: Tags },
+  { path: '/evaluation', label: '模型评测', icon: ChartNoAxesCombined },
+  { path: '/settings', label: '系统设置', icon: Settings },
+]
+function isActive(path: string) {
+  return path === '/' ? route.path === '/' : route.path.startsWith(path)
+}
+function searchContracts() {
+  if (search.value.trim()) {
+    void router.push({ path: '/contracts', query: { q: search.value.trim() } })
+    search.value = ''
+  }
+}
+async function logout() {
+  await auth.logout()
+  await router.replace('/login')
+}
+function connection() {
+  offline.value = !navigator.onLine
+}
+let interval: ReturnType<typeof setInterval>
+onMounted(() => {
+  void system.refresh()
+  interval = setInterval(() => {
+    void system.refresh()
+  }, 60000)
+  window.addEventListener('online', connection)
+  window.addEventListener('offline', connection)
+})
+onBeforeUnmount(() => {
+  clearInterval(interval)
+  window.removeEventListener('online', connection)
+  window.removeEventListener('offline', connection)
+})
+</script>
+<template>
+  <div class="app-shell">
+    <a class="skip-link" href="#main-content">跳转到主内容</a>
+    <button v-if="open" class="sidebar-scrim" aria-label="关闭导航" @click="open = false"></button>
+    <aside class="sidebar" :class="{ open }">
+      <router-link to="/" class="brand" aria-label="SmartContractReview 首页">
+        <span class="brand-symbol"><ShieldCheck :size="25" /></span>
+        <span>
+          <strong>ContractMind</strong>
+          <small>SMART CONTRACT REVIEW</small>
+        </span>
+      </router-link>
+      <div class="workspace-label">
+        企业法务工作台
+        <span>WORKSPACE</span>
+      </div>
+      <nav aria-label="主要导航">
+        <router-link
+          v-for="item in navigation"
+          :key="item.path"
+          :to="item.path"
+          :class="['nav-link', { active: isActive(item.path) }]"
+          :aria-current="isActive(item.path) ? 'page' : undefined"
+          @click="open = false"
+        >
+          <component :is="item.icon" :size="19" />
+          <span>{{ item.label }}</span>
+          <ChevronRight v-if="isActive(item.path)" :size="14" class="nav-arrow" />
+        </router-link>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="model-indicator">
+          <span class="status-dot" :class="{ offline: system.error }" />
+          <div>
+            <strong>
+              {{ system.status?.llm.mock ? 'Mock 离线演示' : system.status?.llm.model || '模型状态待检查' }}
+            </strong>
+            <small>
+              {{ system.status?.llm.mock ? '演示环境 · 不产生 API 费用' : '企业合同智能审核引擎' }}
+            </small>
+          </div>
+        </div>
+        <router-link to="/settings" class="help-link">
+          <CircleHelp :size="16" />
+          配置与运行检查
+          <ChevronRight :size="14" />
+        </router-link>
+        <div class="sidebar-version">
+          SmartContractReview
+          <span>v1.0</span>
+        </div>
+      </div>
+    </aside>
+    <div class="app-body">
+      <header class="app-header">
+        <div class="header-location">
+          <button class="icon-button mobile-menu" aria-label="打开导航" @click="open = !open">
+            <Menu :size="22" />
+          </button>
+          <span class="muted">工作空间</span>
+          <ChevronRight :size="14" />
+          <strong>{{ route.meta.title }}</strong>
+        </div>
+        <div class="header-actions">
+          <form class="global-search" @submit.prevent="searchContracts">
+            <Search :size="17" />
+            <input v-model="search" aria-label="全局搜索合同" placeholder="搜索合同名称..." maxlength="100" />
+            <kbd>↵</kbd>
+          </form>
+          <router-link to="/settings" class="header-system">
+            <span class="status-dot" :class="{ offline: system.error || offline }" />
+            {{ offline ? '网络离线' : system.error ? '连接异常' : '系统运行中' }}
+          </router-link>
+          <el-popover trigger="click" width="280" placement="bottom-end">
+            <template #reference>
+              <button class="icon-button" aria-label="查看审核提示"><Bell :size="19" /></button>
+            </template>
+            <p>审核结果仅供辅助判断，请重点复核高风险条款和低置信度证据。</p>
+          </el-popover>
+          <el-dropdown @command="logout">
+            <button class="user-control">
+              <span class="avatar">{{ auth.user?.display_name.slice(0, 1) || '法' }}</span>
+              <span>
+                {{ auth.user?.display_name }}
+                <small>{{ auth.isAdmin ? '管理员' : '审核员' }}</small>
+              </span>
+            </button>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="logout">
+                  <LogOut :size="15" />
+                  退出登录
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
+      </header>
+      <div v-if="offline" class="offline-banner" role="status">
+        当前网络离线。若本机服务仍运行，Mock 审核与本地 OCR 可继续使用。
+      </div>
+      <main id="main-content" tabindex="-1" class="main-content">
+        <router-view v-slot="{ Component }"><component :is="Component" :key="route.path" /></router-view>
+      </main>
+      <footer class="app-footer">
+        <span>SmartContractReview · 企业合同智能审核与风险预警系统</span>
+        <span>所有审核结论均需专业法务确认</span>
+      </footer>
+    </div>
+  </div>
+</template>

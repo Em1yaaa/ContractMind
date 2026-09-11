@@ -1,0 +1,5 @@
+# Optional primary OCR engine. Core installation includes lightweight RapidOCR fallback.
+paddlepaddle>=3.0,<4
+paddleocr>=3.0,<4
+# Optional external Tesseract engine adapter:
+pytesseract>=0.3.13,<1

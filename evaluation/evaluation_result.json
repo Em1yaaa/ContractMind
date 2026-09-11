@@ -1,0 +1,32 @@
+{
+  "evaluation_id": 3,
+  "dataset": "A24 Synthetic Demo v1",
+  "synthetic": true,
+  "provider": "mock",
+  "model": "mock-keyword-v1",
+  "prompt_version": "v1",
+  "metrics": {
+    "classification_accuracy": 1.0,
+    "classification_correct": 10,
+    "sample_count": 10,
+    "elements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "true_positive": 60,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    "risks": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "true_positive": 50,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    "missing_predictions": [],
+    "extra_prediction_ids": [],
+    "metric_version": "micro-exact-v1"
+  }
+}

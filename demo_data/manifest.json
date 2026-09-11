@@ -1,0 +1,72 @@
+[
+  {
+    "id": "purchase_normal",
+    "file": "purchase_normal.docx",
+    "contract_type": "PURCHASE",
+    "synthetic": true,
+    "risk_variant": false
+  },
+  {
+    "id": "purchase_risk",
+    "file": "purchase_risk.docx",
+    "contract_type": "PURCHASE",
+    "synthetic": true,
+    "risk_variant": true
+  },
+  {
+    "id": "sales_normal",
+    "file": "sales_normal.docx",
+    "contract_type": "SALES",
+    "synthetic": true,
+    "risk_variant": false
+  },
+  {
+    "id": "sales_risk",
+    "file": "sales_risk.docx",
+    "contract_type": "SALES",
+    "synthetic": true,
+    "risk_variant": true
+  },
+  {
+    "id": "nda_normal",
+    "file": "nda_normal.docx",
+    "contract_type": "NDA",
+    "synthetic": true,
+    "risk_variant": false
+  },
+  {
+    "id": "nda_risk",
+    "file": "nda_risk.docx",
+    "contract_type": "NDA",
+    "synthetic": true,
+    "risk_variant": true
+  },
+  {
+    "id": "outsourcing_normal",
+    "file": "outsourcing_normal.docx",
+    "contract_type": "OUTSOURCING",
+    "synthetic": true,
+    "risk_variant": false
+  },
+  {
+    "id": "outsourcing_risk",
+    "file": "outsourcing_risk.docx",
+    "contract_type": "OUTSOURCING",
+    "synthetic": true,
+    "risk_variant": true
+  },
+  {
+    "id": "employment_normal",
+    "file": "employment_normal.docx",
+    "contract_type": "EMPLOYMENT",
+    "synthetic": true,
+    "risk_variant": false
+  },
+  {
+    "id": "employment_risk",
+    "file": "employment_risk.docx",
+    "contract_type": "EMPLOYMENT",
+    "synthetic": true,
+    "risk_variant": true
+  }
+]

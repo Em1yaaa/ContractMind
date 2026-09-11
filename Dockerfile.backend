@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 fonts-noto-cjk && rm -rf /var/lib/apt/lists/*
+COPY backend /app/backend
+RUN pip install --no-cache-dir -e /app/backend
+COPY demo_data /app/demo_data
+COPY evaluation /app/evaluation
+RUN mkdir -p /app/storage /app/logs
+EXPOSE 8000
+CMD ["sh", "-c", "python -m alembic -c backend/alembic.ini upgrade head && python -m app.scripts.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"]

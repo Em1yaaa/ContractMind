@@ -1,0 +1,197 @@
+[
+  {
+    "id": "purchase_normal",
+    "file": "purchase_normal.docx",
+    "contract_type": "PURCHASE",
+    "elements": {
+      "party_a": "澄川智造有限公司（合成主体）",
+      "party_b": "远岑技术有限公司（合成主体）",
+      "signing_date": "2026-09-01",
+      "amount": "100000",
+      "start_date": "2026-09-01",
+      "end_date": "2027-08-31"
+    },
+    "risks": []
+  },
+  {
+    "id": "purchase_risk",
+    "file": "purchase_risk.docx",
+    "contract_type": "PURCHASE",
+    "elements": {
+      "party_a": "澄川智造有限公司（合成主体）",
+      "party_b": "远岑技术有限公司（合成主体）",
+      "signing_date": "2026-09-01",
+      "amount": "100000",
+      "start_date": "2026-09-01",
+      "end_date": "2027-08-31"
+    },
+    "risks": [
+      "UNLIMITED_LIABILITY",
+      "EXCESSIVE_PENALTY",
+      "UNILATERAL_TERMINATION",
+      "LONG_PAYMENT",
+      "UNCLEAR_ACCEPTANCE",
+      "UNCLEAR_IP",
+      "UNBALANCED_CONFIDENTIALITY",
+      "UNEQUAL_COMPENSATION",
+      "UNILATERAL_CHANGE",
+      "UNFAIR_OBLIGATIONS"
+    ]
+  },
+  {
+    "id": "sales_normal",
+    "file": "sales_normal.docx",
+    "contract_type": "SALES",
+    "elements": {
+      "party_a": "澄川智造有限公司（合成主体）",
+      "party_b": "远岑技术有限公司（合成主体）",
+      "signing_date": "2026-09-01",
+      "amount": "100000",
+      "start_date": "2026-09-01",
+      "end_date": "2027-08-31"
+    },
+    "risks": []
+  },
+  {
+    "id": "sales_risk",
+    "file": "sales_risk.docx",
+    "contract_type": "SALES",
+    "elements": {
+      "party_a": "澄川智造有限公司（合成主体）",
+      "party_b": "远岑技术有限公司（合成主体）",
+      "signing_date": "2026-09-01",
+      "amount": "100000",
+      "start_date": "2026-09-01",
+      "end_date": "2027-08-31"
+    },
+    "risks": [
+      "UNLIMITED_LIABILITY",
+      "EXCESSIVE_PENALTY",
+      "UNILATERAL_TERMINATION",
+      "LONG_PAYMENT",
+      "UNCLEAR_ACCEPTANCE",
+      "UNCLEAR_IP",
+      "UNBALANCED_CONFIDENTIALITY",
+      "UNEQUAL_COMPENSATION",
+      "UNILATERAL_CHANGE",
+      "UNFAIR_OBLIGATIONS"
+    ]
+  },
+  {
+    "id": "nda_normal",
+    "file": "nda_normal.docx",
+    "contract_type": "NDA",
+    "elements": {
+      "party_a": "澄川智造有限公司（合成主体）",
+      "party_b": "远岑技术有限公司（合成主体）",
+      "signing_date": "2026-09-01",
+      "amount": "100000",
+      "start_date": "2026-09-01",
+      "end_date": "2027-08-31"
+    },
+    "risks": []
+  },
+  {
+    "id": "nda_risk",
+    "file": "nda_risk.docx",
+    "contract_type": "NDA",
+    "elements": {
+      "party_a": "澄川智造有限公司（合成主体）",
+      "party_b": "远岑技术有限公司（合成主体）",
+      "signing_date": "2026-09-01",
+      "amount": "100000",
+      "start_date": "2026-09-01",
+      "end_date": "2027-08-31"
+    },
+    "risks": [
+      "UNLIMITED_LIABILITY",
+      "EXCESSIVE_PENALTY",
+      "UNILATERAL_TERMINATION",
+      "LONG_PAYMENT",
+      "UNCLEAR_ACCEPTANCE",
+      "UNCLEAR_IP",
+      "UNBALANCED_CONFIDENTIALITY",
+      "UNEQUAL_COMPENSATION",
+      "UNILATERAL_CHANGE",
+      "UNFAIR_OBLIGATIONS"
+    ]
+  },
+  {
+    "id": "outsourcing_normal",
+    "file": "outsourcing_normal.docx",
+    "contract_type": "OUTSOURCING",
+    "elements": {
+      "party_a": "澄川智造有限公司（合成主体）",
+      "party_b": "远岑技术有限公司（合成主体）",
+      "signing_date": "2026-09-01",
+      "amount": "100000",
+      "start_date": "2026-09-01",
+      "end_date": "2027-08-31"
+    },
+    "risks": []
+  },
+  {
+    "id": "outsourcing_risk",
+    "file": "outsourcing_risk.docx",
+    "contract_type": "OUTSOURCING",
+    "elements": {
+      "party_a": "澄川智造有限公司（合成主体）",
+      "party_b": "远岑技术有限公司（合成主体）",
+      "signing_date": "2026-09-01",
+      "amount": "100000",
+      "start_date": "2026-09-01",
+      "end_date": "2027-08-31"
+    },
+    "risks": [
+      "UNLIMITED_LIABILITY",
+      "EXCESSIVE_PENALTY",
+      "UNILATERAL_TERMINATION",
+      "LONG_PAYMENT",
+      "UNCLEAR_ACCEPTANCE",
+      "UNCLEAR_IP",
+      "UNBALANCED_CONFIDENTIALITY",
+      "UNEQUAL_COMPENSATION",
+      "UNILATERAL_CHANGE",
+      "UNFAIR_OBLIGATIONS"
+    ]
+  },
+  {
+    "id": "employment_normal",
+    "file": "employment_normal.docx",
+    "contract_type": "EMPLOYMENT",
+    "elements": {
+      "party_a": "澄川智造有限公司（合成主体）",
+      "party_b": "示例员工（合成人物）",
+      "signing_date": "2026-09-01",
+      "amount": "100000",
+      "start_date": "2026-09-01",
+      "end_date": "2027-08-31"
+    },
+    "risks": []
+  },
+  {
+    "id": "employment_risk",
+    "file": "employment_risk.docx",
+    "contract_type": "EMPLOYMENT",
+    "elements": {
+      "party_a": "澄川智造有限公司（合成主体）",
+      "party_b": "示例员工（合成人物）",
+      "signing_date": "2026-09-01",
+      "amount": "100000",
+      "start_date": "2026-09-01",
+      "end_date": "2027-08-31"
+    },
+    "risks": [
+      "UNLIMITED_LIABILITY",
+      "EXCESSIVE_PENALTY",
+      "UNILATERAL_TERMINATION",
+      "LONG_PAYMENT",
+      "UNCLEAR_ACCEPTANCE",
+      "UNCLEAR_IP",
+      "UNBALANCED_CONFIDENTIALITY",
+      "UNEQUAL_COMPENSATION",
+      "UNILATERAL_CHANGE",
+      "UNFAIR_OBLIGATIONS"
+    ]
+  }
+]
