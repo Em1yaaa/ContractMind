@@ -1,0 +1,6 @@
+{
+  "started_at": "2026-11-03T10:02:14.918244+08:00",
+  "model_id": "Qwen3.8-27B-NVFP4",
+  "dataset_sha256": "1a50afdd7992994d13fbc3370371cd80e13fd6a4df132ba119bade3646d35554",
+  "scope": "synthetic risk-only controls; supplied contract type"
+}

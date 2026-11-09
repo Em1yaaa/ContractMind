@@ -1,5 +1,6 @@
 import logging
 import re
+import time
 from dataclasses import asdict
 
 from sqlalchemy import select, update
@@ -7,6 +8,7 @@ from sqlalchemy import select, update
 from app.core.config import get_settings
 from app.core.database import SessionLocal
 from app.core.errors import AppError
+from app.llm.prompts import VERSION
 from app.llm.service import LLMService
 from app.models import (
     Contract,
@@ -27,6 +29,7 @@ from app.report.service import ReportService
 from app.repositories.contracts import contract_result
 from app.risk_engine.engine import HybridRiskEngine
 from app.risk_engine.scoring import RiskScoreService
+from app.risk_engine.taxonomy import systemic_assessment
 from app.schemas.domain import Classification, ElementResult, ReviewSummary
 from app.services.elements import FIELD_DEFINITIONS
 from app.services.standards import StandardClauseMatcher
@@ -58,8 +61,39 @@ class ReviewPipeline:
             version = task.review_version
             llm = LLMService(db, contract_id, task.id)
             warnings: list[str] = []
+            stage_results: dict[str, dict] = {}
+            active_stage: str | None = None
+            stage_started = time.perf_counter()
+            stage_llm_warning_count = 0
+
+            def stage_result(name: str, status: str, message: str) -> None:
+                current = stage_results.get(name)
+                duration = (
+                    round(time.perf_counter() - stage_started, 3)
+                    if name == active_stage
+                    else (current or {}).get("duration_seconds", 0)
+                )
+                if current and current["status"] == "DEGRADED" and status == "SUCCESS":
+                    return
+                stage_results[name] = {
+                    "status": status,
+                    "message": message,
+                    "duration_seconds": duration,
+                }
+                task.result_snapshot = {
+                    **(task.result_snapshot or {}),
+                    "stage_results": dict(stage_results),
+                }
 
             def stage(name: str, progress: int, description: str) -> None:
+                nonlocal active_stage, stage_started, stage_llm_warning_count
+                if active_stage:
+                    if len(llm.warnings) > stage_llm_warning_count:
+                        stage_result(active_stage, "DEGRADED", "模型调用已使用降级结果")
+                    else:
+                        stage_result(active_stage, "SUCCESS", "阶段完成")
+                active_stage, stage_started = name, time.perf_counter()
+                stage_llm_warning_count = len(llm.warnings)
                 task.stage, task.progress, task.stage_description = name, progress, description
                 contract.warnings = list(dict.fromkeys(warnings + llm.warnings))
                 db.commit()
@@ -90,6 +124,7 @@ class ReviewPipeline:
                 db.add_all(pages)
                 db.commit()
                 stage("OCR", 15, "识别扫描页面；电子文本直接保留")
+                warning_count = len(warnings)
                 for page in pages:
                     if page.extraction_method != "NEEDS_OCR":
                         continue
@@ -111,6 +146,8 @@ class ReviewPipeline:
                         page.extraction_method, page.warning = "OCR_FAILED", exc.message
                         warnings.append(f"第{page.page_number}页 OCR 失败：{exc.message}")
                     db.commit()
+                if len(warnings) > warning_count:
+                    stage_result("OCR", "DEGRADED", "部分页面 OCR 未完整完成，已保留可用文本")
                 contract.normalized_text = "\n".join(page.normalized_text for page in pages)
                 contract.status = "PARSED"
                 db.commit()
@@ -124,6 +161,8 @@ class ReviewPipeline:
                 ]
                 db.add_all(visuals)
                 warnings.extend(visual_warnings)
+                if visual_warnings:
+                    stage_result("VISUAL_ANALYSIS", "DEGRADED", "视觉检查含需人工复核的结果")
                 db.commit()
                 if not contract.normalized_text.strip():
                     raise AppError(
@@ -149,13 +188,17 @@ class ReviewPipeline:
                     )
                 except AppError as exc:
                     warnings.append(f"合同分类未完成 ({exc.code})；类型保留 OTHER")
+                    stage_result("CLASSIFICATION", "DEGRADED", f"模型分类失败 ({exc.code})")
                     contract.contract_type, contract.classification = (
                         "OTHER",
                         {"reason": exc.message, "confidence": 0, "evidence": ""},
                     )
                 db.commit()
                 stage("ELEMENT_EXTRACTION", 43, "分块提取主体、金额、日期与履行要素")
+                warning_count = len(warnings)
                 elements = self._elements(contract.normalized_text, pages, llm, warnings)
+                if len(warnings) > warning_count:
+                    stage_result("ELEMENT_EXTRACTION", "DEGRADED", "部分要素批次不可用，已保留有效证据")
                 db.add_all(
                     [
                         ContractElement(contract_id=contract_id, review_version=version, **element)
@@ -187,22 +230,33 @@ class ReviewPipeline:
                             provider=provider,
                             model=model,
                             llm_call_id=call_id,
+                            prompt_version=VERSION,
                             **risk.model_dump(),
                         )
                     )
                 db.add_all(stored_risks)
                 warnings.extend(risk_warnings)
+                if risk_warnings:
+                    stage_result("RISK_ANALYSIS", "DEGRADED", "部分模型分析或定向复核未完整完成，已保留有效结果")
                 db.commit()
                 stage("CLAUSE_COMPARISON", 74, "检索企业标准候选并比较实质差异")
                 standards = list(db.scalars(select(StandardClause).where(StandardClause.enabled.is_(True))))
                 comparisons, missing, standard_warnings = StandardClauseMatcher().compare(
-                    standards, clauses, contract.contract_type, contract_id, version, llm
+                    standards,
+                    clauses,
+                    contract.contract_type,
+                    contract_id,
+                    version,
+                    llm,
+                    elements=elements,
                 )
                 db.add_all(comparisons)
                 db.commit()
                 stage("MISSING_CLAUSE", 84, "记录未检索到的必备条款并计算风险评分")
                 db.add_all(missing)
                 warnings.extend(standard_warnings)
+                if standard_warnings:
+                    stage_result("CLAUSE_COMPARISON", "DEGRADED", "部分标准条款模型比对失败，已保留文本候选")
                 score = RiskScoreService().calculate(stored_risks, missing, visuals)
                 contract.risk_score, contract.score_breakdown = (
                     score["score"],
@@ -213,30 +267,21 @@ class ReviewPipeline:
                 try:
                     summary = llm.call(
                         "review_summary",
-                        {
-                            "contract_type": contract.contract_type,
-                            "score": score["score"],
-                            "elements": elements,
-                            "risks": [
-                                {"risk_name": r.risk_name, "risk_level": r.risk_level, "reason": r.reason}
-                                for r in stored_risks
-                            ],
-                            "missing": [{"name": m.name, "risk_level": m.risk_level} for m in missing],
-                            "visual": [
-                                {"finding_type": v.finding_type, "status": v.status, "reason": v.reason}
-                                for v in visuals
-                            ],
-                            "deviations": [
-                                {"name": c.standard_name, "status": c.status}
-                                for c in comparisons
-                                if c.status != "MATCH"
-                            ],
-                        },
+                        self._summary_payload(
+                            contract.contract_type,
+                            score["score"],
+                            elements,
+                            stored_risks,
+                            missing,
+                            visuals,
+                            comparisons,
+                        ),
                         ReviewSummary,
                     )
                     contract.summary = summary.model_dump()
                 except AppError as exc:
                     warnings.append(f"AI 总结生成失败 ({exc.code})；请人工复核已保存结果")
+                    stage_result("SUMMARY", "DEGRADED", f"AI 总结生成失败 ({exc.code})")
                     contract.summary = {
                         "overall_assessment": "AI 总结不可用，保留已完成的证据、规则和评分结果。",
                         "top_issues": [],
@@ -248,6 +293,9 @@ class ReviewPipeline:
                 output = ReportService().save(contract_result(db, contract))
                 if not output["pdf"]:
                     warnings.append("PDF 生成失败，HTML 报告仍可导出")
+                    stage_result("REPORT", "DEGRADED", "PDF 生成失败，HTML 报告可用")
+                else:
+                    stage_result("REPORT", "SUCCESS", "HTML 与 PDF 报告已生成")
                 contract.status, task.status, task.progress = "COMPLETED", "SUCCESS", 100
                 task.finished_at, task.stage_description = utcnow(), "审核完成，请结合证据进行人工复核"
                 contract.warnings = list(dict.fromkeys(warnings + llm.warnings))
@@ -260,6 +308,7 @@ class ReviewPipeline:
                     "warnings": contract.warnings,
                     "status": contract.status,
                     "reviewed_at": contract.reviewed_at.isoformat(),
+                    "stage_results": stage_results,
                 }
                 db.commit()
             except Exception as exc:
@@ -276,6 +325,8 @@ class ReviewPipeline:
                     contract.status, task.status = "FAILED", "FAILED"
                     contract.warnings = list(dict.fromkeys(warnings + llm.warnings))
                     task.error_code, task.error_message, task.finished_at = code, message, utcnow()
+                    if active_stage:
+                        stage_result(active_stage, "FAILED", message)
                     db.commit()
                     logger.error(
                         "review_failed",
@@ -312,14 +363,15 @@ class ReviewPipeline:
                     ):
                         warnings.append(f"丢弃无原文依据的要素：{FIELD_DEFINITIONS[element.key]}")
                         continue
-                    element.label = FIELD_DEFINITIONS[element.key]
-                    element.page_number, element.bbox = locate_evidence(element.source_text, pages)
-                    if element.key not in found or found[element.key].confidence < element.confidence:
-                        found[element.key] = element
+                    item = element.model_dump()
+                    item["label"] = FIELD_DEFINITIONS[element.key]
+                    item["page_number"], item["bbox"] = locate_evidence(element.source_text, pages)
+                    if element.key not in found or found[element.key]["confidence"] < element.confidence:
+                        found[element.key] = item
             except AppError as exc:
                 warnings.append(f"部分要素提取失败 ({exc.code})，未猜测缺失值")
         return [
-            found[key].model_dump()
+            found[key]
             if key in found
             else {
                 "key": key,
@@ -333,3 +385,54 @@ class ReviewPipeline:
             }
             for key, label in FIELD_DEFINITIONS.items()
         ]
+
+    @staticmethod
+    def _summary_payload(
+        contract_type: str,
+        score: int,
+        elements: list[dict],
+        risks: list,
+        missing: list,
+        visuals: list,
+        comparisons: list,
+    ) -> dict:
+        """Keep the final model call focused on the highest-value structured facts."""
+        priority = {"HIGH": 0, "MEDIUM": 1, "LOW": 2}
+        ordered_risks = sorted(risks, key=lambda risk: priority.get(risk.risk_level, 3))[:12]
+        assessment = systemic_assessment(
+            {risk.risk_type for risk in risks if getattr(risk, "risk_type", None)}
+        )
+        return {
+            "contract_type": contract_type,
+            "score": score,
+            "systemic_assessment": assessment,
+            "elements": [
+                {"key": item["key"], "value": item["value"]}
+                for item in elements
+                if item.get("value") is not None
+            ][:19],
+            "risks": [
+                {
+                    "risk_name": risk.risk_name,
+                    "risk_level": risk.risk_level,
+                    "reason": risk.reason[:180],
+                }
+                for risk in ordered_risks
+            ],
+            "missing": [
+                {"name": item.name, "risk_level": item.risk_level} for item in missing[:8]
+            ],
+            "visual": [
+                {
+                    "finding_type": item.finding_type,
+                    "status": item.status,
+                    "reason": item.reason[:160],
+                }
+                for item in visuals[:8]
+            ],
+            "deviations": [
+                {"name": item.standard_name, "status": item.status}
+                for item in comparisons
+                if item.status != "MATCH"
+            ][:10],
+        }

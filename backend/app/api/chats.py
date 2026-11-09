@@ -1,8 +1,9 @@
 from fastapi import APIRouter
 from sqlalchemy import select
 
-from app.api.dependencies import DB, CurrentUser
+from app.api.dependencies import DB, CurrentUser, ModelSettings
 from app.core.errors import AppError
+from app.llm.factory import LLMFactory
 from app.models import ChatMessage, ChatSession
 from app.repositories.contracts import get_contract, serialize
 from app.schemas.domain import MessageInput
@@ -53,6 +54,8 @@ def messages(session_id: int, db: DB, user: CurrentUser):
 
 
 @router.post("/chat/sessions/{session_id}/messages", status_code=201)
-def message(session_id: int, body: MessageInput, db: DB, user: CurrentUser):
+def message(session_id: int, body: MessageInput, db: DB, user: CurrentUser, config: ModelSettings):
     session, contract = accessible_session(db, session_id, user)
-    return serialize(answer_message(db, session, contract, body.content.strip()))
+    if body.review_version is not None and body.review_version != contract.review_version:
+        raise AppError("CHAT_VERSION_CHANGED", "请切换到合同最新审核版本，再继续对话或修改条款。", 409)
+    return serialize(answer_message(db, session, contract, body.content.strip(), LLMFactory.create(config)))

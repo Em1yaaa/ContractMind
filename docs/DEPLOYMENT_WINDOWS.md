@@ -1,5 +1,7 @@
 # Windows 部署与故障处理
 
+本文件描述通用本机部署。校内 Windows Server 2016、172.22.11.11、前端5174和后端8001的独立部署流程见根目录 [SERVER_DEPLOYMENT.md](../SERVER_DEPLOYMENT.md)。
+
 ## 安装顺序
 
 1. Python 3.11 x64 + Node 22.12+/24 + MySQL 8。MySQL 单独创建应用账号和 utf8mb4 数据库；脚本不会安装/修改系统 MySQL 服务。

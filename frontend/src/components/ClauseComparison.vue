@@ -1,23 +1,39 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { LocateFixed, Plus, ChevronDown } from 'lucide-vue-next'
 import type { Comparison, MissingClause } from '../types'
 import { comparisonNames } from '../utils/format'
 import StatusBadge from './StatusBadge.vue'
 import RiskBadge from './RiskBadge.vue'
-defineProps<{ comparisons: Comparison[]; missing: MissingClause[] }>()
+const props = defineProps<{ comparisons: Comparison[]; missing: MissingClause[] }>()
 defineEmits<{ locate: [clause: string] }>()
 const open = ref<number | null>(null)
+const keyMissing = computed(() =>
+  props.missing.filter((item) => item.missing_type === 'KEY_REQUIRED_MISSING'),
+)
+const standardMissing = computed(() =>
+  props.missing.filter((item) => item.missing_type !== 'KEY_REQUIRED_MISSING'),
+)
 </script>
 <template>
   <div class="comparison-panel">
     <p class="panel-explainer">基于企业配置的标准条款检索与语义比对；文本相似度不等同于法律等价性。</p>
-    <div v-if="missing.length" class="missing-summary">
+    <div v-if="keyMissing.length" class="missing-summary">
       <h4>
         <Plus :size="16" />
-        {{ missing.length }} 项必备条款待补充
+        {{ keyMissing.length }} 项关键缺失条款
       </h4>
-      <div v-for="item in missing" :key="item.id">
+      <div v-for="item in keyMissing" :key="item.id">
+        <RiskBadge :level="item.risk_level" />
+        <span>{{ item.name }}</span>
+      </div>
+    </div>
+    <div v-if="standardMissing.length" class="missing-summary standard-item-summary">
+      <h4>
+        <Plus :size="16" />
+        {{ standardMissing.length }} 项其他企业标准项缺失
+      </h4>
+      <div v-for="item in standardMissing" :key="item.id">
         <RiskBadge :level="item.risk_level" />
         <span>{{ item.name }}</span>
       </div>

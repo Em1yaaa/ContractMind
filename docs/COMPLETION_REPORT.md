@@ -1,6 +1,6 @@
 # 项目完成报告
 
-验证日期：2026-09-11。项目为 **SmartContractReview / 基于大模型的企业合同智能审核与风险预警系统**，界面品牌 ContractMind。代码直接位于当前 ContractMind 根目录，保留用户提供的 `参考资料/A24.docx`。
+验证日期：2026-09-12。项目为 **SmartContractReview / 基于大模型的企业合同智能审核与风险预警系统**，界面品牌 ContractMind。代码直接位于当前 ContractMind 根目录，保留用户提供的 `参考资料/A24.docx`。
 
 ## 当前可用入口
 
@@ -11,9 +11,9 @@
 | Swagger / ReDoc | http://127.0.0.1:8000/docs / redoc |
 | 健康检查 | http://127.0.0.1:8000/api/v1/health |
 | 演示登录 | admin / Demo@2026! |
-| 当前数据库 | SQLite 开发库 `storage/dev.db` |
-| 当前文本模型 | Mock，离线关键词逻辑 |
-| 当前 OCR | 配置首选Paddle；未安装，实际回退RapidOCR ONNX CPU |
+| 当前数据库 | MySQL（连接与健康检查正常） |
+| 当前文本模型 | Qwen 兼容 Provider；自动测试固定 Mock |
+| 当前 OCR | RapidOCR ONNX CPU正式主引擎；PaddleOCR保留为可选增强 |
 | 当前视觉 | OpenCV候选检测，视觉大模型关闭 |
 
 按用户最终要求使用5173和8000；复查时旧项目已停止，端口空闲。前后端由Windows启动脚本运行。演示库中保留开发/测试/评测创建的合成合同与历史记录，列表数量会随后续演示变化。
@@ -32,10 +32,10 @@
 |---|---|---|
 | Python依赖与import | 虚拟环境安装成功，pip check无冲突 | backend/requirements-lock.txt |
 | Ruff | 通过 | verification/check.log |
-| pytest | **42 passed，0失败**，约9.6秒；2条第三方弃用提示 | verification/pytest.xml |
+| pytest | **93 passed，0失败**；2条第三方弃用提示 | verification/pytest.xml |
 | TypeScript | vue-tsc通过 | verification/check.log |
 | 生产构建 | Vite构建成功 | verification/frontend-build.log |
-| 浏览器端到端 | **4 passed，0失败**，37.7秒，真实Edge浏览器 | verification/playwright.json |
+| 浏览器端到端 | **5 passed，0失败**，真实Edge浏览器；含有序多图上传和双页审核 | verification/playwright.json |
 | SQLite API全链路 | DOCX、电子PDF、扫描PDF审核/报告/对话/反馈通过 | verification/api_smoke_sqlite.json |
 | 全格式扩展验收 | DOCX、电子PDF、扫描PDF、PNG、JPG、混合PDF共6份全部通过 | verification/api_smoke_all_formats.json |
 | MySQL8实际使用 | 隔离MySQL8.0.26迁移、中文数据、DOCX/PDF审核/报告/对话/反馈通过 | verification/api_smoke_mysql.json |
@@ -44,7 +44,7 @@
 | Windows脚本 | PowerShell5.1安装后端/迁移/seed/生成Demo、启停/重启、统一检查实际运行 | scripts、verification/check.log |
 | Docker | Compose配置检查通过；引擎未运行，未启动容器 | docker-compose.yml |
 
-浏览器4项覆盖：扫描文件至PDF下载完整流程；新增风险规则在新审核生效；1920/1366/390宽度响应式；重审v2、切回v1、清除选择回到当前版本及详情窄屏。另对隐藏跳转链接进行视觉与键盘焦点检查。
+浏览器5项覆盖：多图自然排序/人工调序/双页审核；扫描文件至PDF下载完整流程；新增风险规则在新审核生效；1920/1366/390宽度响应式；重审v2、切回v1、清除选择回到当前版本及详情窄屏。另对多图上传桌面/手机布局、隐藏跳转链接和键盘焦点进行检查。
 
 构建仍有Element Plus/ECharts单块大于500KB的体积提示，不是构建失败。pytest第三方提示为Starlette TestClient/httpx与AnyIO别名弃用，不影响当前通过结果；后续升级依赖时应复测。
 
@@ -62,13 +62,15 @@
 
 ### 评测
 
-10份合成DOCX，5类型各正常/风险一份。最新基线运行：分类10/10；要素TP60/FP0/FN0；风险TP50/FP0/FN0，precision/recall/F1为1.0。见 `evaluation/evaluation_result.json` 与 `predictions.json`。
+早期 Mock 基线包含10份合成DOCX，5类型各正常/风险一份：分类10/10；要素TP60/FP0/FN0；风险TP50/FP0/FN0，precision/recall/F1为1.0。见 `evaluation/evaluation_result.json` 与 `predictions.json`。
+
+正式离线 `contracts_v1` 新增30份电子DOCX及逐份Ground Truth，PURCHASE、SALES、SERVICE、TECHNOLOGY、LEASE各6份，每类LOW/MEDIUM/HIGH各2份；校验器结果为30/30有效。运行器支持existing-results、显式安全门控的API模式、逐份落盘和断点续跑。本轮没有执行真实Qwen的30份全量评测，因此尚无可报告的模型分数。
 
 数据与规则开发重叠，不能宣称已达到A24真实分类85%、要素F1 80%、风险precision/recall75%目标。调试时临时E2E规则曾造成额外5次风险命中，该次评测记录保留；删除确切测试规则后重新运行基线，而未改变标注以提高分数。正式评测应冻结规则/标准与模型配置并使用独立专家标注集。
 
 ## 降级与未验证边界
 
-- Qwen、Local和VLM适配已实现并有模拟HTTP/结构测试；当前未配置真实服务，未联调真实生成。验证方式：配置.env后重启，在系统设置测试并上传脱敏合同。
+- Qwen 兼容接口已由人工审核流程连通；自动测试固定使用 Mock/MockTransport，不消耗真实模型。Local 和 VLM 仍需在对应部署环境验证。
 - PaddleOCR 3.x适配已实现，当前未安装验证；实际OCR走RapidOCR。Tesseract为可选实现，需额外安装系统引擎和中文语言包。
 - 无印章真伪、签字有效性或笔迹身份鉴定；复杂骑缝章、黑白印章、主体内部文字可靠匹配未实现，主体匹配UNVERIFIED。
 - DOCX仅段落/表格逻辑页，不还原Word分页、不分析内嵌签章图片；扫描PDF/图片用于视觉演示。

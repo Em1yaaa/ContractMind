@@ -1,0 +1,52 @@
+{
+  "contract_id": "CTRL-019",
+  "risks": [
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方任意解除且拒绝结算",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 委托人无需说明事由即可终止合作，已完成工作的费用不予结算。",
+      "evidence": "委托人无需说明事由即可终止合作，已完成工作的费用不予结算。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "条款赋予一方无需说明事由即可终止合同的权利，且明确约定已完成工作的费用不予结算，属于任意解除且拒绝补偿。",
+      "potential_impact": "供货方可能因采购方任意终止合同而承担全部履约成本却无法获得对价，导致资金损失。",
+      "matched_rule": null,
+      "suggestion": "建议明确解除事由（如根本违约），并约定对已完成工作部分的合理结算机制。",
+      "suggested_clause": "甲方如需提前终止合同，应提前合理期限书面通知乙方。对于乙方已实际完成并交付的工作，甲方应按实际完成比例支付相应费用。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis"
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方任意解除且拒绝结算",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 委托人无需说明事由即可终止合作，已完成工作的费用不予结算。",
+      "evidence": "委托人无需说明事由即可终止合作，已完成工作的费用不予结算。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "条款赋予一方无需说明事由即可终止合同的权利，且明确约定已完成工作的费用不予结算，属于任意解除且拒绝补偿。",
+      "potential_impact": "供货方可能因采购方任意终止合同而承担全部履约成本却无法获得对价，导致资金损失。",
+      "matched_rule": null,
+      "suggestion": "建议明确解除事由（如根本违约），并约定对已完成工作部分的合理结算机制。",
+      "suggested_clause": "甲方如需提前终止合同，应提前合理期限书面通知乙方。对于乙方已实际完成并交付的工作，甲方应按实际完成比例支付相应费用。",
+      "confidence": 0.95,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [],
+  "calls": [
+    {
+      "task": "risk_analysis",
+      "error": null
+    }
+  ],
+  "duration_seconds": 5.782
+}

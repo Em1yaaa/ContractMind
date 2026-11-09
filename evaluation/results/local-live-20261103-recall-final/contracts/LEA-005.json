@@ -1,0 +1,545 @@
+{
+  "contract_id": "LEA-005",
+  "contract_type": "LEASE",
+  "elements": {
+    "contract_name": {
+      "raw": "车辆租赁合同",
+      "normalized": "车辆租赁合同",
+      "source_text": "车辆租赁合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "LEA-2026-005",
+      "normalized": "LEA-2026-005",
+      "source_text": "合同编号：LEA-2026-005",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "安澜资产运营有限公司",
+      "normalized": "安澜资产运营有限公司",
+      "source_text": "甲方：安澜资产运营有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "启禾创新有限公司",
+      "normalized": "启禾创新有限公司",
+      "source_text": "乙方：启禾创新有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026-09-05",
+      "normalized": "2026-09-05",
+      "source_text": "签署日期：2026-09-05",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "480,000",
+      "normalized": "480000",
+      "source_text": "合同金额：￥480,000元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "元",
+      "normalized": "CNY",
+      "source_text": "合同金额：￥480,000元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026-10-05",
+      "normalized": "2026-10-05",
+      "source_text": "履行开始日期：2026-10-05",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027-10-04",
+      "normalized": "2027-10-04",
+      "source_text": "履行结束日期：2027-10-04",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "分期银行转账",
+      "normalized": "分期银行转账",
+      "source_text": "付款方式：分期银行转账",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议",
+      "normalized": "甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议",
+      "source_text": "甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+      "normalized": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+      "source_text": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "normalized": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "confidence": 1.0
+    },
+    "contact": {
+      "raw": "陈明",
+      "normalized": "陈明",
+      "source_text": "甲方授权代表：陈明",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "SUBJECTIVE_ACCEPTANCE",
+      "risk_name": "验收标准不明确",
+      "category": "验收",
+      "risk_level": "HIGH",
+      "original_clause": "第2条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "evidence": "第2条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第2条",
+      "reason": "验收结果完全由甲方单方判断，且明确排除乙方的异议权，缺乏客观的验收指标和双方确认机制。",
+      "potential_impact": "乙方在交付或接收场地/设备时处于被动地位，若甲方主观认定不合格，乙方可能面临无法使用或需承担整改责任的风险。",
+      "matched_rule": null,
+      "suggestion": "建议将验收标准细化为客观指标（如设备完好率、场地清洁度等），并约定双方共同验收或限期书面异议的流程。",
+      "suggested_clause": "第2条 验收程序\n双方应在起租日前共同对租赁标的进行现场查验。验收标准以本合同附件《交接清单》及双方确认的客观指标为准。乙方对验收结果有异议的，应在查验后3个工作日内书面提出，双方应共同复核并记录。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款约定责任方对一切损失承担无上限责任，未设置金额上限或排除间接损失，可能导致责任敞口过大。",
+      "potential_impact": "在发生大额违约或争议时，责任方可能面临超出预期的巨额赔偿。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "责任方对因本合同产生的可证明的直接损失承担无上限责任，但双方另有约定或法律另有规定的除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方完全免责而乙方需赔偿全部损失，双方责任分配严重不对等。",
+      "potential_impact": "乙方承担了过重的违约风险，甲方在违约时缺乏约束。",
+      "matched_rule": null,
+      "suggestion": "按双方过错与实际损失合理分配赔偿责任。",
+      "suggested_clause": "双方均应对因本合同产生的违约行为承担相应的违约责任，赔偿对方因此遭受的实际损失。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "SUBJECTIVE_ACCEPTANCE",
+      "risk_name": "验收标准由甲方主观决定",
+      "category": "验收",
+      "risk_level": "HIGH",
+      "original_clause": "第2条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "evidence": "第2条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第2条",
+      "reason": "验收结果完全由甲方单方判断，且明确排除乙方的异议权，缺乏客观的验收指标和双方确认机制。",
+      "potential_impact": "乙方在交付或接收场地/设备时处于被动地位，若甲方主观认定不合格，乙方可能面临无法使用或需承担整改责任的风险。",
+      "matched_rule": "SUBJECTIVE_ACCEPTANCE",
+      "suggestion": "建议将验收标准细化为客观指标（如设备完好率、场地清洁度等），并约定双方共同验收或限期书面异议的流程。",
+      "suggested_clause": "第2条 验收程序\n双方应在起租日前共同对租赁标的进行现场查验。验收标准以本合同附件《交接清单》及双方确认的客观指标为准。乙方对验收结果有异议的，应在查验后3个工作日内书面提出，双方应共同复核并记录。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "双方赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方完全免责而乙方需赔偿全部损失，双方责任分配严重不对等。",
+      "potential_impact": "乙方承担了过重的违约风险，甲方在违约时缺乏约束。",
+      "matched_rule": "ASYMMETRIC_LIABILITY",
+      "suggestion": "按双方过错与实际损失合理分配赔偿责任。",
+      "suggested_clause": "双方均应对因本合同产生的违约行为承担相应的违约责任，赔偿对方因此遭受的实际损失。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款约定责任方对一切损失承担无上限责任，未设置金额上限或排除间接损失，可能导致责任敞口过大。",
+      "potential_impact": "在发生大额违约或争议时，责任方可能面临超出预期的巨额赔偿。",
+      "matched_rule": "UNLIMITED_LIABILITY",
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "责任方对因本合同产生的可证明的直接损失承担无上限责任，但双方另有约定或法律另有规定的除外。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "LEASE",
+    "confidence": 1.0,
+    "reason": "合同标题明确为车辆租赁合同，且条款涉及租赁标的交付、起租日及租赁期限。",
+    "evidence": "车辆租赁合同"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "车辆租赁合同",
+        "normalized_value": "车辆租赁合同",
+        "confidence": 1.0,
+        "source_text": "车辆租赁合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "LEA-2026-005",
+        "normalized_value": "LEA-2026-005",
+        "confidence": 1.0,
+        "source_text": "合同编号：LEA-2026-005"
+      },
+      {
+        "key": "party_a",
+        "value": "安澜资产运营有限公司",
+        "normalized_value": "安澜资产运营有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方：安澜资产运营有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "启禾创新有限公司",
+        "normalized_value": "启禾创新有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方：启禾创新有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026-09-05",
+        "normalized_value": "2026-09-05",
+        "confidence": 1.0,
+        "source_text": "签署日期：2026-09-05"
+      },
+      {
+        "key": "amount",
+        "value": "480,000",
+        "normalized_value": "480000",
+        "confidence": 1.0,
+        "source_text": "合同金额：￥480,000元"
+      },
+      {
+        "key": "currency",
+        "value": "元",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额：￥480,000元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026-10-05",
+        "normalized_value": "2026-10-05",
+        "confidence": 1.0,
+        "source_text": "履行开始日期：2026-10-05"
+      },
+      {
+        "key": "end_date",
+        "value": "2027-10-04",
+        "normalized_value": "2027-10-04",
+        "confidence": 1.0,
+        "source_text": "履行结束日期：2027-10-04"
+      },
+      {
+        "key": "payment_method",
+        "value": "分期银行转账",
+        "normalized_value": "分期银行转账",
+        "confidence": 1.0,
+        "source_text": "付款方式：分期银行转账"
+      },
+      {
+        "key": "acceptance",
+        "value": "甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议",
+        "normalized_value": "甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议",
+        "confidence": 1.0,
+        "source_text": "甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized_value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "confidence": 1.0,
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+      },
+      {
+        "key": "liability",
+        "value": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+        "normalized_value": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+        "confidence": 1.0,
+        "source_text": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失"
+      },
+      {
+        "key": "confidentiality",
+        "value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "normalized_value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "confidence": 1.0,
+        "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外"
+      },
+      {
+        "key": "contact",
+        "value": "陈明",
+        "normalized_value": "陈明",
+        "confidence": 1.0,
+        "source_text": "甲方授权代表：陈明"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "SUBJECTIVE_ACCEPTANCE",
+      "risk_name": "验收标准不明确",
+      "category": "验收",
+      "risk_level": "HIGH",
+      "original_clause": "第2条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "evidence": "第2条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第2条",
+      "reason": "验收结果完全由甲方单方判断，且明确排除乙方的异议权，缺乏客观的验收指标和双方确认机制。",
+      "potential_impact": "乙方在交付或接收场地/设备时处于被动地位，若甲方主观认定不合格，乙方可能面临无法使用或需承担整改责任的风险。",
+      "matched_rule": null,
+      "suggestion": "建议将验收标准细化为客观指标（如设备完好率、场地清洁度等），并约定双方共同验收或限期书面异议的流程。",
+      "suggested_clause": "第2条 验收程序\n双方应在起租日前共同对租赁标的进行现场查验。验收标准以本合同附件《交接清单》及双方确认的客观指标为准。乙方对验收结果有异议的，应在查验后3个工作日内书面提出，双方应共同复核并记录。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款约定责任方对一切损失承担无上限责任，未设置金额上限或排除间接损失，可能导致责任敞口过大。",
+      "potential_impact": "在发生大额违约或争议时，责任方可能面临超出预期的巨额赔偿。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "责任方对因本合同产生的可证明的直接损失承担无上限责任，但双方另有约定或法律另有规定的除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方完全免责而乙方需赔偿全部损失，双方责任分配严重不对等。",
+      "potential_impact": "乙方承担了过重的违约风险，甲方在违约时缺乏约束。",
+      "matched_rule": null,
+      "suggestion": "按双方过错与实际损失合理分配赔偿责任。",
+      "suggested_clause": "双方均应对因本合同产生的违约行为承担相应的违约责任，赔偿对方因此遭受的实际损失。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.2591,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 964,
+            "total_tokens": 1025,
+            "completion_tokens": 61,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 61,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 10.2696,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1132,
+            "total_tokens": 2339,
+            "completion_tokens": 1207,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1207,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 61.2708,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1901,
+            "total_tokens": 2192,
+            "completion_tokens": 291,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 291,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 61.708,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 2123,
+            "total_tokens": 2515,
+            "completion_tokens": 392,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 392,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.819,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1694,
+            "total_tokens": 1710,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.4988,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1541,
+            "total_tokens": 1557,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 75.56
+}

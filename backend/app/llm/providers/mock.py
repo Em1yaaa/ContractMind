@@ -57,8 +57,14 @@ class MockLLMProvider(BaseLLMProvider):
                 "evidence": evidence,
             }
         elif task == "element_extraction":
-            output = {"elements": [e.model_dump() for e in extract_demo_elements(data.get("text", ""))]}
-        elif task == "risk_analysis":
+            output = {
+                "elements": [
+                    element.model_dump()
+                    for element in extract_demo_elements(data.get("text", ""))
+                    if element.value is not None
+                ]
+            }
+        elif task in {"risk_analysis", "risk_recheck"}:
             # Evidence-anchored demo hypotheses; enterprise rules remain the primary detector.
             risks = []
             signals = [
@@ -130,9 +136,16 @@ class MockLLMProvider(BaseLLMProvider):
         elif task == "review_summary":
             risks, missing = data.get("risks", []), data.get("missing", [])
             high = [r for r in risks if r["risk_level"] == "HIGH"]
-            issues = [r["risk_name"] for r in high[:4]] + ["未检索到" + m["name"] for m in missing[:2]]
+            issues = (
+                [r["risk_name"] for r in high[:4]]
+                + ["未检索到" + m["name"] for m in missing[:2]]
+            )[:5]
+            systemic = data.get("systemic_assessment", "")
             output = {
-                "overall_assessment": f"Mock 演示审核发现 {len(risks)} 项风险与 {len(missing)} 项必备条款待补充。建议结合交易背景逐项复核。",
+                "overall_assessment": (
+                    f"Mock 演示审核发现 {len(risks)} 项风险与 {len(missing)} 项缺失标准。"
+                    f"{systemic}建议结合交易背景逐项复核。"
+                ),
                 "top_issues": issues,
                 "priority_actions": ["优先协商高风险责任与解除条款", "补充必要条款并确认双方签署信息"]
                 if issues

@@ -1,0 +1,411 @@
+{
+  "contract_id": "EMP-LIVE-002",
+  "contract_type": "EMPLOYMENT",
+  "elements": {
+    "contract_name": {
+      "raw": "测试岗位劳动合同",
+      "normalized": "测试岗位劳动合同",
+      "source_text": "测试岗位劳动合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "EMP-LIVE-002",
+      "normalized": "EMP-LIVE-002",
+      "source_text": "合同编号：EMP-LIVE-002",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "清岚测试科技有限公司",
+      "normalized": "清岚测试科技有限公司",
+      "source_text": "甲方：清岚测试科技有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "测试员工甲（合成人物）",
+      "normalized": "测试员工甲（合成人物）",
+      "source_text": "乙方：测试员工甲（合成人物）",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026年10月1日",
+      "normalized": "2026-10-01",
+      "source_text": "签署日期：2026年10月1日",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "120000",
+      "normalized": "120000",
+      "source_text": "合同金额：人民币120000元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "人民币",
+      "normalized": "CNY",
+      "source_text": "合同金额：人民币120000元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026年11月1日",
+      "normalized": "2026-11-01",
+      "source_text": "履行开始日期：2026年11月1日",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027年10月31日",
+      "normalized": "2027-10-31",
+      "source_text": "履行结束日期：2027年10月31日",
+      "confidence": 1.0
+    },
+    "payment_cycle": {
+      "raw": "每月",
+      "normalized": "monthly",
+      "source_text": "每月工资10000元",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "双方书面确认的客观标准",
+      "normalized": "双方书面确认的客观标准",
+      "source_text": "验收依据双方书面确认的客观标准",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+      "normalized": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+      "source_text": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "乙方对任何损失承担无限责任，赔偿责任不设上限",
+      "normalized": "乙方对任何损失承担无限责任，赔偿责任不设上限",
+      "source_text": "乙方对任何损失承担无限责任，赔偿责任不设上限",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "source_text": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地有管辖权的人民法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第五条 违约责任 乙方对任何损失承担无限责任，赔偿责任不设上限。",
+      "evidence": "乙方对任何损失承担无限责任，赔偿责任不设上限。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第五条",
+      "reason": "条款规定乙方对任何损失承担无限责任且不设上限，未区分直接/间接损失，也未排除间接损失或惩罚性赔偿，可能导致乙方承担超出预期的巨额赔偿。",
+      "potential_impact": "乙方可能因一次违约或争议承担远超合同金额或预期收益的赔偿，增加财务风险。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "乙方对因违约给甲方造成的可证明的直接损失承担赔偿责任，赔偿总额不超过合同总金额的合理比例（示例建议值，需结合交易背景确认），但故意或重大过失除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第五条 违约责任 乙方对任何损失承担无限责任，赔偿责任不设上限。",
+      "evidence": "乙方对任何损失承担无限责任，赔偿责任不设上限。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第五条",
+      "reason": "条款规定乙方对任何损失承担无限责任且不设上限，未区分直接/间接损失，也未排除间接损失或惩罚性赔偿，可能导致乙方承担超出预期的巨额赔偿。",
+      "potential_impact": "乙方可能因一次违约或争议承担远超合同金额或预期收益的赔偿，增加财务风险。",
+      "matched_rule": "UNLIMITED_LIABILITY",
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "乙方对因违约给甲方造成的可证明的直接损失承担赔偿责任，赔偿总额不超过合同总金额的合理比例（示例建议值，需结合交易背景确认），但故意或重大过失除外。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [
+    "discarded_ungrounded_element:term"
+  ],
+  "classification": {
+    "contract_type": "EMPLOYMENT",
+    "confidence": 1.0,
+    "reason": "合同标题明确为“测试岗位劳动合同”，且条款包含聘用、工资及工作地点等典型雇佣要素。",
+    "evidence": "测试岗位劳动合同"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "测试岗位劳动合同",
+        "normalized_value": "测试岗位劳动合同",
+        "confidence": 1.0,
+        "source_text": "测试岗位劳动合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "EMP-LIVE-002",
+        "normalized_value": "EMP-LIVE-002",
+        "confidence": 1.0,
+        "source_text": "合同编号：EMP-LIVE-002"
+      },
+      {
+        "key": "party_a",
+        "value": "清岚测试科技有限公司",
+        "normalized_value": "清岚测试科技有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方：清岚测试科技有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "测试员工甲（合成人物）",
+        "normalized_value": "测试员工甲（合成人物）",
+        "confidence": 1.0,
+        "source_text": "乙方：测试员工甲（合成人物）"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026年10月1日",
+        "normalized_value": "2026-10-01",
+        "confidence": 1.0,
+        "source_text": "签署日期：2026年10月1日"
+      },
+      {
+        "key": "amount",
+        "value": "120000",
+        "normalized_value": "120000",
+        "confidence": 1.0,
+        "source_text": "合同金额：人民币120000元"
+      },
+      {
+        "key": "currency",
+        "value": "人民币",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额：人民币120000元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026年11月1日",
+        "normalized_value": "2026-11-01",
+        "confidence": 1.0,
+        "source_text": "履行开始日期：2026年11月1日"
+      },
+      {
+        "key": "end_date",
+        "value": "2027年10月31日",
+        "normalized_value": "2027-10-31",
+        "confidence": 1.0,
+        "source_text": "履行结束日期：2027年10月31日"
+      },
+      {
+        "key": "term",
+        "value": "2026年11月1日至2027年10月31日",
+        "normalized_value": "2026-11-01 to 2027-10-31",
+        "confidence": 0.9,
+        "source_text": "履行开始日期：2026年11月1日\n履行结束日期：2027年10月31日"
+      },
+      {
+        "key": "payment_cycle",
+        "value": "每月",
+        "normalized_value": "monthly",
+        "confidence": 1.0,
+        "source_text": "每月工资10000元"
+      },
+      {
+        "key": "acceptance",
+        "value": "双方书面确认的客观标准",
+        "normalized_value": "双方书面确认的客观标准",
+        "confidence": 1.0,
+        "source_text": "验收依据双方书面确认的客观标准"
+      },
+      {
+        "key": "confidentiality",
+        "value": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+        "normalized_value": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+        "confidence": 1.0,
+        "source_text": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定"
+      },
+      {
+        "key": "liability",
+        "value": "乙方对任何损失承担无限责任，赔偿责任不设上限",
+        "normalized_value": "乙方对任何损失承担无限责任，赔偿责任不设上限",
+        "confidence": 1.0,
+        "source_text": "乙方对任何损失承担无限责任，赔偿责任不设上限"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0,
+        "source_text": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地有管辖权的人民法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第五条 违约责任 乙方对任何损失承担无限责任，赔偿责任不设上限。",
+      "evidence": "乙方对任何损失承担无限责任，赔偿责任不设上限。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第五条",
+      "reason": "条款规定乙方对任何损失承担无限责任且不设上限，未区分直接/间接损失，也未排除间接损失或惩罚性赔偿，可能导致乙方承担超出预期的巨额赔偿。",
+      "potential_impact": "乙方可能因一次违约或争议承担远超合同金额或预期收益的赔偿，增加财务风险。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "乙方对因违约给甲方造成的可证明的直接损失承担赔偿责任，赔偿总额不超过合同总金额的合理比例（示例建议值，需结合交易背景确认），但故意或重大过失除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.907,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 600,
+            "total_tokens": 665,
+            "completion_tokens": 65,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 65,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 15.9751,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 768,
+            "total_tokens": 2028,
+            "completion_tokens": 1260,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1260,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.744,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1228,
+            "total_tokens": 1244,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 6.4529,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1210,
+            "total_tokens": 1452,
+            "completion_tokens": 242,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 242,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 1.9663,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1057,
+            "total_tokens": 1073,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 22.487
+}

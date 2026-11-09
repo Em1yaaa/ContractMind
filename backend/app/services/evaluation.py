@@ -13,6 +13,7 @@ from app.core.database import SessionLocal
 from app.core.errors import AppError
 from app.models import Contract, Evaluation, Feedback, ReviewTask
 from app.repositories.contracts import contract_result
+from app.risk_engine.taxonomy import canonical_risk_type
 from app.services.pipeline import ReviewPipeline
 
 evaluation_lock = threading.Lock()
@@ -51,6 +52,20 @@ def prf(expected: set, predicted: set) -> dict:
     }
 
 
+def canonical_risk_metrics(predicted: list[str], ground_truth: list[str]) -> dict:
+    expected = {canonical_risk_type(item) for item in ground_truth}
+    actual = {canonical_risk_type(item) for item in predicted}
+    result = prf(expected, actual)
+    return {
+        "tp": result["true_positive"],
+        "fp": result["false_positive"],
+        "fn": result["false_negative"],
+        "precision": result["precision"],
+        "recall": result["recall"],
+        "f1": result["f1"],
+    }
+
+
 def evaluate_records(truth: list[dict], predictions: list[dict]) -> dict:
     if not truth:
         raise ValueError("Ground Truth 不能为空")
@@ -59,7 +74,9 @@ def evaluate_records(truth: list[dict], predictions: list[dict]) -> dict:
     ) != len(predictions):
         raise ValueError("记录 id 必须唯一")
     predicted = {str(row["id"]): row for row in predictions}
+    expected_elements_exact, predicted_elements_exact = set(), set()
     expected_elements, predicted_elements, expected_risks, predicted_risks = set(), set(), set(), set()
+    expected_missing, predicted_missing = set(), set()
     correct = 0
     for row in truth:
         sample_id = str(row["id"])
@@ -67,21 +84,33 @@ def evaluate_records(truth: list[dict], predictions: list[dict]) -> dict:
         correct += row.get("contract_type") == prediction.get("contract_type")
         for key, value in row.get("elements", {}).items():
             if value is not None:
+                expected_elements_exact.add((sample_id, key, str(value)))
                 expected_elements.add((sample_id, key, normalize(value)))
-            prediction_value = prediction.get("elements", {}).get(key)
+        for key, prediction_value in prediction.get("elements", {}).items():
             if prediction_value is not None:
+                predicted_elements_exact.add((sample_id, key, str(prediction_value)))
                 predicted_elements.add((sample_id, key, normalize(prediction_value)))
-        expected_risks.update((sample_id, str(risk)) for risk in row.get("risks", []))
-        predicted_risks.update((sample_id, str(risk)) for risk in prediction.get("risks", []))
+        expected_risks.update(
+            (sample_id, canonical_risk_type(str(risk))) for risk in row.get("risks", [])
+        )
+        predicted_risks.update(
+            (sample_id, canonical_risk_type(str(risk))) for risk in prediction.get("risks", [])
+        )
+        if "missing" in row:
+            expected_missing.update((sample_id, str(item)) for item in row.get("missing", []))
+            predicted_missing.update((sample_id, str(item)) for item in prediction.get("missing", []))
     return {
         "classification_accuracy": round(correct / len(truth), 6),
         "classification_correct": correct,
         "sample_count": len(truth),
         "elements": prf(expected_elements, predicted_elements),
+        "elements_exact": prf(expected_elements_exact, predicted_elements_exact),
+        "elements_normalized": prf(expected_elements, predicted_elements),
         "risks": prf(expected_risks, predicted_risks),
+        "missing": prf(expected_missing, predicted_missing),
         "missing_predictions": [r["id"] for r in truth if str(r["id"]) not in predicted],
         "extra_prediction_ids": sorted(set(predicted) - {str(r["id"]) for r in truth}),
-        "metric_version": "micro-exact-v1",
+        "metric_version": "micro-canonical-v2",
     }
 
 
@@ -133,6 +162,13 @@ def run_demo_evaluation(user_id: int) -> Evaluation:
                             if e["value"] is not None
                         },
                         "risks": sorted({r["risk_type"] for r in result["risks"]}),
+                        "missing": sorted(
+                            {
+                                item["missing_code"]
+                                for item in result["missing_clauses"]
+                                if item["missing_type"] == "KEY_REQUIRED_MISSING"
+                            }
+                        ),
                         "contract_id": contract_id,
                         "task_id": result["task"]["id"] if result["task"] else None,
                         "status": result["status"],

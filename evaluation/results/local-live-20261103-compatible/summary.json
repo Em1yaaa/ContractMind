@@ -1,0 +1,2564 @@
+{
+  "started_at": "2026-11-03T08:50:20.598437+08:00",
+  "provider": "local",
+  "model": "Qwen3.8-27B-NVFP4",
+  "prompt_version": "v4-quality-final",
+  "plain_json": true,
+  "original_llm_supports_json": true,
+  "no_risk_thinking": true,
+  "json_transport_mode": "response_format omitted; production JSON prompt + Pydantic validation",
+  "mock_fallback": false,
+  "dataset_sha256": "ec7845a908664a6fa8e729629fcae3e2ce3ac11894a7738910b812419cae12d4",
+  "rules_sha256": "c9faef8a1ee302ff7712811a65449b97e42d264b6dc475ec8b683298f3f15c06",
+  "prompt_sha256": {
+    "contract_classification": "cebabea6def47b90446fb8f48e02fa287cde27a2f7be4e3134fd0e886674ee40",
+    "element_extraction": "f3bc90db0d35ab8c68bf9893e60d3dd8d35cdb22149f4f940af1fb4d273edb6a",
+    "risk_analysis": "844e2a57f03dd8a2eb6b80e7c4c1a10f2bd736a65916ac8082c2d15249bce59b"
+  },
+  "generation_settings": {
+    "llm_provider": "local",
+    "llm_supports_json": false,
+    "llm_supports_vision": false,
+    "llm_context_length": 32768,
+    "llm_timeout": 180.0,
+    "llm_max_retries": 0,
+    "llm_temperature": 0.1,
+    "llm_max_tokens": 4096,
+    "llm_classification_max_tokens": 1000,
+    "llm_element_max_tokens": 2000,
+    "llm_risk_max_tokens": 2200,
+    "llm_comparison_max_tokens": 900,
+    "llm_summary_max_tokens": 1400,
+    "llm_chat_max_tokens": 1800,
+    "llm_visual_max_tokens": 800,
+    "llm_classification_enable_thinking": false,
+    "llm_element_enable_thinking": false,
+    "llm_risk_enable_thinking": true,
+    "llm_comparison_enable_thinking": false,
+    "llm_summary_enable_thinking": false,
+    "llm_chat_enable_thinking": true,
+    "llm_visual_enable_thinking": false,
+    "llm_risk_thinking_budget": 1000,
+    "llm_chat_thinking_budget": 1200,
+    "llm_risk_max_completion_tokens": 3200,
+    "llm_chat_max_completion_tokens": 3000,
+    "llm_chunk_size": 6000,
+    "llm_chunk_overlap": 300,
+    "llm_risk_batch_max_clauses": 4,
+    "llm_risk_batch_max_chars": 4500,
+    "llm_risk_max_concurrency": 2,
+    "llm_comparison_max_concurrency": 3
+  },
+  "local_supports_thinking": true,
+  "scope": "fresh inference, synthetic text-only task benchmark; model and hybrid reported separately",
+  "effective_task_overrides": {
+    "all_tasks": {
+      "response_format": null
+    },
+    "risk_analysis": {
+      "enable_thinking": false
+    }
+  },
+  "benchmark_source_sha256": "2ef4e397e54a148aa4b3c9887b3fe63c2086ae6fc11ab89076b36e0d17bf2bb5",
+  "metric_version": "live-core-v1-zero-amount-and-raw-fallback",
+  "completed_contracts": 36,
+  "total_contracts": 36,
+  "metrics": {
+    "classification": {
+      "correct": 36,
+      "total": 36,
+      "accuracy": 1.0,
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-002",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-003",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-004",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-005",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-006",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-001",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-002",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-003",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-004",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-005",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-006",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-001",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-002",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-003",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-004",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-005",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-006",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-001",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-002",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-003",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-004",
+          "expected": "TECHNOLOGY",
+          "predicted": "SOFTWARE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-005",
+          "expected": "TECHNOLOGY",
+          "predicted": "SOFTWARE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-006",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-001",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-002",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-003",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-004",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-005",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-006",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "expected": "NDA",
+          "predicted": "NDA",
+          "correct": true
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "expected": "NDA",
+          "predicted": "NDA",
+          "correct": true
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "expected": "EMPLOYMENT",
+          "predicted": "EMPLOYMENT",
+          "correct": true
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "expected": "EMPLOYMENT",
+          "predicted": "EMPLOYMENT",
+          "correct": true
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        }
+      ],
+      "per_type": [
+        {
+          "contract_type": "EMPLOYMENT",
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "LEASE",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "NDA",
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "PURCHASE",
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "SALES",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "SERVICE",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "TECHNOLOGY",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "elements": {
+      "normalized_micro": {
+        "tp": 240,
+        "fp": 0,
+        "fn": 7,
+        "support": 247,
+        "precision": 1.0,
+        "recall": 0.97165991902834,
+        "f1": 0.9856262833675564
+      },
+      "per_field": {
+        "party_a": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "party_b": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "signing_date": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "amount": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "start_date": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "end_date": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "dispute_resolution": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 1,
+          "support": 31,
+          "precision": 1.0,
+          "recall": 0.967741935483871,
+          "f1": 0.9836065573770492
+        }
+      },
+      "errors": [
+        {
+          "contract_id": "PUR-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        }
+      ]
+    },
+    "risks": {
+      "micro": {
+        "support": 58,
+        "tp": 42,
+        "fp": 0,
+        "fn": 16,
+        "precision": 1.0,
+        "recall": 0.7241379310344828,
+        "f1": 0.84
+      },
+      "macro": {
+        "precision": 1.0,
+        "recall": 0.752222,
+        "f1": 0.850116,
+        "label_count": 10
+      },
+      "per_type": [
+        {
+          "risk_type": "ASYMMETRIC_LIABILITY",
+          "support": 5,
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888889
+        },
+        {
+          "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+          "support": 6,
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.833333,
+          "f1": 0.909091
+        },
+        {
+          "risk_type": "LONG_PAYMENT_TERM",
+          "support": 10,
+          "tp": 8,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888889
+        },
+        {
+          "risk_type": "OVERBROAD_CONFIDENTIALITY",
+          "support": 9,
+          "tp": 5,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.555556,
+          "f1": 0.714286
+        },
+        {
+          "risk_type": "OVERBROAD_IP_OWNERSHIP",
+          "support": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "risk_type": "SUBJECTIVE_ACCEPTANCE",
+          "support": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "risk_type": "UNFAVORABLE_JURISDICTION",
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "risk_type": "UNILATERAL_MODIFICATION",
+          "support": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "risk_type": "UNILATERAL_TERMINATION",
+          "support": 6,
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8
+        },
+        {
+          "risk_type": "UNLIMITED_LIABILITY",
+          "support": 6,
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8
+        }
+      ],
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "PUR-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-006",
+          "support": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        {
+          "contract_id": "SAL-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-003",
+          "support": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        {
+          "contract_id": "SAL-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SAL-005",
+          "support": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8
+        },
+        {
+          "contract_id": "SAL-006",
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SER-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-003",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SER-004",
+          "support": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        {
+          "contract_id": "SER-005",
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SER-006",
+          "support": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "TEC-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "TEC-005",
+          "support": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "TEC-006",
+          "support": 4,
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857143
+        },
+        {
+          "contract_id": "LEA-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-003",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "LEA-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "LEA-005",
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "LEA-006",
+          "support": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ]
+    }
+  },
+  "hybrid_metrics": {
+    "classification": {
+      "correct": 36,
+      "total": 36,
+      "accuracy": 1.0,
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-002",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-003",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-004",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-005",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-006",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-001",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-002",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-003",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-004",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-005",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-006",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-001",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-002",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-003",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-004",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-005",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-006",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-001",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-002",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-003",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-004",
+          "expected": "TECHNOLOGY",
+          "predicted": "SOFTWARE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-005",
+          "expected": "TECHNOLOGY",
+          "predicted": "SOFTWARE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-006",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-001",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-002",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-003",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-004",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-005",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-006",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "expected": "NDA",
+          "predicted": "NDA",
+          "correct": true
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "expected": "NDA",
+          "predicted": "NDA",
+          "correct": true
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "expected": "EMPLOYMENT",
+          "predicted": "EMPLOYMENT",
+          "correct": true
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "expected": "EMPLOYMENT",
+          "predicted": "EMPLOYMENT",
+          "correct": true
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        }
+      ],
+      "per_type": [
+        {
+          "contract_type": "EMPLOYMENT",
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "LEASE",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "NDA",
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "PURCHASE",
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "SALES",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "SERVICE",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "TECHNOLOGY",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "elements": {
+      "normalized_micro": {
+        "tp": 240,
+        "fp": 0,
+        "fn": 7,
+        "support": 247,
+        "precision": 1.0,
+        "recall": 0.97165991902834,
+        "f1": 0.9856262833675564
+      },
+      "per_field": {
+        "party_a": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "party_b": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "signing_date": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "amount": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "start_date": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "end_date": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 1,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465
+        },
+        "dispute_resolution": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 1,
+          "support": 31,
+          "precision": 1.0,
+          "recall": 0.967741935483871,
+          "f1": 0.9836065573770492
+        }
+      },
+      "errors": [
+        {
+          "contract_id": "PUR-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        }
+      ]
+    },
+    "risks": {
+      "micro": {
+        "support": 58,
+        "tp": 42,
+        "fp": 0,
+        "fn": 16,
+        "precision": 1.0,
+        "recall": 0.7241379310344828,
+        "f1": 0.84
+      },
+      "macro": {
+        "precision": 1.0,
+        "recall": 0.752222,
+        "f1": 0.850116,
+        "label_count": 10
+      },
+      "per_type": [
+        {
+          "risk_type": "ASYMMETRIC_LIABILITY",
+          "support": 5,
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888889
+        },
+        {
+          "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+          "support": 6,
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.833333,
+          "f1": 0.909091
+        },
+        {
+          "risk_type": "LONG_PAYMENT_TERM",
+          "support": 10,
+          "tp": 8,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888889
+        },
+        {
+          "risk_type": "OVERBROAD_CONFIDENTIALITY",
+          "support": 9,
+          "tp": 5,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.555556,
+          "f1": 0.714286
+        },
+        {
+          "risk_type": "OVERBROAD_IP_OWNERSHIP",
+          "support": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "risk_type": "SUBJECTIVE_ACCEPTANCE",
+          "support": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "risk_type": "UNFAVORABLE_JURISDICTION",
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "risk_type": "UNILATERAL_MODIFICATION",
+          "support": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "risk_type": "UNILATERAL_TERMINATION",
+          "support": 6,
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8
+        },
+        {
+          "risk_type": "UNLIMITED_LIABILITY",
+          "support": 6,
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8
+        }
+      ],
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "PUR-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-006",
+          "support": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        {
+          "contract_id": "SAL-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-003",
+          "support": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        {
+          "contract_id": "SAL-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SAL-005",
+          "support": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8
+        },
+        {
+          "contract_id": "SAL-006",
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SER-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-003",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SER-004",
+          "support": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        {
+          "contract_id": "SER-005",
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SER-006",
+          "support": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "TEC-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "TEC-005",
+          "support": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "TEC-006",
+          "support": 4,
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857143
+        },
+        {
+          "contract_id": "LEA-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-003",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "LEA-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "LEA-005",
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "LEA-006",
+          "support": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ]
+    }
+  },
+  "original_30_metrics": {
+    "classification": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0,
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-002",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-003",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-004",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-005",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-006",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-001",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-002",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-003",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-004",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-005",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SAL-006",
+          "expected": "SALES",
+          "predicted": "SALES",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-001",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-002",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-003",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-004",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-005",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "SER-006",
+          "expected": "SERVICE",
+          "predicted": "OUTSOURCING",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-001",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-002",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-003",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-004",
+          "expected": "TECHNOLOGY",
+          "predicted": "SOFTWARE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-005",
+          "expected": "TECHNOLOGY",
+          "predicted": "SOFTWARE",
+          "correct": true
+        },
+        {
+          "contract_id": "TEC-006",
+          "expected": "TECHNOLOGY",
+          "predicted": "TECH_SERVICE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-001",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-002",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-003",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-004",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-005",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        },
+        {
+          "contract_id": "LEA-006",
+          "expected": "LEASE",
+          "predicted": "LEASE",
+          "correct": true
+        }
+      ],
+      "per_type": [
+        {
+          "contract_type": "LEASE",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "PURCHASE",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "SALES",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "SERVICE",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        {
+          "contract_type": "TECHNOLOGY",
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "elements": {
+      "normalized_micro": {
+        "tp": 198,
+        "fp": 0,
+        "fn": 7,
+        "support": 205,
+        "precision": 1.0,
+        "recall": 0.9658536585365853,
+        "f1": 0.9826302729528535
+      },
+      "per_field": {
+        "party_a": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 1,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272
+        },
+        "party_b": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 1,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272
+        },
+        "signing_date": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 1,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272
+        },
+        "amount": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 1,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272
+        },
+        "start_date": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 1,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272
+        },
+        "end_date": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 1,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272
+        },
+        "dispute_resolution": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 1,
+          "support": 25,
+          "precision": 1.0,
+          "recall": 0.96,
+          "f1": 0.9795918367346939
+        }
+      },
+      "errors": [
+        {
+          "contract_id": "PUR-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        }
+      ]
+    },
+    "risks": {
+      "micro": {
+        "support": 55,
+        "tp": 39,
+        "fp": 0,
+        "fn": 16,
+        "precision": 1.0,
+        "recall": 0.7090909090909091,
+        "f1": 0.8297872340425532
+      },
+      "macro": {
+        "precision": 1.0,
+        "recall": 0.711111,
+        "f1": 0.822615,
+        "label_count": 9
+      },
+      "per_type": [
+        {
+          "risk_type": "ASYMMETRIC_LIABILITY",
+          "support": 5,
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888889
+        },
+        {
+          "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+          "support": 6,
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.833333,
+          "f1": 0.909091
+        },
+        {
+          "risk_type": "LONG_PAYMENT_TERM",
+          "support": 10,
+          "tp": 8,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888889
+        },
+        {
+          "risk_type": "OVERBROAD_CONFIDENTIALITY",
+          "support": 8,
+          "tp": 4,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        {
+          "risk_type": "OVERBROAD_IP_OWNERSHIP",
+          "support": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "risk_type": "SUBJECTIVE_ACCEPTANCE",
+          "support": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "risk_type": "UNILATERAL_MODIFICATION",
+          "support": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "risk_type": "UNILATERAL_TERMINATION",
+          "support": 6,
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8
+        },
+        {
+          "risk_type": "UNLIMITED_LIABILITY",
+          "support": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        }
+      ],
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "PUR-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-006",
+          "support": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        {
+          "contract_id": "SAL-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-003",
+          "support": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        {
+          "contract_id": "SAL-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SAL-005",
+          "support": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8
+        },
+        {
+          "contract_id": "SAL-006",
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SER-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-003",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SER-004",
+          "support": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        {
+          "contract_id": "SER-005",
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SER-006",
+          "support": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "TEC-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "TEC-005",
+          "support": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "TEC-006",
+          "support": 4,
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857143
+        },
+        {
+          "contract_id": "LEA-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-003",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "LEA-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "LEA-005",
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "LEA-006",
+          "support": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        }
+      ]
+    }
+  },
+  "failed_calls": 6,
+  "attempt_count": 210,
+  "task_call_count": 210,
+  "elapsed_contract_seconds": 1453.724,
+  "complete": true,
+  "updated_at": "2026-11-03T09:16:16.522034+08:00"
+}

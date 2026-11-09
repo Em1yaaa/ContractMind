@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
+import fs from 'node:fs'
 import path from 'node:path'
 
 async function login(page: Page) {
@@ -7,8 +8,44 @@ async function login(page: Page) {
   await page.getByLabel('用户名', { exact: true }).fill(process.env.DEMO_ADMIN_USERNAME || 'admin')
   await page.getByLabel('密码', { exact: true }).fill(process.env.DEMO_ADMIN_PASSWORD || 'Demo@2026!')
   await page.getByRole('button', { name: '登录工作台' }).click()
-  await expect(page.getByRole('heading', { name: '合同审核总览' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '算力资源与 Token 全维度监控' })).toBeVisible()
+  await expect(page.getByText('应用服务', { exact: true }).first()).toBeVisible()
 }
+
+test('multiple contract images use visible natural order and remain a two-page review', async ({ page }) => {
+  await login(page)
+  await page.goto('/review')
+  const image = fs.readFileSync(path.resolve('../demo_data/scanned_purchase_risk.png'))
+  await page.locator('#contract-upload').setInputFiles([
+    { name: 'contract-page-10.png', mimeType: 'image/png', buffer: image },
+    { name: 'contract-page-2.png', mimeType: 'image/png', buffer: image },
+  ])
+
+  const pages = page.getByTestId('page-order-item')
+  await expect(pages).toHaveCount(2)
+  await expect(pages.nth(0)).toContainText('第 1 页')
+  await expect(pages.nth(0)).toContainText('contract-page-2.png')
+  await expect(pages.nth(1)).toContainText('contract-page-10.png')
+
+  await page.getByRole('button', { name: '将 contract-page-2.png 下移' }).click()
+  await expect(pages.nth(0)).toContainText('contract-page-10.png')
+  await page.getByRole('button', { name: '按文件名排序' }).click()
+  await expect(pages.nth(0)).toContainText('contract-page-2.png')
+  await page.screenshot({ path: '../docs/verification/ui-multi-image-order.png', fullPage: true })
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  const closeNavigation = page.getByRole('button', { name: '关闭导航' })
+  if (await closeNavigation.isVisible()) await closeNavigation.click()
+  await page.evaluate(() => window.scrollTo({ left: 0, top: 0 }))
+  await page.waitForTimeout(250)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
+  await page.screenshot({ path: '../docs/verification/ui-multi-image-order-mobile.png', fullPage: true })
+  await page.setViewportSize({ width: 1440, height: 900 })
+
+  await page.getByRole('button', { name: '开始智能审核' }).click()
+  await page.waitForURL(/\/contracts\/\d+$/)
+  await expect(page.locator('.page-control')).toContainText('2')
+})
 
 test('desktop pages, real scan review, evidence linking, chat and PDF download', async ({ page }) => {
   const errors: string[] = []
@@ -16,6 +53,10 @@ test('desktop pages, real scan review, evidence linking, chat and PDF download',
   await page.goto('/login')
   await page.screenshot({ path: '../docs/verification/ui-login.png', fullPage: true })
   await login(page)
+  await expect(page.getByText('24H Token 用量', { exact: true })).toBeVisible()
+  await page.screenshot({ path: '../docs/verification/ui-compute-dashboard.png', fullPage: true })
+  await page.getByRole('button', { name: '退出算力大屏', exact: true }).click()
+  await expect(page.getByRole('heading', { name: '合同审核总览' })).toBeVisible()
   await expect(page.getByText('合同总数', { exact: true })).toBeVisible()
   await page.screenshot({ path: '../docs/verification/ui-dashboard.png', fullPage: true })
   await page.getByRole('link', { name: '合同智能审核', exact: true }).click()
@@ -94,20 +135,48 @@ test('rule creation takes effect in a fresh review', async ({ page }) => {
 
 test('responsive layouts have no document horizontal overflow', async ({ page }) => {
   await login(page)
-  for (const width of [1920, 1366, 390]) {
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
+  for (const { width, height } of [
+    { width: 1920, height: 1080 },
+    { width: 1600, height: 900 },
+    { width: 1366, height: 768 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize({ width, height })
     await page.goto('/')
-    await expect(page.getByRole('heading', { name: '合同审核总览' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '算力资源与 Token 全维度监控' })).toBeVisible()
+    await expect(page.getByText('应用服务', { exact: true }).first()).toBeVisible()
+    if (width === 1920) {
+      await page.getByRole('button', { name: '退出算力大屏', exact: true }).click()
+      await expect(page).toHaveURL(/\/overview$/)
+      await expect(page.getByRole('heading', { name: '合同审核总览' })).toBeVisible()
+      await page.getByRole('link', { name: '算力大屏', exact: true }).click()
+      await expect(page).toHaveURL(/\/$/)
+      await expect(page.getByRole('heading', { name: '算力资源与 Token 全维度监控' })).toBeVisible()
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(
       true,
     )
     if (width === 390) {
-      await page.getByRole('button', { name: '打开导航' }).click()
-      await expect(page.getByRole('link', { name: '风险规则库', exact: true })).toBeVisible()
-      await page.getByRole('button', { name: '关闭导航' }).click()
+      await expect(page.getByRole('button', { name: '退出算力大屏', exact: true })).toBeVisible()
     }
+    await page.waitForTimeout(850)
     await page.screenshot({ path: `../docs/verification/ui-responsive-${width}.png`, fullPage: true })
   }
+})
+
+test('system status distinguishes ready OCR and CV from optional VLM', async ({ page }) => {
+  await login(page)
+  await page.goto('/settings')
+  await expect(page.getByRole('heading', { name: '系统设置', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'API 文档' })).toHaveAttribute(
+    'href',
+    process.env.BACKEND_DOCS_URL || 'http://127.0.0.1:8000/docs',
+  )
+  const services = page.locator('.settings-services')
+  await expect(services).toContainText('当前引擎 RapidOCR')
+  await expect(services).toContainText('OpenCV 候选检测已就绪；VLM 增强复核未启用')
+  await expect(services.getByText('基础能力可用', { exact: true })).toBeVisible()
+  await expect(services.getByText('已关闭', { exact: true })).toHaveCount(0)
 })
 
 test('review history switches versions and clearing selects the current review', async ({ page }) => {

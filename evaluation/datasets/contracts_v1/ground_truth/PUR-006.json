@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "contract_id": "PUR-006",
+  "document": "PUR-006.docx",
+  "contract_type": "PURCHASE",
+  "risk_tier": "HIGH",
+  "elements": {
+    "contract_name": {
+      "raw": "工业备件采购合同",
+      "normalized": "工业备件采购合同"
+    },
+    "contract_number": {
+      "raw": "PUR-2026-006",
+      "normalized": "PUR-2026-006"
+    },
+    "party_a": {
+      "raw": "澄川智造有限公司",
+      "normalized": "澄川智造有限公司"
+    },
+    "party_b": {
+      "raw": "远岑供应链有限公司",
+      "normalized": "远岑供应链有限公司"
+    },
+    "amount": {
+      "raw": "人民币陆拾万元整",
+      "normalized": 600000,
+      "currency": "CNY"
+    },
+    "signing_date": {
+      "raw": "2026/09/06",
+      "normalized": "2026-09-06"
+    },
+    "start_date": {
+      "raw": "2026/10/06",
+      "normalized": "2026-10-06"
+    },
+    "end_date": {
+      "raw": "2027/10/05",
+      "normalized": "2027-10-05"
+    },
+    "payment_method": {
+      "raw": "银行转账",
+      "normalized": "银行转账"
+    },
+    "payment_cycle": {
+      "raw": "甲方在验收通过且收到发票后180个自然日内支付全部价款。"
+    }
+  },
+  "risks": [
+    {
+      "canonical_type": "LONG_PAYMENT_TERM",
+      "level": "MEDIUM",
+      "evidence": "甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "clause": "第3条"
+    },
+    {
+      "canonical_type": "OVERBROAD_IP_OWNERSHIP",
+      "level": "HIGH",
+      "evidence": "服务过程中涉及的所有知识产权及通用工具一并转让给委托方。",
+      "clause": "第5条"
+    },
+    {
+      "canonical_type": "OVERBROAD_CONFIDENTIALITY",
+      "level": "MEDIUM",
+      "evidence": "使用方对与对方有关的一切信息永久保密，依法披露也不例外。",
+      "clause": "第6条"
+    },
+    {
+      "canonical_type": "UNILATERAL_MODIFICATION",
+      "level": "HIGH",
+      "evidence": "甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "clause": "第9条"
+    }
+  ],
+  "missing_clauses": [
+    {
+      "code": "MISSING_LIABILITY_CAP",
+      "missing_type": "KEY_REQUIRED_MISSING"
+    }
+  ],
+  "standard_clause_expectations": {
+    "合同主体": "MATCH",
+    "违约责任": "MATCH",
+    "责任上限": "MISSING",
+    "争议解决": "MATCH",
+    "不可抗力": "MATCH",
+    "保密义务": "DEVIATION",
+    "合同变更": "DEVIATION",
+    "解除与交接": "MATCH",
+    "通知送达": "MATCH",
+    "签署生效": "MATCH",
+    "付款约定": "DEVIATION",
+    "验收程序": "MATCH"
+  },
+  "annotation_note": "人工可控合成标注；上线前须由独立法务复核。"
+}

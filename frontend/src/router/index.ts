@@ -16,6 +16,12 @@ const router = createRouter({
       children: [
         {
           path: '',
+          name: 'compute-dashboard',
+          component: () => import('../views/ComputeDashboardView.vue'),
+          meta: { title: '算力资源大屏' },
+        },
+        {
+          path: 'overview',
           name: 'dashboard',
           component: () => import('../views/DashboardView.vue'),
           meta: { title: '智能总览' },

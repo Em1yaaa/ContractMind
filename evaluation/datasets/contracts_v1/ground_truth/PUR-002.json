@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "contract_id": "PUR-002",
+  "document": "PUR-002.docx",
+  "contract_type": "PURCHASE",
+  "risk_tier": "LOW",
+  "elements": {
+    "contract_name": {
+      "raw": "办公设备购销协议",
+      "normalized": "办公设备购销协议"
+    },
+    "contract_number": {
+      "raw": "PUR-2026-002",
+      "normalized": "PUR-2026-002"
+    },
+    "party_a": {
+      "raw": "澄川智造有限公司",
+      "normalized": "澄川智造有限公司"
+    },
+    "party_b": {
+      "raw": "远岑供应链有限公司",
+      "normalized": "远岑供应链有限公司"
+    },
+    "amount": {
+      "raw": "人民币壹拾贰万元整",
+      "normalized": 120000,
+      "currency": "CNY"
+    },
+    "signing_date": {
+      "raw": "2026-09-02",
+      "normalized": "2026-09-02"
+    },
+    "start_date": {
+      "raw": "2026-10-02",
+      "normalized": "2026-10-02"
+    },
+    "end_date": {
+      "raw": "2027-10-01",
+      "normalized": "2027-10-01"
+    },
+    "payment_method": {
+      "raw": "分期银行转账",
+      "normalized": "分期银行转账"
+    },
+    "payment_cycle": {
+      "raw": "付款方在验收合格并收到合法有效发票后15日内，以分期银行转账方式支付相应款项。"
+    }
+  },
+  "risks": [],
+  "missing_clauses": [
+    {
+      "code": "MISSING_STANDARD_通知送达",
+      "missing_type": "STANDARD_ITEM_MISSING"
+    }
+  ],
+  "standard_clause_expectations": {
+    "合同主体": "MATCH",
+    "违约责任": "MATCH",
+    "责任上限": "MATCH",
+    "争议解决": "MATCH",
+    "不可抗力": "MATCH",
+    "保密义务": "MATCH",
+    "合同变更": "MATCH",
+    "解除与交接": "MATCH",
+    "通知送达": "MISSING",
+    "签署生效": "MATCH",
+    "付款约定": "MATCH",
+    "验收程序": "MATCH"
+  },
+  "annotation_note": "人工可控合成标注；上线前须由独立法务复核。"
+}

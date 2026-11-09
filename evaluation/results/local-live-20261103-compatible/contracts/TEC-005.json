@@ -1,0 +1,595 @@
+{
+  "contract_id": "TEC-005",
+  "contract_type": "SOFTWARE",
+  "elements": {
+    "contract_name": {
+      "raw": "联合研发合同",
+      "normalized": "联合研发合同",
+      "source_text": "联合研发合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "TEC-2026-005",
+      "normalized": "TEC-2026-005",
+      "source_text": "合同编号：TEC-2026-005",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "云策数字技术有限公司",
+      "normalized": "云策数字技术有限公司",
+      "source_text": "甲方：云策数字技术有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "砺新软件研究有限公司",
+      "normalized": "砺新软件研究有限公司",
+      "source_text": "乙方：砺新软件研究有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026-09-05",
+      "normalized": "2026-09-05",
+      "source_text": "签署日期：2026-09-05",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "480,000",
+      "normalized": "480000",
+      "source_text": "合同金额：￥480,000元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "元",
+      "normalized": "CNY",
+      "source_text": "合同金额：￥480,000元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026-10-05",
+      "normalized": "2026-10-05",
+      "source_text": "履行开始日期：2026-10-05",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027-10-04",
+      "normalized": "2027-10-04",
+      "source_text": "履行结束日期：2027-10-04",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "分期银行转账",
+      "normalized": "分期银行转账",
+      "source_text": "付款方式：分期银行转账",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+      "normalized": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+      "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有",
+      "normalized": "无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有",
+      "source_text": "无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+      "normalized": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+      "source_text": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "normalized": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "confidence": 1.0
+    },
+    "contact": {
+      "raw": "陈明",
+      "normalized": "陈明",
+      "source_text": "甲方授权代表：陈明",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权归属范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第5条  知识产权\n无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有。",
+      "evidence": "无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第5条",
+      "reason": "条款将乙方背景技术（既有知识产权）一并划入甲方独占所有，未区分既有技术与新成果，导致乙方丧失对其原有技术的控制权。",
+      "potential_impact": "乙方可能丧失对其背景技术的独占权或使用权，影响后续业务开展，且甲方获得范围过宽的知识产权。",
+      "matched_rule": null,
+      "suggestion": "区分既有知识产权与新成果，明确授权范围和费用。",
+      "suggested_clause": "双方确认，乙方在签署本合同前已拥有的背景技术（包括但不限于专利、著作权、商业秘密等）仍归乙方所有。本项目产生的新成果（即基于背景技术或为本项目专门开发的成果）归甲方独占所有。甲方同意授予乙方非独占、免许可费的背景技术使用权，以便乙方在后续业务中使用。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无上限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定责任方对一切损失承担无上限责任，未设置责任上限，可能导致责任方承担超出合同金额或合理预期的巨额赔偿。",
+      "potential_impact": "若发生严重违约或事故，责任方可能面临远超合同价值的赔偿风险，影响企业财务稳定性。",
+      "matched_rule": null,
+      "suggestion": "建议设定责任上限，通常以合同总金额或双方协商确定的合理金额为限，并明确除外责任（如间接损失、惩罚性赔偿等）。",
+      "suggested_clause": "除故意或重大过失外，任何一方因本合同产生的累计赔偿责任总额不超过本合同总金额的100%（示例建议值，需结合交易背景确认）。双方对间接损失、利润损失及惩罚性赔偿不承担责任。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "违约责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方不承担任何违约责任，而乙方需赔偿甲方全部损失，双方权利义务严重失衡，乙方处于明显不利地位。",
+      "potential_impact": "甲方违约时乙方难以获得救济，乙方违约风险被放大，可能导致合作纠纷或乙方退出。",
+      "matched_rule": null,
+      "suggestion": "建议明确双方违约责任，确保对等性，或至少规定甲方在特定情形下（如延迟付款、提供资料错误等）需承担违约责任。",
+      "suggested_clause": "双方均应对因本合同产生的违约行为承担违约责任。若甲方延迟付款，每延迟一日，应向乙方支付逾期金额万分之五的违约金（示例建议值，需结合交易背景确认）。若乙方交付成果不符合约定，应负责整改或赔偿甲方因此遭受的直接损失。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方变更合同",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "evidence": "甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方变更合同的权利，且变更通知到达即生效，乙方无需同意，导致合同核心条款可能被单方改变。",
+      "potential_impact": "乙方可能在不知情的情况下承担新的义务或丧失原有权利，增加履约成本和不确定性。",
+      "matched_rule": null,
+      "suggestion": "建议修改为双方协商一致后变更，或限定单方变更的范围和条件。",
+      "suggested_clause": "第9条 合同变更\n本合同的任何变更须经双方协商一致，并以书面形式确认。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权归属范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第5条  知识产权\n无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有。",
+      "evidence": "无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第5条",
+      "reason": "条款将乙方背景技术（既有知识产权）一并划入甲方独占所有，未区分既有技术与新成果，导致乙方丧失对其原有技术的控制权。",
+      "potential_impact": "乙方可能丧失对其背景技术的独占权或使用权，影响后续业务开展，且甲方获得范围过宽的知识产权。",
+      "matched_rule": "OVERBROAD_IP_OWNERSHIP",
+      "suggestion": "区分既有知识产权与新成果，明确授权范围和费用。",
+      "suggested_clause": "双方确认，乙方在签署本合同前已拥有的背景技术（包括但不限于专利、著作权、商业秘密等）仍归乙方所有。本项目产生的新成果（即基于背景技术或为本项目专门开发的成果）归甲方独占所有。甲方同意授予乙方非独占、免许可费的背景技术使用权，以便乙方在后续业务中使用。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "违约责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方不承担任何违约责任，而乙方需赔偿甲方全部损失，双方权利义务严重失衡，乙方处于明显不利地位。",
+      "potential_impact": "甲方违约时乙方难以获得救济，乙方违约风险被放大，可能导致合作纠纷或乙方退出。",
+      "matched_rule": null,
+      "suggestion": "建议明确双方违约责任，确保对等性，或至少规定甲方在特定情形下（如延迟付款、提供资料错误等）需承担违约责任。",
+      "suggested_clause": "双方均应对因本合同产生的违约行为承担违约责任。若甲方延迟付款，每延迟一日，应向乙方支付逾期金额万分之五的违约金（示例建议值，需结合交易背景确认）。若乙方交付成果不符合约定，应负责整改或赔偿甲方因此遭受的直接损失。",
+      "confidence": 0.95,
+      "source": "LLM"
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无上限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定责任方对一切损失承担无上限责任，未设置责任上限，可能导致责任方承担超出合同金额或合理预期的巨额赔偿。",
+      "potential_impact": "若发生严重违约或事故，责任方可能面临远超合同价值的赔偿风险，影响企业财务稳定性。",
+      "matched_rule": null,
+      "suggestion": "建议设定责任上限，通常以合同总金额或双方协商确定的合理金额为限，并明确除外责任（如间接损失、惩罚性赔偿等）。",
+      "suggested_clause": "除故意或重大过失外，任何一方因本合同产生的累计赔偿责任总额不超过本合同总金额的100%（示例建议值，需结合交易背景确认）。双方对间接损失、利润损失及惩罚性赔偿不承担责任。",
+      "confidence": 0.95,
+      "source": "LLM"
+    },
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方变更合同",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "evidence": "甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方变更合同的权利，且变更通知到达即生效，乙方无需同意，导致合同核心条款可能被单方改变。",
+      "potential_impact": "乙方可能在不知情的情况下承担新的义务或丧失原有权利，增加履约成本和不确定性。",
+      "matched_rule": null,
+      "suggestion": "建议修改为双方协商一致后变更，或限定单方变更的范围和条件。",
+      "suggested_clause": "第9条 合同变更\n本合同的任何变更须经双方协商一致，并以书面形式确认。",
+      "confidence": 0.95,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "SOFTWARE",
+    "confidence": 0.95,
+    "reason": "合同明确约定乙方负责技术方案、开发、测试和部署，交付物包含源代码，符合软件开发合同特征。",
+    "evidence": "交付物包括源代码、部署文件、接口文档和测试报告"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "联合研发合同",
+        "normalized_value": "联合研发合同",
+        "confidence": 1.0,
+        "source_text": "联合研发合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "TEC-2026-005",
+        "normalized_value": "TEC-2026-005",
+        "confidence": 1.0,
+        "source_text": "合同编号：TEC-2026-005"
+      },
+      {
+        "key": "party_a",
+        "value": "云策数字技术有限公司",
+        "normalized_value": "云策数字技术有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方：云策数字技术有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "砺新软件研究有限公司",
+        "normalized_value": "砺新软件研究有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方：砺新软件研究有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026-09-05",
+        "normalized_value": "2026-09-05",
+        "confidence": 1.0,
+        "source_text": "签署日期：2026-09-05"
+      },
+      {
+        "key": "amount",
+        "value": "480,000",
+        "normalized_value": "480000",
+        "confidence": 1.0,
+        "source_text": "合同金额：￥480,000元"
+      },
+      {
+        "key": "currency",
+        "value": "元",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额：￥480,000元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026-10-05",
+        "normalized_value": "2026-10-05",
+        "confidence": 1.0,
+        "source_text": "履行开始日期：2026-10-05"
+      },
+      {
+        "key": "end_date",
+        "value": "2027-10-04",
+        "normalized_value": "2027-10-04",
+        "confidence": 1.0,
+        "source_text": "履行结束日期：2027-10-04"
+      },
+      {
+        "key": "payment_method",
+        "value": "分期银行转账",
+        "normalized_value": "分期银行转账",
+        "confidence": 1.0,
+        "source_text": "付款方式：分期银行转账"
+      },
+      {
+        "key": "acceptance",
+        "value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+        "normalized_value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+        "confidence": 1.0,
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有",
+        "normalized_value": "无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有",
+        "confidence": 1.0,
+        "source_text": "无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有"
+      },
+      {
+        "key": "liability",
+        "value": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+        "normalized_value": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+        "confidence": 1.0,
+        "source_text": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失"
+      },
+      {
+        "key": "confidentiality",
+        "value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "normalized_value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "confidence": 1.0,
+        "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外"
+      },
+      {
+        "key": "contact",
+        "value": "陈明",
+        "normalized_value": "陈明",
+        "confidence": 1.0,
+        "source_text": "甲方授权代表：陈明"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权归属范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第5条  知识产权\n无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有。",
+      "evidence": "无论是否属于乙方背景技术，本项目相关成果全部归甲方独占所有。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第5条",
+      "reason": "条款将乙方背景技术（既有知识产权）一并划入甲方独占所有，未区分既有技术与新成果，导致乙方丧失对其原有技术的控制权。",
+      "potential_impact": "乙方可能丧失对其背景技术的独占权或使用权，影响后续业务开展，且甲方获得范围过宽的知识产权。",
+      "matched_rule": null,
+      "suggestion": "区分既有知识产权与新成果，明确授权范围和费用。",
+      "suggested_clause": "双方确认，乙方在签署本合同前已拥有的背景技术（包括但不限于专利、著作权、商业秘密等）仍归乙方所有。本项目产生的新成果（即基于背景技术或为本项目专门开发的成果）归甲方独占所有。甲方同意授予乙方非独占、免许可费的背景技术使用权，以便乙方在后续业务中使用。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无上限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定责任方对一切损失承担无上限责任，未设置责任上限，可能导致责任方承担超出合同金额或合理预期的巨额赔偿。",
+      "potential_impact": "若发生严重违约或事故，责任方可能面临远超合同价值的赔偿风险，影响企业财务稳定性。",
+      "matched_rule": null,
+      "suggestion": "建议设定责任上限，通常以合同总金额或双方协商确定的合理金额为限，并明确除外责任（如间接损失、惩罚性赔偿等）。",
+      "suggested_clause": "除故意或重大过失外，任何一方因本合同产生的累计赔偿责任总额不超过本合同总金额的100%（示例建议值，需结合交易背景确认）。双方对间接损失、利润损失及惩罚性赔偿不承担责任。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "违约责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方不承担任何违约责任，而乙方需赔偿甲方全部损失，双方权利义务严重失衡，乙方处于明显不利地位。",
+      "potential_impact": "甲方违约时乙方难以获得救济，乙方违约风险被放大，可能导致合作纠纷或乙方退出。",
+      "matched_rule": null,
+      "suggestion": "建议明确双方违约责任，确保对等性，或至少规定甲方在特定情形下（如延迟付款、提供资料错误等）需承担违约责任。",
+      "suggested_clause": "双方均应对因本合同产生的违约行为承担违约责任。若甲方延迟付款，每延迟一日，应向乙方支付逾期金额万分之五的违约金（示例建议值，需结合交易背景确认）。若乙方交付成果不符合约定，应负责整改或赔偿甲方因此遭受的直接损失。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方变更合同",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "evidence": "甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方变更合同的权利，且变更通知到达即生效，乙方无需同意，导致合同核心条款可能被单方改变。",
+      "potential_impact": "乙方可能在不知情的情况下承担新的义务或丧失原有权利，增加履约成本和不确定性。",
+      "matched_rule": null,
+      "suggestion": "建议修改为双方协商一致后变更，或限定单方变更的范围和条件。",
+      "suggested_clause": "第9条 合同变更\n本合同的任何变更须经双方协商一致，并以书面形式确认。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.451,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 967,
+            "total_tokens": 1042,
+            "completion_tokens": 75,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 75,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 10.2685,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1135,
+            "total_tokens": 2361,
+            "completion_tokens": 1226,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1226,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.2204,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1372,
+            "total_tokens": 1388,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 16.5461,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1229,
+            "total_tokens": 2000,
+            "completion_tokens": 771,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 771,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 4.9425,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1188,
+            "total_tokens": 1401,
+            "completion_tokens": 213,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 213,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 1.7394,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1138,
+            "total_tokens": 1154,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 26.882
+}

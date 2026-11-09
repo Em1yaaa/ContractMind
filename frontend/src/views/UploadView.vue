@@ -1,57 +1,175 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import {
-  UploadCloud,
-  FileText,
-  X,
+  ArrowDown,
   ArrowRight,
+  ArrowUp,
+  FileText,
+  Images,
+  ListOrdered,
+  LoaderCircle,
+  Plus,
   ScanLine,
   ShieldCheck,
   Sparkles,
-  LoaderCircle,
+  UploadCloud,
+  X,
 } from 'lucide-vue-next'
 import { api, errorMessage } from '../api/client'
-import { useSystemStore } from '../stores/system'
-import { sizeLabel } from '../utils/format'
-import type { Contract, ReviewTask } from '../types'
 import ReviewProgress from '../components/ReviewProgress.vue'
-const router = useRouter(),
-  system = useSystemStore(),
-  file = ref<File | null>(null),
-  dragging = ref(false),
-  uploading = ref(false),
-  uploadPercent = ref(0),
-  error = ref(''),
-  contract = ref<Contract | null>(null),
-  task = ref<ReviewTask | null>(null)
+import { useSystemStore } from '../stores/system'
+import type { Contract, ReviewTask } from '../types'
+import { sizeLabel } from '../utils/format'
+
+interface SelectedUpload {
+  id: string
+  file: File
+  extension: string
+  previewUrl?: string
+}
+
+const router = useRouter()
+const system = useSystemStore()
+const fileInput = ref<HTMLInputElement>()
+const selectedFiles = ref<SelectedUpload[]>([])
+const dragging = ref(false)
+const uploading = ref(false)
+const uploadPercent = ref(0)
+const error = ref('')
+const contract = ref<Contract | null>(null)
+const task = ref<ReviewTask | null>(null)
 const demos = ref<{ filename: string; label: string; kind: string }[]>([])
-let poll: ReturnType<typeof setTimeout> | undefined,
-  stopped = false
-function selectFile(value: File | undefined) {
-  error.value = ''
-  if (!value) return
-  const ext = value.name.split('.').pop()?.toLowerCase()
-  if (!['pdf', 'docx', 'png', 'jpg', 'jpeg'].includes(ext || '')) {
-    error.value = '请选择 PDF、DOCX、PNG 或 JPG 文件'
-    return
-  }
-  const limit = system.status?.settings.max_upload_size_mb || 30
-  if (value.size > limit * 1024 * 1024) {
-    error.value = `文件大小不得超过 ${limit} MB`
-    return
-  }
-  file.value = value
+const filenameCollator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' })
+let poll: ReturnType<typeof setTimeout> | undefined
+let stopped = false
+let selectionId = 0
+
+const imageExtensions = new Set(['png', 'jpg', 'jpeg'])
+const totalSize = computed(() => selectedFiles.value.reduce((sum, item) => sum + item.file.size, 0))
+const isImageBatch = computed(
+  () => selectedFiles.value.length > 0 && selectedFiles.value.every((item) => imageExtensions.has(item.extension)),
+)
+const maxFileSizeMb = computed(() => system.status?.settings.max_upload_size_mb || 30)
+const maxImageCount = computed(() => system.status?.settings.max_image_upload_count || 50)
+const maxBatchSizeMb = computed(() => system.status?.settings.max_image_batch_size_mb || 100)
+
+function extensionOf(file: File) {
+  return file.name.split('.').pop()?.toLowerCase() || ''
+}
+
+function release(item: SelectedUpload) {
+  if (item.previewUrl) URL.revokeObjectURL(item.previewUrl)
+}
+
+function clearSelection() {
+  selectedFiles.value.forEach(release)
+  selectedFiles.value = []
   contract.value = null
   task.value = null
 }
-function changed(event: Event) {
-  selectFile((event.target as HTMLInputElement).files?.[0])
+
+function asSelected(file: File): SelectedUpload {
+  const extension = extensionOf(file)
+  return {
+    id: `upload-${++selectionId}`,
+    file,
+    extension,
+    previewUrl: imageExtensions.has(extension) ? URL.createObjectURL(file) : undefined,
+  }
 }
+
+function selectFiles(values: File[]) {
+  error.value = ''
+  if (!values.length) return
+
+  const allowed = new Set(['pdf', 'docx', ...imageExtensions])
+  const invalid = values.find((value) => !allowed.has(extensionOf(value)))
+  if (invalid) {
+    error.value = `“${invalid.name}”格式不支持，请选择 PDF、DOCX、PNG 或 JPG 文件`
+    return
+  }
+  const oversized = values.find((value) => value.size > maxFileSizeMb.value * 1024 * 1024)
+  if (oversized) {
+    error.value = `“${oversized.name}”超过单文件 ${maxFileSizeMb.value} MB 上限`
+    return
+  }
+
+  const allImages = values.every((value) => imageExtensions.has(extensionOf(value)))
+  if (values.length > 1 && !allImages) {
+    error.value = 'PDF 或 DOCX 需要单独上传；批量上传仅支持合同图片'
+    return
+  }
+
+  if (!allImages) {
+    clearSelection()
+    selectedFiles.value = [asSelected(values[0])]
+    return
+  }
+
+  const existing = isImageBatch.value ? selectedFiles.value : []
+  const existingKeys = new Set(
+    existing.map((item) => `${item.file.name}\u0000${item.file.size}\u0000${item.file.lastModified}`),
+  )
+  const additions = values
+    .filter((value) => !existingKeys.has(`${value.name}\u0000${value.size}\u0000${value.lastModified}`))
+    .sort((left, right) => filenameCollator.compare(left.name, right.name))
+
+  const combinedCount = existing.length + additions.length
+  if (combinedCount > maxImageCount.value) {
+    error.value = `合同图片最多上传 ${maxImageCount.value} 张`
+    return
+  }
+  const combinedSize =
+    existing.reduce((sum, item) => sum + item.file.size, 0) +
+    additions.reduce((sum, value) => sum + value.size, 0)
+  if (combinedSize > maxBatchSizeMb.value * 1024 * 1024) {
+    error.value = `合同图片总大小不得超过 ${maxBatchSizeMb.value} MB`
+    return
+  }
+
+  if (!isImageBatch.value) clearSelection()
+  selectedFiles.value = [...existing, ...additions.map(asSelected)]
+  contract.value = null
+  task.value = null
+}
+
+function changed(event: Event) {
+  const input = event.target as HTMLInputElement
+  selectFiles(Array.from(input.files || []))
+  input.value = ''
+}
+
 function dropped(event: DragEvent) {
   dragging.value = false
-  selectFile(event.dataTransfer?.files[0])
+  if (!uploading.value) selectFiles(Array.from(event.dataTransfer?.files || []))
 }
+
+function openPicker() {
+  if (!uploading.value) fileInput.value?.click()
+}
+
+function removeFile(index: number) {
+  release(selectedFiles.value[index])
+  selectedFiles.value.splice(index, 1)
+  contract.value = null
+  task.value = null
+}
+
+function moveFile(index: number, offset: number) {
+  const target = index + offset
+  if (target < 0 || target >= selectedFiles.value.length) return
+  const next = [...selectedFiles.value]
+  ;[next[index], next[target]] = [next[target], next[index]]
+  selectedFiles.value = next
+}
+
+function sortByFilename() {
+  selectedFiles.value = [...selectedFiles.value].sort((left, right) =>
+    filenameCollator.compare(left.file.name, right.file.name),
+  )
+}
+
 async function watchTask() {
   if (!contract.value || stopped) return
   try {
@@ -67,6 +185,7 @@ async function watchTask() {
     error.value = errorMessage(e)
   }
 }
+
 async function start(demo?: string) {
   error.value = ''
   uploading.value = true
@@ -75,13 +194,17 @@ async function start(demo?: string) {
     if (demo) {
       contract.value = (await api.post<Contract>(`/demo/contracts/${encodeURIComponent(demo)}/upload`)).data
     } else {
-      if (!file.value) return
+      if (!selectedFiles.value.length) return
       const data = new FormData()
-      data.append('file', file.value)
+      if (selectedFiles.value.length > 1) {
+        selectedFiles.value.forEach((item) => data.append('files', item.file, item.file.name))
+      } else {
+        data.append('file', selectedFiles.value[0].file, selectedFiles.value[0].file.name)
+      }
       contract.value = (
         await api.post<Contract>('/contracts/upload', data, {
-          onUploadProgress: (e) => {
-            uploadPercent.value = Math.round((e.loaded / (e.total || 1)) * 100)
+          onUploadProgress: (event) => {
+            uploadPercent.value = Math.round((event.loaded / (event.total || 1)) * 100)
           },
         })
       ).data
@@ -94,6 +217,7 @@ async function start(demo?: string) {
     uploading.value = false
   }
 }
+
 onMounted(async () => {
   try {
     demos.value = (await api.get('/demo/contracts')).data
@@ -101,11 +225,14 @@ onMounted(async () => {
     /* Upload remains usable when fixtures are unavailable. */
   }
 })
+
 onBeforeUnmount(() => {
   stopped = true
   clearTimeout(poll)
+  selectedFiles.value.forEach(release)
 })
 </script>
+
 <template>
   <div class="upload-page">
     <div class="page-heading">
@@ -127,37 +254,115 @@ onBeforeUnmount(() => {
         <div
           v-if="!task"
           class="dropzone"
-          :class="{ dragging, selected: !!file }"
+          :class="{ dragging, selected: selectedFiles.length > 0 }"
           @dragover.prevent="dragging = true"
           @dragleave.prevent="dragging = false"
           @drop.prevent="dropped"
         >
           <input
             id="contract-upload"
+            ref="fileInput"
+            class="upload-input"
             type="file"
             accept=".docx,.pdf,.png,.jpg,.jpeg"
-            aria-label="选择合同文件"
+            aria-label="选择一份合同文件或多张合同图片"
             :disabled="uploading"
+            multiple
             @change="changed"
           />
-          <template v-if="!file">
+          <button v-if="!selectedFiles.length" type="button" class="upload-picker" @click="openPicker">
             <span class="upload-icon"><UploadCloud :size="34" /></span>
             <h3>拖拽合同到这里，或点击上传</h3>
-            <p>支持 Word、PDF、PNG、JPG 格式</p>
+            <p>一份 Word / PDF，或同时选择多张 PNG / JPG 合同图片</p>
             <small>
-              单个文件不超过 {{ system.status?.settings.max_upload_size_mb || 30 }} MB ·
-              自动识别电子版与扫描件
+              单文件不超过 {{ maxFileSizeMb }} MB · 多图最多 {{ maxImageCount }} 张 / 共
+              {{ maxBatchSizeMb }} MB
             </small>
-          </template>
-          <template v-else>
-            <span class="upload-icon"><FileText :size="34" /></span>
-            <h3>{{ file.name }}</h3>
-            <p>{{ sizeLabel(file.size) }} · 已准备就绪</p>
-            <el-button text @click.stop="file = null" class="remove-file">
-              <X :size="14" />
-              重新选择
-            </el-button>
-          </template>
+          </button>
+          <div v-else class="selected-upload">
+            <div class="selected-upload-heading">
+              <div>
+                <span class="upload-icon upload-icon-small">
+                  <Images v-if="isImageBatch" :size="24" />
+                  <FileText v-else :size="24" />
+                </span>
+                <div aria-live="polite">
+                  <h3>{{ isImageBatch ? `已选择 ${selectedFiles.length} 张合同图片` : '已选择合同文件' }}</h3>
+                  <p v-if="isImageBatch">
+                    将按下方顺序合并为 {{ selectedFiles.length }} 页 PDF，提交前请核对页码。
+                  </p>
+                  <p v-else>{{ sizeLabel(totalSize) }} · 已准备就绪</p>
+                </div>
+              </div>
+              <div class="selected-upload-tools">
+                <el-button v-if="selectedFiles.length > 1" @click="sortByFilename">
+                  <ListOrdered :size="16" />
+                  按文件名排序
+                </el-button>
+                <el-button @click="openPicker">
+                  <Plus :size="16" />
+                  {{ isImageBatch ? '继续添加图片' : '重新选择' }}
+                </el-button>
+                <el-button @click="clearSelection">清空</el-button>
+              </div>
+            </div>
+            <p v-if="selectedFiles.length > 1" class="page-order-note">
+              已使用自然排序（如第 2 页排在第 10 页前）；最终页序以此列表为准，可用箭头调整。
+            </p>
+            <ol class="page-order-list" aria-label="合同图片页序">
+              <li
+                v-for="(item, index) in selectedFiles"
+                :key="item.id"
+                class="page-order-item"
+                data-testid="page-order-item"
+              >
+                <span class="page-number">{{ isImageBatch ? `第 ${index + 1} 页` : '合同文件' }}</span>
+                <img v-if="item.previewUrl" :src="item.previewUrl" alt="" class="page-thumbnail" />
+                <span v-else class="page-thumbnail file-thumbnail"><FileText :size="22" /></span>
+                <span class="page-file-meta">
+                  <strong>{{ item.file.name }}</strong>
+                  <small>{{ sizeLabel(item.file.size) }}</small>
+                </span>
+                <span class="page-order-actions">
+                  <button
+                    v-if="isImageBatch && selectedFiles.length > 1"
+                    type="button"
+                    class="order-button"
+                    :disabled="index === 0"
+                    :aria-label="`将 ${item.file.name} 上移`"
+                    title="上移一页"
+                    @click="moveFile(index, -1)"
+                  >
+                    <ArrowUp :size="18" />
+                  </button>
+                  <button
+                    v-if="isImageBatch && selectedFiles.length > 1"
+                    type="button"
+                    class="order-button"
+                    :disabled="index === selectedFiles.length - 1"
+                    :aria-label="`将 ${item.file.name} 下移`"
+                    title="下移一页"
+                    @click="moveFile(index, 1)"
+                  >
+                    <ArrowDown :size="18" />
+                  </button>
+                  <button
+                    type="button"
+                    class="order-button remove-order-button"
+                    :aria-label="`移除 ${item.file.name}`"
+                    title="移除"
+                    @click="removeFile(index)"
+                  >
+                    <X :size="18" />
+                  </button>
+                </span>
+              </li>
+            </ol>
+            <div v-if="isImageBatch" class="batch-summary">
+              <span>{{ selectedFiles.length }} / {{ maxImageCount }} 张</span>
+              <span>{{ sizeLabel(totalSize) }} / {{ maxBatchSizeMb }} MB</span>
+            </div>
+          </div>
         </div>
         <el-alert v-if="error" :title="error" type="error" show-icon :closable="false" class="upload-error" />
         <el-progress v-if="uploading && !task" :percentage="uploadPercent" />
@@ -165,13 +370,19 @@ onBeforeUnmount(() => {
         <div class="upload-actions">
           <div>
             <ShieldCheck :size="17" />
-            <span>文件安全存储 · 保留原始合同</span>
+            <span>
+              {{
+                isImageBatch && selectedFiles.length > 1
+                  ? '多图按确认顺序合并 · 安全存储'
+                  : '文件安全存储 · 保留原始合同'
+              }}
+            </span>
           </div>
           <el-button
             v-if="!task"
             type="primary"
             size="large"
-            :disabled="!file"
+            :disabled="!selectedFiles.length"
             :loading="uploading"
             @click="start()"
           >

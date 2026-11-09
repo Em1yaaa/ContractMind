@@ -1,0 +1,46 @@
+{
+  "fresh_real_regression_contracts": 36,
+  "new_real_risk_controls": 20,
+  "new_control_positives": 10,
+  "new_control_negatives": 10,
+  "regression_complete": true,
+  "controls_complete": true,
+  "same_frozen_dataset_and_rules_as_baseline": true,
+  "all_real_attempts_local": true,
+  "mock_fallback_attempts": 0,
+  "failed_tasks": 0,
+  "application_risk_counts": {
+    "tp": 58,
+    "fp": 1,
+    "fn": 0
+  },
+  "application_false_positives": [
+    {
+      "contract_id": "SAL-004",
+      "risk_type": "UNLIMITED_LIABILITY"
+    }
+  ],
+  "classification_correct": 35,
+  "classification_total": 36,
+  "element_counts": {
+    "tp": 247,
+    "fp": 0,
+    "fn": 0
+  },
+  "post_run_change": "Exclude derived aggregate types from targeted recheck only; prompts and initial model inputs unchanged.",
+  "post_run_replay_verified": true,
+  "real_initial_request_hashes_replayed": 138,
+  "final_source_hashes": {
+    "backend/app/core/config.py": "2f107af470eb18daceb3ff339ded97e12712776dc1ed3f9319aed853541de815",
+    "backend/app/llm/service.py": "8a18971f28cd183739035b601d2a1a01d0d9aec894ee01cc9ff8892d7e7a0b38",
+    "backend/app/llm/providers/local.py": "735c9f59c4bcecea4b9d4ba6cf5c66f418212b38771b9874f230667fba0bb877",
+    "backend/app/llm/prompts/__init__.py": "d877fc3bedc712ad9c4b34ef5a6ab03b7ac4a25f9fba21e1d52d2096ff631218",
+    "backend/app/llm/prompts/risk_analysis.py": "a91c8703a19e164ec47e4562894ab8d39142d47b0bda1b74f24ff798d75ed839",
+    "backend/app/risk_engine/candidates.py": "83a7feea893a7472ee38a1351bd98d2edb5022add366564be5a3c6437cbf6552",
+    "backend/app/risk_engine/rule_matcher.py": "eae73c5eab422a2cdcad52bc8cd56d7041009b08a7f53b56548bed0692e278b1",
+    "backend/app/risk_engine/engine.py": "edfc68d5b04c5fb0b3470fbb4ae5d19f48e40da652998d7a23fafbdadeadff73",
+    "backend/app/services/pipeline.py": "3e17a86019e8652bdf879f9be211d595aaa4e80ef6763aaacd95806057007c1b",
+    "evaluation/live_local_benchmark.py": "29c66c8a23883b573bd5ad0cdb7fb2a21209bf4d2bae360d210f2be73d9d1240"
+  },
+  "limits": "Synthetic regression and constructed controls, no expert blind evaluation; not real-business accuracy."
+}

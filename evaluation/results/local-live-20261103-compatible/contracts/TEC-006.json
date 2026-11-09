@@ -1,0 +1,578 @@
+{
+  "contract_id": "TEC-006",
+  "contract_type": "TECH_SERVICE",
+  "elements": {
+    "contract_name": {
+      "raw": "技术成果转化协议",
+      "normalized": "技术成果转化协议",
+      "source_text": "技术成果转化协议",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "TEC-2026-006",
+      "normalized": "TEC-2026-006",
+      "source_text": "合同编号 | TEC-2026-006",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "云策数字技术有限公司",
+      "normalized": "云策数字技术有限公司",
+      "source_text": "甲方 | 云策数字技术有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "砺新软件研究有限公司",
+      "normalized": "砺新软件研究有限公司",
+      "source_text": "乙方 | 砺新软件研究有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026/09/06",
+      "normalized": "2026-09-06",
+      "source_text": "签署日期 | 2026/09/06",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "人民币陆拾万元整",
+      "normalized": "600000",
+      "source_text": "合同金额 | 人民币陆拾万元整",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "人民币",
+      "normalized": "CNY",
+      "source_text": "人民币陆拾万元整",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026/10/06",
+      "normalized": "2026-10-06",
+      "source_text": "履行开始日期 | 2026/10/06",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027/10/05",
+      "normalized": "2027-10-05",
+      "source_text": "履行结束日期 | 2027/10/05",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "银行转账",
+      "normalized": "银行转账",
+      "source_text": "付款方式 | 银行转账",
+      "confidence": 1.0
+    },
+    "payment_cycle": {
+      "raw": "180个自然日",
+      "normalized": "180天",
+      "source_text": "180个自然日内支付全部价款",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "依合同附件列明的数量、功能、质量或服务指标验收",
+      "normalized": "依合同附件列明的数量、功能、质量或服务指标验收",
+      "source_text": "依合同附件列明的数量、功能、质量或服务指标验收",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "使用方对与对方有关的一切信息永久保密，依法披露也不例外",
+      "normalized": "使用方对与对方有关的一切信息永久保密，依法披露也不例外",
+      "source_text": "使用方对与对方有关的一切信息永久保密，依法披露也不例外",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整",
+      "normalized": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整",
+      "source_text": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地有管辖权的人民法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "contact": {
+      "raw": "陈明",
+      "normalized": "陈明",
+      "source_text": "甲方授权代表 | 陈明",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款期限过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "evidence": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "180个自然日的付款期限较长，导致乙方资金被长期占用，增加回款风险。",
+      "potential_impact": "乙方现金流压力增大，可能影响后续项目投入或增加融资成本。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款期限至合理范围，或约定分阶段付款以平衡双方资金压力。",
+      "suggested_clause": "甲方在验收通过且收到发票后合理期限内支付全部价款。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例过高且固定",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第8条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第8条",
+      "reason": "固定40%的违约金比例较高，且明确不因实际损失调整，未体现与可能实际损失的对应关系。",
+      "potential_impact": "在发生轻微违约时，违约方可能面临远超实际损失的赔偿，增加履约风险。",
+      "matched_rule": null,
+      "suggestion": "建议将违约金比例调整为合理比例，或约定以实际损失为基础，结合双方协商确定。",
+      "suggested_clause": "一方发生违约的，应按合同总价的合理比例（示例建议值，需结合交易背景确认）支付违约金；若实际损失高于或低于该违约金，双方可协商调整。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第10条  解除与交接\n甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "evidence": "甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第10条",
+      "reason": "甲方享有随时单方解除权，且无需说明理由或给予补救期，属于单方解除权。",
+      "potential_impact": "乙方在投入成本后可能面临合同随时被解除的风险，且缺乏补救机会。",
+      "matched_rule": null,
+      "suggestion": "明确解除事由、通知期限及双方对等的解除权。",
+      "suggested_clause": "甲方有权在提前合理期限（示例建议值，需结合交易背景确认）通知乙方后单方解除合同，并说明理由；乙方在同等条件下享有对等的解除权。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权缺少合理边界",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第10条  解除与交接\n甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "evidence": "甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第10条",
+      "reason": "甲方享有随时单方解除权，且无需说明理由或给予补救期，属于单方解除权。",
+      "potential_impact": "乙方在投入成本后可能面临合同随时被解除的风险，且缺乏补救机会。",
+      "matched_rule": "UNILATERAL_TERMINATION",
+      "suggestion": "明确解除事由、通知期限及双方对等的解除权。",
+      "suggested_clause": "甲方有权在提前合理期限（示例建议值，需结合交易背景确认）通知乙方后单方解除合同，并说明理由；乙方在同等条件下享有对等的解除权。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例过高且固定",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第8条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第8条",
+      "reason": "固定40%的违约金比例较高，且明确不因实际损失调整，未体现与可能实际损失的对应关系。",
+      "potential_impact": "在发生轻微违约时，违约方可能面临远超实际损失的赔偿，增加履约风险。",
+      "matched_rule": null,
+      "suggestion": "建议将违约金比例调整为合理比例，或约定以实际损失为基础，结合双方协商确定。",
+      "suggested_clause": "一方发生违约的，应按合同总价的合理比例（示例建议值，需结合交易背景确认）支付违约金；若实际损失高于或低于该违约金，双方可协商调整。",
+      "confidence": 0.95,
+      "source": "LLM"
+    },
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款期限过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "evidence": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "180个自然日的付款期限较长，导致乙方资金被长期占用，增加回款风险。",
+      "potential_impact": "乙方现金流压力增大，可能影响后续项目投入或增加融资成本。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款期限至合理范围，或约定分阶段付款以平衡双方资金压力。",
+      "suggested_clause": "甲方在验收通过且收到发票后合理期限内支付全部价款。",
+      "confidence": 0.9,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "TECH_SERVICE",
+    "confidence": 0.95,
+    "reason": "合同标题为技术成果转化协议，且条款详细约定了技术方案开发、测试、部署及源代码交付等技术服务内容。",
+    "evidence": "乙方根据需求说明完成技术方案、开发、测试和部署"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "技术成果转化协议",
+        "normalized_value": "技术成果转化协议",
+        "confidence": 1.0,
+        "source_text": "技术成果转化协议"
+      },
+      {
+        "key": "contract_number",
+        "value": "TEC-2026-006",
+        "normalized_value": "TEC-2026-006",
+        "confidence": 1.0,
+        "source_text": "合同编号 | TEC-2026-006"
+      },
+      {
+        "key": "party_a",
+        "value": "云策数字技术有限公司",
+        "normalized_value": "云策数字技术有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方 | 云策数字技术有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "砺新软件研究有限公司",
+        "normalized_value": "砺新软件研究有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方 | 砺新软件研究有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026/09/06",
+        "normalized_value": "2026-09-06",
+        "confidence": 1.0,
+        "source_text": "签署日期 | 2026/09/06"
+      },
+      {
+        "key": "amount",
+        "value": "人民币陆拾万元整",
+        "normalized_value": "600000",
+        "confidence": 1.0,
+        "source_text": "合同金额 | 人民币陆拾万元整"
+      },
+      {
+        "key": "currency",
+        "value": "人民币",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "人民币陆拾万元整"
+      },
+      {
+        "key": "start_date",
+        "value": "2026/10/06",
+        "normalized_value": "2026-10-06",
+        "confidence": 1.0,
+        "source_text": "履行开始日期 | 2026/10/06"
+      },
+      {
+        "key": "end_date",
+        "value": "2027/10/05",
+        "normalized_value": "2027-10-05",
+        "confidence": 1.0,
+        "source_text": "履行结束日期 | 2027/10/05"
+      },
+      {
+        "key": "payment_method",
+        "value": "银行转账",
+        "normalized_value": "银行转账",
+        "confidence": 1.0,
+        "source_text": "付款方式 | 银行转账"
+      },
+      {
+        "key": "payment_cycle",
+        "value": "180个自然日",
+        "normalized_value": "180天",
+        "confidence": 1.0,
+        "source_text": "180个自然日内支付全部价款"
+      },
+      {
+        "key": "acceptance",
+        "value": "依合同附件列明的数量、功能、质量或服务指标验收",
+        "normalized_value": "依合同附件列明的数量、功能、质量或服务指标验收",
+        "confidence": 1.0,
+        "source_text": "依合同附件列明的数量、功能、质量或服务指标验收"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized_value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "confidence": 1.0,
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+      },
+      {
+        "key": "confidentiality",
+        "value": "使用方对与对方有关的一切信息永久保密，依法披露也不例外",
+        "normalized_value": "使用方对与对方有关的一切信息永久保密，依法披露也不例外",
+        "confidence": 1.0,
+        "source_text": "使用方对与对方有关的一切信息永久保密，依法披露也不例外"
+      },
+      {
+        "key": "liability",
+        "value": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整",
+        "normalized_value": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整",
+        "confidence": 1.0,
+        "source_text": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0,
+        "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地有管辖权的人民法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "contact",
+        "value": "陈明",
+        "normalized_value": "陈明",
+        "confidence": 1.0,
+        "source_text": "甲方授权代表 | 陈明"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款期限过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "evidence": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "180个自然日的付款期限较长，导致乙方资金被长期占用，增加回款风险。",
+      "potential_impact": "乙方现金流压力增大，可能影响后续项目投入或增加融资成本。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款期限至合理范围，或约定分阶段付款以平衡双方资金压力。",
+      "suggested_clause": "甲方在验收通过且收到发票后合理期限内支付全部价款。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例过高且固定",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第8条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第8条",
+      "reason": "固定40%的违约金比例较高，且明确不因实际损失调整，未体现与可能实际损失的对应关系。",
+      "potential_impact": "在发生轻微违约时，违约方可能面临远超实际损失的赔偿，增加履约风险。",
+      "matched_rule": null,
+      "suggestion": "建议将违约金比例调整为合理比例，或约定以实际损失为基础，结合双方协商确定。",
+      "suggested_clause": "一方发生违约的，应按合同总价的合理比例（示例建议值，需结合交易背景确认）支付违约金；若实际损失高于或低于该违约金，双方可协商调整。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第10条  解除与交接\n甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "evidence": "甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第10条",
+      "reason": "甲方享有随时单方解除权，且无需说明理由或给予补救期，属于单方解除权。",
+      "potential_impact": "乙方在投入成本后可能面临合同随时被解除的风险，且缺乏补救机会。",
+      "matched_rule": null,
+      "suggestion": "明确解除事由、通知期限及双方对等的解除权。",
+      "suggested_clause": "甲方有权在提前合理期限（示例建议值，需结合交易背景确认）通知乙方后单方解除合同，并说明理由；乙方在同等条件下享有对等的解除权。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 54.4244,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 985,
+            "total_tokens": 1063,
+            "completion_tokens": 78,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 78,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 65.5087,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1153,
+            "total_tokens": 2527,
+            "completion_tokens": 1374,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1374,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 5.0816,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1175,
+            "total_tokens": 1381,
+            "completion_tokens": 206,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 206,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 6.0311,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1186,
+            "total_tokens": 1425,
+            "completion_tokens": 239,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 239,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 8.1362,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1227,
+            "total_tokens": 1683,
+            "completion_tokens": 456,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 456,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.061,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1381,
+            "total_tokens": 1397,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 78.77
+}

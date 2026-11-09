@@ -4,7 +4,7 @@
 
 FastAPI 路由负责认证、权限、参数和资源授权；Repository 统一版本查询/序列化；Service 编排业务。同步 SQLAlchemy Session 每请求/任务独立，SQLite 启用外键和 WAL，MySQL 连接池 pre-ping。数据库错误不回显 SQL 或凭据。
 
-上传只校验并保存。`POST /contracts/{id}/review` 返回 202，`LocalTaskRunner` 的两个后台工作线程执行 `ReviewPipeline.run(contract_id)`。队列有上限，合同状态通过条件更新阻止并发重审。当前只部署一个 Uvicorn 进程；未来可用 Celery 实现 TaskRunner，保持 Pipeline 和 HTTP 协议。
+上传先校验再保存；重复的多图`files`字段按表单顺序规范方向并合成多页PDF，因此后续仍复用同一PDF解析、OCR、视觉和审核流水线。`POST /contracts/{id}/review` 返回 202，`LocalTaskRunner` 的两个后台工作线程执行 `ReviewPipeline.run(contract_id)`。队列有上限，合同状态通过条件更新阻止并发重审。当前只部署一个 Uvicorn 进程；未来可用 Celery 实现 TaskRunner，保持 Pipeline 和 HTTP 协议。
 
 每阶段提交：PARSE → OCR → VISUAL_ANALYSIS → CLASSIFICATION → ELEMENT_EXTRACTION → CLAUSE_SPLITTING → RISK_ANALYSIS → CLAUSE_COMPARISON → MISSING_CLAUSE → SUMMARY → REPORT。上传阶段体现在文件请求，Task 保存当前阶段、进度、起止、警告与失败原因。重启将未完成任务置失败，不删除阶段成果。
 

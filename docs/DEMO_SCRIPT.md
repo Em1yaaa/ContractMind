@@ -2,7 +2,7 @@
 
 ## 演示前
 
-启动 scripts/start_all.ps1，打开输出地址。当前本机5173，管理员 admin / Demo@2026!。确认系统设置显示 Mock、SQLite或MySQL已连接、OCR可用、Vision关闭但CV可用。点击 OCR 测试预热。样本全部为合成，仅用于测试和展示。
+启动 scripts/start_all.ps1，打开输出地址。当前本机5173，管理员 admin / Demo@2026!。确认系统设置显示 Mock、SQLite或MySQL已连接、RapidOCR已就绪、Vision基础能力可用且VLM增强未启用。点击 OCR 测试预热。样本全部为合成，仅用于测试和展示。
 
 ## 演示顺序
 

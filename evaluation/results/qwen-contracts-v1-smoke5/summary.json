@@ -1,0 +1,950 @@
+{
+  "dataset": "contracts_v1",
+  "synthetic": true,
+  "generated_at": "2026-09-12T09:39:33.984982+00:00",
+  "result_count": 5,
+  "metrics": {
+    "classification": {
+      "accuracy": 0.166667,
+      "correct": 5,
+      "total": 30,
+      "prediction_family_mapping": {
+        "OUTSOURCING": "SERVICE",
+        "TECH_SERVICE": "TECHNOLOGY",
+        "SOFTWARE": "TECHNOLOGY"
+      }
+    },
+    "elements": {
+      "exact": {
+        "support": 300,
+        "tp": 43,
+        "fp": 5,
+        "fn": 257,
+        "precision": 0.895833,
+        "recall": 0.143333,
+        "f1": 0.247126,
+        "per_field": [
+          {
+            "field": "amount",
+            "support": 30,
+            "tp": 3,
+            "fp": 2,
+            "fn": 27,
+            "precision": 0.6,
+            "recall": 0.1,
+            "f1": 0.171429,
+            "accuracy": 0.1
+          },
+          {
+            "field": "contract_name",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "contract_number",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "end_date",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "party_a",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "party_b",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "payment_cycle",
+            "support": 30,
+            "tp": 0,
+            "fp": 3,
+            "fn": 30,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "field": "payment_method",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "signing_date",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "start_date",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          }
+        ]
+      },
+      "normalized": {
+        "support": 300,
+        "tp": 47,
+        "fp": 1,
+        "fn": 253,
+        "precision": 0.979167,
+        "recall": 0.156667,
+        "f1": 0.270115,
+        "per_field": [
+          {
+            "field": "amount",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "contract_name",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "contract_number",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "end_date",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "party_a",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "party_b",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "payment_cycle",
+            "support": 30,
+            "tp": 2,
+            "fp": 1,
+            "fn": 28,
+            "precision": 0.666667,
+            "recall": 0.066667,
+            "f1": 0.121213,
+            "accuracy": 0.066667
+          },
+          {
+            "field": "payment_method",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "signing_date",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          },
+          {
+            "field": "start_date",
+            "support": 30,
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "f1": 0.285715,
+            "accuracy": 0.166667
+          }
+        ]
+      }
+    },
+    "risks": {
+      "micro": {
+        "support": 55,
+        "tp": 8,
+        "fp": 0,
+        "fn": 47,
+        "precision": 1.0,
+        "recall": 0.145455,
+        "f1": 0.253969
+      },
+      "macro": {
+        "precision": 0.555556,
+        "recall": 0.128704,
+        "f1": 0.202958,
+        "label_count": 9
+      },
+      "per_type": [
+        {
+          "risk_type": "ASYMMETRIC_LIABILITY",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+          "support": 6,
+          "tp": 1,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.166667,
+          "f1": 0.285715
+        },
+        {
+          "risk_type": "LONG_PAYMENT_TERM",
+          "support": 10,
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.461538
+        },
+        {
+          "risk_type": "MISSING_DISPUTE_RESOLUTION",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "MISSING_FORCE_MAJEURE",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "MISSING_LIABILITY_CAP",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "OVERALL_IMBALANCE",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "OVERBROAD_CONFIDENTIALITY",
+          "support": 8,
+          "tp": 1,
+          "fp": 0,
+          "fn": 7,
+          "precision": 1.0,
+          "recall": 0.125,
+          "f1": 0.222222
+        },
+        {
+          "risk_type": "OVERBROAD_IP_OWNERSHIP",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "RIGHTS_OBLIGATIONS_IMBALANCE",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "SUBJECTIVE_ACCEPTANCE",
+          "support": 5,
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.571429
+        },
+        {
+          "risk_type": "UNILATERAL_MODIFICATION",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNILATERAL_TERMINATION",
+          "support": 6,
+          "tp": 1,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.166667,
+          "f1": 0.285715
+        },
+        {
+          "risk_type": "UNLIMITED_LIABILITY",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-003",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "SAL-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-006",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-004",
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "contract_id": "TEC-005",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-006",
+          "support": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ]
+    },
+    "missing_clauses": {
+      "overall": {
+        "support": 20,
+        "tp": 3,
+        "fp": 2,
+        "fn": 17,
+        "precision": 0.6,
+        "recall": 0.15,
+        "f1": 0.24
+      },
+      "KEY_REQUIRED_MISSING": {
+        "support": 15,
+        "tp": 3,
+        "fp": 2,
+        "fn": 12,
+        "precision": 0.6,
+        "recall": 0.2,
+        "f1": 0.3
+      },
+      "STANDARD_ITEM_MISSING": {
+        "support": 5,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "standard_clauses": {
+      "accuracy": 0.090909,
+      "correct": 30,
+      "total": 330,
+      "per_standard": [
+        {
+          "standard_name": "不可抗力",
+          "correct": 5,
+          "total": 30,
+          "accuracy": 0.166667
+        },
+        {
+          "standard_name": "争议解决",
+          "correct": 5,
+          "total": 30,
+          "accuracy": 0.166667
+        },
+        {
+          "standard_name": "交付安排",
+          "correct": 0,
+          "total": 6,
+          "accuracy": 0.0
+        },
+        {
+          "standard_name": "付款约定",
+          "correct": 0,
+          "total": 6,
+          "accuracy": 0.0
+        },
+        {
+          "standard_name": "保密义务",
+          "correct": 2,
+          "total": 30,
+          "accuracy": 0.066667
+        },
+        {
+          "standard_name": "合同主体",
+          "correct": 5,
+          "total": 30,
+          "accuracy": 0.166667
+        },
+        {
+          "standard_name": "合同变更",
+          "correct": 4,
+          "total": 30,
+          "accuracy": 0.133333
+        },
+        {
+          "standard_name": "数据安全",
+          "correct": 0,
+          "total": 6,
+          "accuracy": 0.0
+        },
+        {
+          "standard_name": "知识产权",
+          "correct": 0,
+          "total": 6,
+          "accuracy": 0.0
+        },
+        {
+          "standard_name": "签署生效",
+          "correct": 0,
+          "total": 30,
+          "accuracy": 0.0
+        },
+        {
+          "standard_name": "解除与交接",
+          "correct": 4,
+          "total": 30,
+          "accuracy": 0.133333
+        },
+        {
+          "standard_name": "责任上限",
+          "correct": 2,
+          "total": 30,
+          "accuracy": 0.066667
+        },
+        {
+          "standard_name": "违约责任",
+          "correct": 2,
+          "total": 30,
+          "accuracy": 0.066667
+        },
+        {
+          "standard_name": "通知送达",
+          "correct": 1,
+          "total": 30,
+          "accuracy": 0.033333
+        },
+        {
+          "standard_name": "验收程序",
+          "correct": 0,
+          "total": 6,
+          "accuracy": 0.0
+        }
+      ],
+      "confusion": [
+        {
+          "ground_truth": "DEVIATION",
+          "predicted": "DEVIATION",
+          "count": 4
+        },
+        {
+          "ground_truth": "DEVIATION",
+          "predicted": "MISSING",
+          "count": 1
+        },
+        {
+          "ground_truth": "DEVIATION",
+          "predicted": "NO_PREDICTION",
+          "count": 33
+        },
+        {
+          "ground_truth": "MATCH",
+          "predicted": "DEVIATION",
+          "count": 1
+        },
+        {
+          "ground_truth": "MATCH",
+          "predicted": "MATCH",
+          "count": 22
+        },
+        {
+          "ground_truth": "MATCH",
+          "predicted": "MISSING",
+          "count": 1
+        },
+        {
+          "ground_truth": "MATCH",
+          "predicted": "NO_PREDICTION",
+          "count": 221
+        },
+        {
+          "ground_truth": "MATCH",
+          "predicted": "PARTIAL_MATCH",
+          "count": 22
+        },
+        {
+          "ground_truth": "MISSING",
+          "predicted": "MISSING",
+          "count": 3
+        },
+        {
+          "ground_truth": "MISSING",
+          "predicted": "NO_PREDICTION",
+          "count": 17
+        },
+        {
+          "ground_truth": "PARTIAL_MATCH",
+          "predicted": "NO_PREDICTION",
+          "count": 4
+        },
+        {
+          "ground_truth": "PARTIAL_MATCH",
+          "predicted": "PARTIAL_MATCH",
+          "count": 1
+        }
+      ]
+    },
+    "operations": {
+      "evaluated_contracts": 5,
+      "average_duration_seconds": 78.0,
+      "p95_duration_seconds": 92.0,
+      "degraded_count": 5,
+      "degraded_rate": 1.0,
+      "llm_timeout_count": 0,
+      "llm_timeout_rate": 0.0,
+      "llm_error_count": 5,
+      "llm_error_rate": 1.0
+    },
+    "missing_prediction_ids": [
+      "LEA-001",
+      "LEA-002",
+      "LEA-003",
+      "LEA-004",
+      "LEA-005",
+      "PUR-002",
+      "PUR-003",
+      "PUR-004",
+      "PUR-005",
+      "PUR-006",
+      "SAL-001",
+      "SAL-002",
+      "SAL-004",
+      "SAL-005",
+      "SAL-006",
+      "SER-001",
+      "SER-002",
+      "SER-003",
+      "SER-004",
+      "SER-006",
+      "TEC-001",
+      "TEC-002",
+      "TEC-003",
+      "TEC-005",
+      "TEC-006"
+    ],
+    "extra_prediction_ids": []
+  }
+}

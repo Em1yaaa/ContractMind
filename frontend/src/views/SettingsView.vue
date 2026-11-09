@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { Cpu, Database, ScanLine, ScanEye, RefreshCw, Play, LockKeyhole, ExternalLink } from 'lucide-vue-next'
-import { api, errorMessage } from '../api/client'
+import { api, backendDocsUrl, errorMessage } from '../api/client'
 import { useSystemStore } from '../stores/system'
 import { useAuthStore } from '../stores/auth'
 import StatusBadge from '../components/StatusBadge.vue'
 import StatePanel from '../components/StatePanel.vue'
+import ModelSwitcher from '../components/ModelSwitcher.vue'
 const system = useSystemStore(),
   auth = useAuthStore(),
   testing = ref(''),
@@ -23,6 +24,12 @@ const system = useSystemStore(),
       error_code: string | null
     }[]
   >([])
+const ocrNames: Record<string, string> = {
+  paddle: 'PaddleOCR',
+  rapid: 'RapidOCR',
+  tesseract: 'Tesseract OCR',
+  none: '未启用',
+}
 async function test(name: string) {
   testing.value = name
   testError.value = ''
@@ -76,6 +83,7 @@ onMounted(() => {
               </h3>
               <StatusBadge :status="system.status.llm.status" />
             </div>
+            <ModelSwitcher />
             <dl class="settings-list">
               <div>
                 <dt>当前 Provider</dt>
@@ -159,10 +167,14 @@ onMounted(() => {
                   <ScanLine :size="18" />
                   OCR 文字识别
                 </h3>
-                <StatusBadge :status="system.status.ocr.status" />
+                <StatusBadge
+                  :status="system.status.ocr.status"
+                  :label="system.status.ocr.status === 'READY' && !system.status.ocr.fallback ? '已就绪' : undefined"
+                />
               </div>
               <p>
-                配置 {{ system.status.ocr.configured }} · 当前 {{ system.status.ocr.active || '不可用'
+                当前引擎
+                {{ ocrNames[system.status.ocr.active || system.status.ocr.configured] || system.status.ocr.active || '不可用'
                 }}{{ system.status.ocr.fallback ? ' · 已降级' : '' }}
               </p>
               <el-button
@@ -183,7 +195,16 @@ onMounted(() => {
                   <ScanEye :size="18" />
                   视觉辅助检查
                 </h3>
-                <StatusBadge :status="system.status.vision.status" />
+                <StatusBadge
+                  :status="system.status.vision.status"
+                  :label="
+                    system.status.vision.status === 'READY'
+                      ? system.status.vision.vlm === 'READY'
+                        ? '增强能力可用'
+                        : '基础能力可用'
+                      : undefined
+                  "
+                />
               </div>
               <p>{{ system.status.vision.detail }}</p>
               <el-button
@@ -208,12 +229,12 @@ onMounted(() => {
         <section class="panel configuration-guide">
           <div class="section-heading">
             <h3>切换审核引擎</h3>
-            <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener" class="text-link">
+            <a :href="backendDocsUrl" target="_blank" rel="noopener" class="text-link">
               API 文档
               <ExternalLink :size="13" />
             </a>
           </div>
-          <p>编辑项目根目录的 .env 后重启后端即可切换。模型名称由部署环境指定，业务代码无需修改。</p>
+          <p>使用上方模型选择器即可切换，无需重启。连接参数由管理员在后端环境中配置；修改连接参数后需要重启后端。</p>
           <div class="configuration-options">
             <div>
               <h4>Mock 离线演示</h4>
@@ -232,9 +253,9 @@ QWEN_API_KEY=你的密钥</pre>
               <h4>本地模型</h4>
               <pre>
 LLM_PROVIDER=local
-LOCAL_LLM_BASE_URL=http://127.0.0.1:8001/v1
+LOCAL_LLM_BASE_URL=你的模型服务地址/v1
 LOCAL_LLM_MODEL=本地模型名称</pre>
-              <p>支持 OpenAI Compatible 接口，Key 可留空。</p>
+              <p>支持 OpenAI Compatible 接口。公网模型服务需要配置后端 API Key；此选择不改变 OCR 或视觉检查设置。</p>
             </div>
           </div>
         </section>

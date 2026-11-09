@@ -1,0 +1,352 @@
+{
+  "contract_id": "NDA-LIVE-001",
+  "contract_type": "NDA",
+  "elements": {
+    "contract_name": {
+      "raw": "合作资料保密协议",
+      "normalized": "合作资料保密协议",
+      "source_text": "合作资料保密协议",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "NDA-LIVE-001",
+      "normalized": "NDA-LIVE-001",
+      "source_text": "合同编号：NDA-LIVE-001",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "清岚测试科技有限公司",
+      "normalized": "清岚测试科技有限公司",
+      "source_text": "甲方：清岚测试科技有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "和序测试服务有限公司",
+      "normalized": "和序测试服务有限公司",
+      "source_text": "乙方：和序测试服务有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026年10月1日",
+      "normalized": "2026-10-01",
+      "source_text": "签署日期：2026年10月1日",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "0元",
+      "normalized": "0",
+      "source_text": "合同金额：人民币0元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "人民币",
+      "normalized": "CNY",
+      "source_text": "合同金额：人民币0元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026年11月1日",
+      "normalized": "2026-11-01",
+      "source_text": "履行开始日期：2026年11月1日",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027年10月31日",
+      "normalized": "2027-10-31",
+      "source_text": "履行结束日期：2027年10月31日",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "到期按约付款",
+      "normalized": "到期按约付款",
+      "source_text": "到期按约付款",
+      "confidence": 0.9
+    },
+    "acceptance": {
+      "raw": "依据双方书面确认的客观标准",
+      "normalized": "依据双方书面确认的客观标准",
+      "source_text": "验收依据双方书面确认的客观标准",
+      "confidence": 0.9
+    },
+    "confidentiality": {
+      "raw": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+      "normalized": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+      "source_text": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外",
+      "normalized": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外",
+      "source_text": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "source_text": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地有管辖权的人民法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    }
+  },
+  "risks": [],
+  "hybrid_risks": [],
+  "warnings": [
+    "discarded_ungrounded_element:term"
+  ],
+  "classification": {
+    "contract_type": "NDA",
+    "confidence": 1.0,
+    "reason": "合同标题明确为“合作资料保密协议”，且核心条款围绕非公开资料的保密义务展开。",
+    "evidence": "合作资料保密协议"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "合作资料保密协议",
+        "normalized_value": "合作资料保密协议",
+        "confidence": 1.0,
+        "source_text": "合作资料保密协议"
+      },
+      {
+        "key": "contract_number",
+        "value": "NDA-LIVE-001",
+        "normalized_value": "NDA-LIVE-001",
+        "confidence": 1.0,
+        "source_text": "合同编号：NDA-LIVE-001"
+      },
+      {
+        "key": "party_a",
+        "value": "清岚测试科技有限公司",
+        "normalized_value": "清岚测试科技有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方：清岚测试科技有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "和序测试服务有限公司",
+        "normalized_value": "和序测试服务有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方：和序测试服务有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026年10月1日",
+        "normalized_value": "2026-10-01",
+        "confidence": 1.0,
+        "source_text": "签署日期：2026年10月1日"
+      },
+      {
+        "key": "amount",
+        "value": "0元",
+        "normalized_value": "0",
+        "confidence": 1.0,
+        "source_text": "合同金额：人民币0元"
+      },
+      {
+        "key": "currency",
+        "value": "人民币",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额：人民币0元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026年11月1日",
+        "normalized_value": "2026-11-01",
+        "confidence": 1.0,
+        "source_text": "履行开始日期：2026年11月1日"
+      },
+      {
+        "key": "end_date",
+        "value": "2027年10月31日",
+        "normalized_value": "2027-10-31",
+        "confidence": 1.0,
+        "source_text": "履行结束日期：2027年10月31日"
+      },
+      {
+        "key": "term",
+        "value": "2026年11月1日至2027年10月31日",
+        "normalized_value": "2026-11-01 to 2027-10-31",
+        "confidence": 0.9,
+        "source_text": "履行开始日期：2026年11月1日\n履行结束日期：2027年10月31日"
+      },
+      {
+        "key": "payment_method",
+        "value": "到期按约付款",
+        "normalized_value": "到期按约付款",
+        "confidence": 0.9,
+        "source_text": "到期按约付款"
+      },
+      {
+        "key": "acceptance",
+        "value": "依据双方书面确认的客观标准",
+        "normalized_value": "依据双方书面确认的客观标准",
+        "confidence": 0.9,
+        "source_text": "验收依据双方书面确认的客观标准"
+      },
+      {
+        "key": "confidentiality",
+        "value": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+        "normalized_value": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+        "confidence": 1.0,
+        "source_text": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定"
+      },
+      {
+        "key": "liability",
+        "value": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外",
+        "normalized_value": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外",
+        "confidence": 1.0,
+        "source_text": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0,
+        "source_text": "双方先行协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地有管辖权的人民法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      }
+    ]
+  },
+  "risk_outputs": [],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 7.9125,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 592,
+            "total_tokens": 656,
+            "completion_tokens": 64,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 64,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 15.1705,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 760,
+            "total_tokens": 2038,
+            "completion_tokens": 1278,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1278,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.9124,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1855,
+            "total_tokens": 1871,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.9187,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1980,
+            "total_tokens": 1996,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.2064,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1369,
+            "total_tokens": 1380,
+            "completion_tokens": 11,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 11,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 21.352
+}

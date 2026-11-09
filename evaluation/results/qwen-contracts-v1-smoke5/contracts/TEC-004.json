@@ -1,0 +1,124 @@
+{
+  "contract_id": "TEC-004",
+  "review_task_id": 15,
+  "provider": "qwen",
+  "model": "qwen3.8-max",
+  "started_at": "2026-09-12T09:36:55.901991+00:00",
+  "completed_at": "2026-09-12T09:38:01.437584+00:00",
+  "duration_seconds": 65.0,
+  "degraded_stages": [
+    "CLAUSE_COMPARISON",
+    "VISUAL_ANALYSIS"
+  ],
+  "llm_errors": [
+    "LLM_ERROR"
+  ],
+  "prediction": {
+    "contract_type": "SOFTWARE",
+    "elements": {
+      "contract_name": {
+        "raw": "数据平台开发协议",
+        "normalized": "数据平台开发协议"
+      },
+      "contract_number": {
+        "raw": "TEC-2026-004",
+        "normalized": "TEC-2026-004"
+      },
+      "party_a": {
+        "raw": "云策数字技术有限公司",
+        "normalized": "云策数字技术有限公司"
+      },
+      "party_b": {
+        "raw": "砺新软件研究有限公司",
+        "normalized": "砺新软件研究有限公司"
+      },
+      "signing_date": {
+        "raw": "2026年09月04日",
+        "normalized": "2026-09-04"
+      },
+      "amount": {
+        "raw": "人民币25万元",
+        "normalized": "250000"
+      },
+      "currency": {
+        "raw": "人民币",
+        "normalized": "CNY"
+      },
+      "start_date": {
+        "raw": "2026年10月04日",
+        "normalized": "2026-10-04"
+      },
+      "end_date": {
+        "raw": "2027年10月03日",
+        "normalized": "2027-10-03"
+      },
+      "payment_method": {
+        "raw": "对公账户电汇",
+        "normalized": "对公账户电汇"
+      },
+      "payment_cycle": {
+        "raw": "双方完成结算确认之日起六个月内",
+        "normalized": "结算确认后六个月内"
+      },
+      "acceptance": {
+        "raw": "验收结论完全根据甲方主观评价作出",
+        "normalized": "甲方主观评价"
+      },
+      "intellectual_property": {
+        "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized": "原有知识产权归各自所有；新增成果权属由双方书面确认"
+      },
+      "confidentiality": {
+        "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+        "normalized": "非公开商业信息三年保密"
+      },
+      "liability": {
+        "raw": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "normalized": "按过错程度赔偿直接损失"
+      },
+      "dispute_resolution": {
+        "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized": "协商不成向合同履行地法院诉讼"
+      },
+      "jurisdiction": {
+        "raw": "合同履行地有管辖权的人民法院",
+        "normalized": "合同履行地有管辖权的人民法院"
+      }
+    },
+    "risks": [
+      {
+        "canonical_type": "LONG_PAYMENT_TERM",
+        "level": "HIGH",
+        "evidence": "第2条  价款与支付\n双方完成结算确认之日起六个月内，付款方再向收款方支付相应款项。",
+        "clause": "第2条"
+      },
+      {
+        "canonical_type": "SUBJECTIVE_ACCEPTANCE",
+        "level": "HIGH",
+        "evidence": "第6条  验收程序\n验收结论完全根据甲方主观评价作出。",
+        "clause": "第6条"
+      }
+    ],
+    "missing_clauses": [
+      {
+        "code": "MISSING_FORCE_MAJEURE",
+        "missing_type": "KEY_REQUIRED_MISSING"
+      }
+    ],
+    "standard_clause_expectations": {
+      "合同主体": "MATCH",
+      "违约责任": "PARTIAL_MATCH",
+      "责任上限": "MATCH",
+      "争议解决": "MATCH",
+      "不可抗力": "MISSING",
+      "保密义务": "PARTIAL_MATCH",
+      "合同变更": "MATCH",
+      "解除与交接": "MATCH",
+      "通知送达": "PARTIAL_MATCH",
+      "签署生效": "PARTIAL_MATCH"
+    }
+  },
+  "status": "SUCCESS",
+  "contract_id_numeric": 9,
+  "error": null
+}

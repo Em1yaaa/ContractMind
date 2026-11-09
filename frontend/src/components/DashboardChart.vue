@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { init, use } from 'echarts/core'
 import { LineChart, PieChart, BarChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent, AriaComponent } from 'echarts/components'
@@ -15,7 +15,10 @@ use([
   AriaComponent,
   CanvasRenderer,
 ])
-const props = defineProps<{ option: EChartsOption; label: string; height?: number }>()
+const props = defineProps<{ option: EChartsOption; label: string; height?: number | string }>()
+const chartHeight = computed(() =>
+  typeof props.height === 'number' ? `${props.height}px` : props.height || '240px',
+)
 const element = ref<HTMLDivElement>(),
   failed = ref(false)
 let chart: ReturnType<typeof init> | undefined, observer: ResizeObserver | undefined
@@ -58,6 +61,6 @@ onBeforeUnmount(() => {
     ref="element"
     role="img"
     :aria-label="label"
-    :style="{ height: `${height || 240}px`, width: '100%' }"
+    :style="{ height: chartHeight, width: '100%' }"
   ></div>
 </template>

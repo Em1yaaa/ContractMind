@@ -1,0 +1,52 @@
+{
+  "contract_id": "CTRL-020",
+  "risks": [
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 甲方发生违约无须赔偿，乙方违约应赔付双方遭受的全部损失。",
+      "evidence": "甲方发生违约无须赔偿，乙方违约应赔付双方遭受的全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "条款约定甲方违约无须赔偿，而乙方违约需赔付双方遭受的全部损失，双方责任分配明显不对等。",
+      "potential_impact": "甲方违约时乙方可能无法获得赔偿，而乙方违约时需承担包括甲方损失在内的全部赔偿责任，风险分配失衡。",
+      "matched_rule": null,
+      "suggestion": "建议按双方过错与实际损失合理分配赔偿责任，避免一方全面免责而另一方承担全部损失。",
+      "suggested_clause": "双方违约时，违约方应赔偿守约方因此遭受的直接损失。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis"
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "双方赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 甲方发生违约无须赔偿，乙方违约应赔付双方遭受的全部损失。",
+      "evidence": "甲方发生违约无须赔偿，乙方违约应赔付双方遭受的全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "条款约定甲方违约无须赔偿，而乙方违约需赔付双方遭受的全部损失，双方责任分配明显不对等。",
+      "potential_impact": "甲方违约时乙方可能无法获得赔偿，而乙方违约时需承担包括甲方损失在内的全部赔偿责任，风险分配失衡。",
+      "matched_rule": null,
+      "suggestion": "建议按双方过错与实际损失合理分配赔偿责任，避免一方全面免责而另一方承担全部损失。",
+      "suggested_clause": "双方违约时，违约方应赔偿守约方因此遭受的直接损失。",
+      "confidence": 0.95,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [],
+  "calls": [
+    {
+      "task": "risk_analysis",
+      "error": null
+    }
+  ],
+  "duration_seconds": 4.998
+}

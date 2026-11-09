@@ -37,7 +37,7 @@ def test_rule_matching_negation_merging_score(db):
     assert len(merged) == 1 and merged[0].source == "HYBRID"
     service = RiskScoreService()
     assert service.calculate(merged, [], []) == service.calculate(merged, [], [])
-    assert service.calculate(merged * 20, [], [])["score"] == 100
+    assert service.calculate(merged * 20, [], [])["score"] == 15
     assert service.calculate([], [], [])["score"] == 0
 
 
@@ -50,7 +50,7 @@ def test_numeric_date_and_amount_rules(db):
         r.risk_type
         for r in RuleMatcher().match([clause("违约金比例：50%。验收后180日内付款。")], rules, "PURCHASE")
     }
-    assert {"EXCESSIVE_PENALTY", "LONG_PAYMENT"} <= types
+    assert {"EXCESSIVE_LIQUIDATED_DAMAGES", "LONG_PAYMENT_TERM"} <= types
 
 
 def test_table_date_and_amount_conflicts(db):

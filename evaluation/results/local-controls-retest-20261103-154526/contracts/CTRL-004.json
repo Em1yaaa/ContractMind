@@ -1,0 +1,52 @@
+{
+  "contract_id": "CTRL-004",
+  "risks": [
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例偏高且与实际损失脱钩",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 供应商违约时，须另行支付相当于合同总额60%的违约金，无论实际损失多少。",
+      "evidence": "供应商违约时，须另行支付相当于合同总额60%的违约金，无论实际损失多少。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "合同约定固定60%的违约金且明确“无论实际损失多少”，该比例显著偏高，且排除了根据实际损失调整的空间，未体现与可能实际损失的对应关系。",
+      "potential_impact": "若发生轻微违约，供应商需支付6万元（合同总额10万元的60%）的违约金，可能导致违约金远超实际损失，增加供应商履约成本或引发争议。",
+      "matched_rule": null,
+      "suggestion": "建议将违约金比例调整为与可能实际损失相适应的合理比例（如10%-30%），并增加“若违约金不足以弥补实际损失，应补足差额”的条款。",
+      "suggested_clause": "供应商违约时，须支付相当于合同总额20%（示例建议值，需结合交易背景确认）的违约金。若该违约金不足以弥补守约方实际损失的，违约方应补足差额。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis"
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例偏高且与实际损失脱钩",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 供应商违约时，须另行支付相当于合同总额60%的违约金，无论实际损失多少。",
+      "evidence": "供应商违约时，须另行支付相当于合同总额60%的违约金，无论实际损失多少。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "合同约定固定60%的违约金且明确“无论实际损失多少”，该比例显著偏高，且排除了根据实际损失调整的空间，未体现与可能实际损失的对应关系。",
+      "potential_impact": "若发生轻微违约，供应商需支付6万元（合同总额10万元的60%）的违约金，可能导致违约金远超实际损失，增加供应商履约成本或引发争议。",
+      "matched_rule": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "suggestion": "建议将违约金比例调整为与可能实际损失相适应的合理比例（如10%-30%），并增加“若违约金不足以弥补实际损失，应补足差额”的条款。",
+      "suggested_clause": "供应商违约时，须支付相当于合同总额20%（示例建议值，需结合交易背景确认）的违约金。若该违约金不足以弥补守约方实际损失的，违约方应补足差额。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "calls": [
+    {
+      "task": "risk_analysis",
+      "error": null
+    }
+  ],
+  "duration_seconds": 5.834
+}

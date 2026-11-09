@@ -1,0 +1,513 @@
+{
+  "contract_id": "SAL-003",
+  "contract_type": "SALES",
+  "elements": {
+    "contract_name": {
+      "raw": "成套机具销售合同",
+      "normalized": "成套机具销售合同",
+      "source_text": "成套机具销售合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "SAL-2026-003",
+      "normalized": "SAL-2026-003",
+      "source_text": "合同编号：SAL-2026-003",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "青岚科技股份有限公司",
+      "normalized": "青岚科技股份有限公司",
+      "source_text": "甲方：青岚科技股份有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "浦岳商贸有限公司",
+      "normalized": "浦岳商贸有限公司",
+      "source_text": "乙方：浦岳商贸有限公司",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "180000元",
+      "normalized": "180000",
+      "source_text": "合同金额：CNY 180000元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "CNY",
+      "normalized": "CNY",
+      "source_text": "合同金额：CNY 180000元",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026/09/03",
+      "normalized": "2026-09-03",
+      "source_text": "签署日期：2026/09/03",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026/10/03",
+      "normalized": "2026-10-03",
+      "source_text": "履行开始日期：2026/10/03",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027/10/02",
+      "normalized": "2027-10-02",
+      "source_text": "履行结束日期：2027/10/02",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "银行转账",
+      "normalized": "银行转账",
+      "source_text": "付款方式：银行转账",
+      "confidence": 1.0
+    },
+    "payment_cycle": {
+      "raw": "180个自然日",
+      "normalized": "180天",
+      "source_text": "甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议",
+      "normalized": "甲方单方验收",
+      "source_text": "甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "normalized": "原有归各自，新增按清单确认",
+      "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认。",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "normalized": "三年保密义务",
+      "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外。",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "normalized": "按过错程度赔偿直接损失",
+      "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失。",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "协商不成诉讼",
+      "source_text": "因本合同发生争议，双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼。",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地人民法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款周期过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "evidence": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "合同约定在验收通过且收到发票后180个自然日内支付全部价款，账期较长，且起算条件包含验收和开票两个环节。",
+      "potential_impact": "较长的账期可能导致甲方资金占用时间增加，影响现金流和回款效率。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款周期，或明确验收和开票的具体时限，以加快回款。",
+      "suggested_clause": "甲方在验收通过且收到发票后30个自然日内支付全部价款。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "SUBJECTIVE_ACCEPTANCE",
+      "risk_name": "验收标准不明确",
+      "category": "验收",
+      "risk_level": "HIGH",
+      "original_clause": "第4条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "evidence": "第4条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "验收完全由甲方单方主观判断，且明确排除乙方异议权，缺乏客观指标约束。",
+      "potential_impact": "乙方交付成果可能因甲方主观不满意而被无限期拒绝，导致回款受阻或产生额外整改成本。",
+      "matched_rule": "SUBJECTIVE_ACCEPTANCE",
+      "suggestion": "在附件中明确验收指标、期限及异议处理流程。",
+      "suggested_clause": "验收标准以本合同附件《验收指标清单》为准。甲方应在收到交付成果后合理期限内完成验收，若对成果有异议，应书面说明具体不符合项，双方应基于客观指标协商解决。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "SUBJECTIVE_ACCEPTANCE",
+      "risk_name": "验收标准由甲方主观决定",
+      "category": "验收",
+      "risk_level": "HIGH",
+      "original_clause": "第4条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "evidence": "第4条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "验收完全由甲方单方主观判断，且明确排除乙方异议权，缺乏客观指标约束。",
+      "potential_impact": "乙方交付成果可能因甲方主观不满意而被无限期拒绝，导致回款受阻或产生额外整改成本。",
+      "matched_rule": "SUBJECTIVE_ACCEPTANCE",
+      "suggestion": "在附件中明确验收指标、期限及异议处理流程。",
+      "suggested_clause": "验收标准以本合同附件《验收指标清单》为准。甲方应在收到交付成果后合理期限内完成验收，若对成果有异议，应书面说明具体不符合项，双方应基于客观指标协商解决。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款周期过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "evidence": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "合同约定在验收通过且收到发票后180个自然日内支付全部价款，账期较长，且起算条件包含验收和开票两个环节。",
+      "potential_impact": "较长的账期可能导致甲方资金占用时间增加，影响现金流和回款效率。",
+      "matched_rule": "LONG_PAYMENT_TERM",
+      "suggestion": "建议缩短付款周期，或明确验收和开票的具体时限，以加快回款。",
+      "suggested_clause": "甲方在验收通过且收到发票后30个自然日内支付全部价款。",
+      "confidence": 0.93,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "SALES",
+    "confidence": 0.98,
+    "reason": "合同标题明确为销售合同，且条款约定甲方向乙方销售产品并支付价款。",
+    "evidence": "成套机具销售合同"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "成套机具销售合同",
+        "normalized_value": "成套机具销售合同",
+        "confidence": 1.0,
+        "source_text": "成套机具销售合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "SAL-2026-003",
+        "normalized_value": "SAL-2026-003",
+        "confidence": 1.0,
+        "source_text": "合同编号：SAL-2026-003"
+      },
+      {
+        "key": "party_a",
+        "value": "青岚科技股份有限公司",
+        "normalized_value": "青岚科技股份有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方：青岚科技股份有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "浦岳商贸有限公司",
+        "normalized_value": "浦岳商贸有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方：浦岳商贸有限公司"
+      },
+      {
+        "key": "amount",
+        "value": "180000元",
+        "normalized_value": "180000",
+        "confidence": 1.0,
+        "source_text": "合同金额：CNY 180000元"
+      },
+      {
+        "key": "currency",
+        "value": "CNY",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额：CNY 180000元"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026/09/03",
+        "normalized_value": "2026-09-03",
+        "confidence": 1.0,
+        "source_text": "签署日期：2026/09/03"
+      },
+      {
+        "key": "start_date",
+        "value": "2026/10/03",
+        "normalized_value": "2026-10-03",
+        "confidence": 1.0,
+        "source_text": "履行开始日期：2026/10/03"
+      },
+      {
+        "key": "end_date",
+        "value": "2027/10/02",
+        "normalized_value": "2027-10-02",
+        "confidence": 1.0,
+        "source_text": "履行结束日期：2027/10/02"
+      },
+      {
+        "key": "payment_method",
+        "value": "银行转账",
+        "normalized_value": "银行转账",
+        "confidence": 1.0,
+        "source_text": "付款方式：银行转账"
+      },
+      {
+        "key": "payment_cycle",
+        "value": "180个自然日",
+        "normalized_value": "180天",
+        "confidence": 1.0,
+        "source_text": "甲方在验收通过且收到发票后180个自然日内支付全部价款。"
+      },
+      {
+        "key": "acceptance",
+        "value": "甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议",
+        "normalized_value": "甲方单方验收",
+        "confidence": 1.0,
+        "source_text": "甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized_value": "原有归各自，新增按清单确认",
+        "confidence": 1.0,
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认。"
+      },
+      {
+        "key": "confidentiality",
+        "value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "normalized_value": "三年保密义务",
+        "confidence": 1.0,
+        "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外。"
+      },
+      {
+        "key": "liability",
+        "value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "normalized_value": "按过错程度赔偿直接损失",
+        "confidence": 1.0,
+        "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失。"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "协商不成诉讼",
+        "confidence": 1.0,
+        "source_text": "因本合同发生争议，双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼。"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地人民法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款周期过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "evidence": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "合同约定在验收通过且收到发票后180个自然日内支付全部价款，账期较长，且起算条件包含验收和开票两个环节。",
+      "potential_impact": "较长的账期可能导致甲方资金占用时间增加，影响现金流和回款效率。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款周期，或明确验收和开票的具体时限，以加快回款。",
+      "suggested_clause": "甲方在验收通过且收到发票后30个自然日内支付全部价款。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "SUBJECTIVE_ACCEPTANCE",
+      "risk_name": "验收标准不明确",
+      "category": "验收",
+      "risk_level": "HIGH",
+      "original_clause": "第4条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "evidence": "第4条  验收程序\n甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "验收完全由甲方单方主观判断，且明确排除乙方异议权，缺乏客观指标约束。",
+      "potential_impact": "乙方交付成果可能因甲方主观不满意而被无限期拒绝，导致回款受阻或产生额外整改成本。",
+      "matched_rule": "SUBJECTIVE_ACCEPTANCE",
+      "suggestion": "在附件中明确验收指标、期限及异议处理流程。",
+      "suggested_clause": "验收标准以本合同附件《验收指标清单》为准。甲方应在收到交付成果后合理期限内完成验收，若对成果有异议，应书面说明具体不符合项，双方应基于客观指标协商解决。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.1849,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 911,
+            "total_tokens": 974,
+            "completion_tokens": 63,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 63,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 11.261,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1079,
+            "total_tokens": 2372,
+            "completion_tokens": 1293,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1293,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 6.508,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1810,
+            "total_tokens": 2031,
+            "completion_tokens": 221,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 221,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 7.5664,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1799,
+            "total_tokens": 2055,
+            "completion_tokens": 256,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 256,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.326,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1863,
+            "total_tokens": 1879,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.3641,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1833,
+            "total_tokens": 1849,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 21.277
+}

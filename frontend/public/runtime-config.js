@@ -1,0 +1,1 @@
+window.__CONTRACTMIND_CONFIG__ = window.__CONTRACTMIND_CONFIG__ || {}

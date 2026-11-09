@@ -1,0 +1,584 @@
+{
+  "contract_id": "SAL-004",
+  "contract_type": "SALES",
+  "elements": {
+    "contract_name": {
+      "raw": "渠道订货协议",
+      "normalized": "渠道订货协议",
+      "source_text": "渠道订货协议",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "SAL-2026-004",
+      "normalized": "SAL-2026-004",
+      "source_text": "合同编号 | SAL-2026-004",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "青岚科技股份有限公司",
+      "normalized": "青岚科技股份有限公司",
+      "source_text": "甲方 | 青岚科技股份有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "浦岳商贸有限公司",
+      "normalized": "浦岳商贸有限公司",
+      "source_text": "乙方 | 浦岳商贸有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026年09月04日",
+      "normalized": "2026-09-04",
+      "source_text": "签署日期 | 2026年09月04日",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "25万元",
+      "normalized": "250000",
+      "source_text": "合同金额 | 人民币25万元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "人民币",
+      "normalized": "CNY",
+      "source_text": "合同金额 | 人民币25万元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026年10月04日",
+      "normalized": "2026-10-04",
+      "source_text": "履行开始日期 | 2026年10月04日",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027年10月03日",
+      "normalized": "2027-10-03",
+      "source_text": "履行结束日期 | 2027年10月03日",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "对公账户电汇",
+      "normalized": "对公账户电汇",
+      "source_text": "付款方式 | 对公账户电汇",
+      "confidence": 1.0
+    },
+    "payment_cycle": {
+      "raw": "20日内",
+      "normalized": "20日内",
+      "source_text": "付款方在验收合格并收到合法有效发票后20日内",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "normalized": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+      "normalized": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+      "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整",
+      "normalized": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整",
+      "source_text": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地有管辖权的人民法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "contact": {
+      "raw": "陈明",
+      "normalized": "陈明",
+      "source_text": "甲方授权代表 | 陈明",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例偏高且未与实际损失挂钩",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第4条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。 提供方责任一律免除，接受方需补偿对方全部损害。",
+      "evidence": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "固定40%的违约金比例较高，且明确约定不因实际损失调整，未体现与可能实际损失的对应关系。",
+      "potential_impact": "违约方可能面临远超实际损失的赔偿，增加履约风险。",
+      "matched_rule": null,
+      "suggestion": "建议将违约金比例调整为合理比例，并约定若实际损失高于或低于违约金时的调整机制。",
+      "suggested_clause": "一方发生违约的，应向守约方支付合同总价合理比例（示例建议值，需结合交易背景确认）的违约金。若实际损失高于违约金，违约方应补足差额；若实际损失低于违约金，守约方应退还差额。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第4条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。 提供方责任一律免除，接受方需补偿对方全部损害。",
+      "evidence": "提供方责任一律免除，接受方需补偿对方全部损害。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "条款规定提供方责任一律免除，而接受方需补偿全部损害，属于一方全面免责而另一方承担全部损失的责任不对等。",
+      "potential_impact": "接受方承担过重的赔偿风险，提供方缺乏违约约束。",
+      "matched_rule": null,
+      "suggestion": "建议按双方过错与实际损失合理分配赔偿责任，取消提供方的一律免责条款。",
+      "suggested_clause": "双方应根据各自的过错程度及实际损失合理分配赔偿责任。提供方与接受方均应对因自身违约给对方造成的直接损失承担赔偿责任。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "接受方责任无上限",
+      "category": "责任",
+      "risk_level": "MEDIUM",
+      "original_clause": "第4条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。 提供方责任一律免除，接受方需补偿对方全部损害。",
+      "evidence": "提供方责任一律免除，接受方需补偿对方全部损害。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "接受方需补偿全部损害，未设定责任上限，且与提供方责任免除结合，导致接受方责任不受限制。",
+      "potential_impact": "接受方可能面临无限责任风险，财务风险敞口大。",
+      "matched_rule": null,
+      "suggestion": "建议为接受方设定合理的责任上限，例如不超过合同总金额。",
+      "suggested_clause": "接受方需补偿对方全部损害，但累计赔偿责任不超过合同总金额（示例建议值，需结合交易背景确认）。",
+      "confidence": 0.85,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "双方赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第4条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。 提供方责任一律免除，接受方需补偿对方全部损害。",
+      "evidence": "提供方责任一律免除，接受方需补偿对方全部损害。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "条款规定提供方责任一律免除，而接受方需补偿全部损害，属于一方全面免责而另一方承担全部损失的责任不对等。",
+      "potential_impact": "接受方承担过重的赔偿风险，提供方缺乏违约约束。",
+      "matched_rule": null,
+      "suggestion": "建议按双方过错与实际损失合理分配赔偿责任，取消提供方的一律免责条款。",
+      "suggested_clause": "双方应根据各自的过错程度及实际损失合理分配赔偿责任。提供方与接受方均应对因自身违约给对方造成的直接损失承担赔偿责任。",
+      "confidence": 0.95,
+      "source": "LLM"
+    },
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例偏高且未与实际损失挂钩",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第4条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。 提供方责任一律免除，接受方需补偿对方全部损害。",
+      "evidence": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "固定40%的违约金比例较高，且明确约定不因实际损失调整，未体现与可能实际损失的对应关系。",
+      "potential_impact": "违约方可能面临远超实际损失的赔偿，增加履约风险。",
+      "matched_rule": null,
+      "suggestion": "建议将违约金比例调整为合理比例，并约定若实际损失高于或低于违约金时的调整机制。",
+      "suggested_clause": "一方发生违约的，应向守约方支付合同总价合理比例（示例建议值，需结合交易背景确认）的违约金。若实际损失高于违约金，违约方应补足差额；若实际损失低于违约金，守约方应退还差额。",
+      "confidence": 0.95,
+      "source": "LLM"
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "接受方责任无上限",
+      "category": "责任",
+      "risk_level": "MEDIUM",
+      "original_clause": "第4条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。 提供方责任一律免除，接受方需补偿对方全部损害。",
+      "evidence": "提供方责任一律免除，接受方需补偿对方全部损害。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "接受方需补偿全部损害，未设定责任上限，且与提供方责任免除结合，导致接受方责任不受限制。",
+      "potential_impact": "接受方可能面临无限责任风险，财务风险敞口大。",
+      "matched_rule": null,
+      "suggestion": "建议为接受方设定合理的责任上限，例如不超过合同总金额。",
+      "suggested_clause": "接受方需补偿对方全部损害，但累计赔偿责任不超过合同总金额（示例建议值，需结合交易背景确认）。",
+      "confidence": 0.85,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "SALES",
+    "confidence": 0.95,
+    "reason": "合同标题为渠道订货协议，且第1条明确约定甲方向乙方销售产品，符合销售合同特征。",
+    "evidence": "甲方向乙方销售约定产品"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "渠道订货协议",
+        "normalized_value": "渠道订货协议",
+        "confidence": 1.0,
+        "source_text": "渠道订货协议"
+      },
+      {
+        "key": "contract_number",
+        "value": "SAL-2026-004",
+        "normalized_value": "SAL-2026-004",
+        "confidence": 1.0,
+        "source_text": "合同编号 | SAL-2026-004"
+      },
+      {
+        "key": "party_a",
+        "value": "青岚科技股份有限公司",
+        "normalized_value": "青岚科技股份有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方 | 青岚科技股份有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "浦岳商贸有限公司",
+        "normalized_value": "浦岳商贸有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方 | 浦岳商贸有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026年09月04日",
+        "normalized_value": "2026-09-04",
+        "confidence": 1.0,
+        "source_text": "签署日期 | 2026年09月04日"
+      },
+      {
+        "key": "amount",
+        "value": "25万元",
+        "normalized_value": "250000",
+        "confidence": 1.0,
+        "source_text": "合同金额 | 人民币25万元"
+      },
+      {
+        "key": "currency",
+        "value": "人民币",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额 | 人民币25万元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026年10月04日",
+        "normalized_value": "2026-10-04",
+        "confidence": 1.0,
+        "source_text": "履行开始日期 | 2026年10月04日"
+      },
+      {
+        "key": "end_date",
+        "value": "2027年10月03日",
+        "normalized_value": "2027-10-03",
+        "confidence": 1.0,
+        "source_text": "履行结束日期 | 2027年10月03日"
+      },
+      {
+        "key": "payment_method",
+        "value": "对公账户电汇",
+        "normalized_value": "对公账户电汇",
+        "confidence": 1.0,
+        "source_text": "付款方式 | 对公账户电汇"
+      },
+      {
+        "key": "payment_cycle",
+        "value": "20日内",
+        "normalized_value": "20日内",
+        "confidence": 1.0,
+        "source_text": "付款方在验收合格并收到合法有效发票后20日内"
+      },
+      {
+        "key": "acceptance",
+        "value": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "normalized_value": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "confidence": 1.0,
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized_value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "confidence": 1.0,
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+      },
+      {
+        "key": "confidentiality",
+        "value": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+        "normalized_value": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+        "confidence": 1.0,
+        "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务"
+      },
+      {
+        "key": "liability",
+        "value": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整",
+        "normalized_value": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整",
+        "confidence": 1.0,
+        "source_text": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0,
+        "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地有管辖权的人民法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "contact",
+        "value": "陈明",
+        "normalized_value": "陈明",
+        "confidence": 1.0,
+        "source_text": "甲方授权代表 | 陈明"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例偏高且未与实际损失挂钩",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第4条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。 提供方责任一律免除，接受方需补偿对方全部损害。",
+      "evidence": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "固定40%的违约金比例较高，且明确约定不因实际损失调整，未体现与可能实际损失的对应关系。",
+      "potential_impact": "违约方可能面临远超实际损失的赔偿，增加履约风险。",
+      "matched_rule": null,
+      "suggestion": "建议将违约金比例调整为合理比例，并约定若实际损失高于或低于违约金时的调整机制。",
+      "suggested_clause": "一方发生违约的，应向守约方支付合同总价合理比例（示例建议值，需结合交易背景确认）的违约金。若实际损失高于违约金，违约方应补足差额；若实际损失低于违约金，守约方应退还差额。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第4条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。 提供方责任一律免除，接受方需补偿对方全部损害。",
+      "evidence": "提供方责任一律免除，接受方需补偿对方全部损害。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "条款规定提供方责任一律免除，而接受方需补偿全部损害，属于一方全面免责而另一方承担全部损失的责任不对等。",
+      "potential_impact": "接受方承担过重的赔偿风险，提供方缺乏违约约束。",
+      "matched_rule": null,
+      "suggestion": "建议按双方过错与实际损失合理分配赔偿责任，取消提供方的一律免责条款。",
+      "suggested_clause": "双方应根据各自的过错程度及实际损失合理分配赔偿责任。提供方与接受方均应对因自身违约给对方造成的直接损失承担赔偿责任。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "接受方责任无上限",
+      "category": "责任",
+      "risk_level": "MEDIUM",
+      "original_clause": "第4条  违约责任\n一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。 提供方责任一律免除，接受方需补偿对方全部损害。",
+      "evidence": "提供方责任一律免除，接受方需补偿对方全部损害。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第4条",
+      "reason": "接受方需补偿全部损害，未设定责任上限，且与提供方责任免除结合，导致接受方责任不受限制。",
+      "potential_impact": "接受方可能面临无限责任风险，财务风险敞口大。",
+      "matched_rule": null,
+      "suggestion": "建议为接受方设定合理的责任上限，例如不超过合同总金额。",
+      "suggested_clause": "接受方需补偿对方全部损害，但累计赔偿责任不超过合同总金额（示例建议值，需结合交易背景确认）。",
+      "confidence": 0.85,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.1214,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1027,
+            "total_tokens": 1097,
+            "completion_tokens": 70,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 70,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 97.4904,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1195,
+            "total_tokens": 2595,
+            "completion_tokens": 1400,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1400,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 19.0676,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1726,
+            "total_tokens": 1742,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 29.7884,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 2164,
+            "total_tokens": 2820,
+            "completion_tokens": 656,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 656,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 1.9294,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1788,
+            "total_tokens": 1804,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.0775,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 2020,
+            "total_tokens": 2036,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 127.352
+}

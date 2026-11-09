@@ -3,13 +3,16 @@ from concurrent.futures import ThreadPoolExecutor
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-from app.core.config import get_settings
 from app.core.errors import AppError
+from app.llm.base import BaseLLMProvider
 from app.llm.factory import LLMFactory
+from app.llm.prompts import VERSION
 from app.models import Contract, ReviewTask
 
 
-def create_review_task(db: Session, contract: Contract) -> ReviewTask:
+def create_review_task(
+    db: Session, contract: Contract, provider: BaseLLMProvider | None = None
+) -> ReviewTask:
     running = db.scalar(
         select(ReviewTask.id).where(
             ReviewTask.contract_id == contract.id, ReviewTask.status.in_(["PENDING", "RUNNING"])
@@ -36,12 +39,13 @@ def create_review_task(db: Session, contract: Contract) -> ReviewTask:
         raise AppError("REVIEW_RUNNING", "这份合同已有审核任务", 409)
     db.flush()
     db.refresh(contract)
-    model_info = LLMFactory.create().get_model_info()
+    model_info = (provider or LLMFactory.create()).get_model_info()
     task = ReviewTask(
         contract_id=contract.id,
         review_version=contract.review_version,
-        provider=get_settings().llm_provider,
+        provider=model_info["provider"],
         model=model_info["model"],
+        prompt_version=VERSION,
         stage_description="等待本地审核执行器",
     )
     db.add(task)

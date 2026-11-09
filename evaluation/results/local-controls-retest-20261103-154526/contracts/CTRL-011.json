@@ -1,0 +1,52 @@
+{
+  "contract_id": "CTRL-011",
+  "risks": [
+    {
+      "risk_type": "SUBJECTIVE_ACCEPTANCE",
+      "risk_name": "验收标准不明确",
+      "category": "验收",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 交付是否合格完全取决于采购方个人认可，不适用任何客观验收指标。",
+      "evidence": "交付是否合格完全取决于采购方个人认可，不适用任何客观验收指标。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "验收完全由采购方主观判断，且明确排除了客观指标，属于主观验收边界问题。",
+      "potential_impact": "供货方交付后可能因采购方主观不满意而无法通过验收，导致付款延迟或产生争议。",
+      "matched_rule": null,
+      "suggestion": "在附件中明确验收指标、期限及异议处理流程。",
+      "suggested_clause": "交付是否合格应依据双方确认的书面清单及附件中约定的客观验收指标（如型号、规格、数量、外观等）进行判断。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis"
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "SUBJECTIVE_ACCEPTANCE",
+      "risk_name": "验收标准由甲方主观决定",
+      "category": "验收",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 交付是否合格完全取决于采购方个人认可，不适用任何客观验收指标。",
+      "evidence": "交付是否合格完全取决于采购方个人认可，不适用任何客观验收指标。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "验收完全由采购方主观判断，且明确排除了客观指标，属于主观验收边界问题。",
+      "potential_impact": "供货方交付后可能因采购方主观不满意而无法通过验收，导致付款延迟或产生争议。",
+      "matched_rule": null,
+      "suggestion": "在附件中明确验收指标、期限及异议处理流程。",
+      "suggested_clause": "交付是否合格应依据双方确认的书面清单及附件中约定的客观验收指标（如型号、规格、数量、外观等）进行判断。",
+      "confidence": 0.95,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [],
+  "calls": [
+    {
+      "task": "risk_analysis",
+      "error": null
+    }
+  ],
+  "duration_seconds": 4.278
+}

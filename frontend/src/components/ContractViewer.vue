@@ -64,7 +64,11 @@ async function scrollToFocus() {
   const target = props.focus
   if (!target) return
   const clauses = viewport.value?.querySelectorAll('[data-clause]')
-  const element = Array.from(clauses || []).find((item) => item.getAttribute('data-clause') === target.clause)
+  const element = Array.from(clauses || []).find((item) =>
+    target.clauseId
+      ? item.getAttribute('data-clause-id') === String(target.clauseId)
+      : item.getAttribute('data-clause') === target.clause,
+  )
   const selected = element || viewport.value?.querySelector('.selected-region')
   selected?.scrollIntoView({
     block: 'center',
@@ -202,7 +206,15 @@ async function original() {
             v-for="clause in pageClauses"
             :key="clause.id"
             :data-clause="clause.clause_number"
-            :class="['text-clause', { active: focus?.clause === clause.clause_number }]"
+            :data-clause-id="clause.id"
+            :class="[
+              'text-clause',
+              {
+                active: focus?.clauseId
+                  ? focus.clauseId === clause.id
+                  : focus?.clause === clause.clause_number,
+              },
+            ]"
           >
             <template v-for="(part, index) in parts(clause.clause_text)" :key="index">
               <mark v-if="part.mark">{{ part.text }}</mark>

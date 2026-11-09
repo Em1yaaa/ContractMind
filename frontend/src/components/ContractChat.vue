@@ -1,16 +1,86 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref, watch } from 'vue'
-import { Send, MessageSquarePlus, Sparkles, Quote, ChevronDown } from 'lucide-vue-next'
+import { nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { Send, MessageSquarePlus, Sparkles, ChevronDown, Copy } from 'lucide-vue-next'
+import { ElMessage } from 'element-plus'
 import { api, errorMessage } from '../api/client'
-import type { Message, Session } from '../types'
-const props = defineProps<{ contractId: number; initialQuestion?: string }>(),
-  emit = defineEmits<{ locate: [clause: string] }>()
+import type { Clause, ContractDetail, Message, Session } from '../types'
+import type { CitationSource, CitationTarget } from '../utils/chatCitations'
+import ChatCitations from './ChatCitations.vue'
+const props = defineProps<{
+    contractId: number
+    initialQuestion?: string
+    reviewVersion?: number
+    clauses?: Clause[]
+    logicalPages?: boolean
+  }>(),
+  emit = defineEmits<{ locate: [target: CitationTarget] }>()
+const citationSources = reactive<Record<string, CitationSource>>({})
+const sourceRequests = new Set<AbortController>()
+let disposed = false
+function sourceFor(version: number): CitationSource {
+  return (
+    citationSources[`${props.contractId}:${version}`] || {
+      clauses: [],
+      loading: false,
+      error: '',
+      logicalPages: false,
+    }
+  )
+}
+async function loadCitationSource(version: number, retry = false) {
+  const contractId = props.contractId,
+    key = `${contractId}:${version}`
+  if (!retry && citationSources[key]) return
+  if (citationSources[key]?.loading) return
+  if (version > 0 && version === props.reviewVersion && props.clauses) {
+    citationSources[key] = {
+      clauses: props.clauses,
+      logicalPages: Boolean(props.logicalPages),
+      loading: false,
+      error: '',
+    }
+    return
+  }
+  if (!version) {
+    citationSources[key] = {
+      clauses: [],
+      logicalPages: false,
+      loading: false,
+      error: '这条历史回答未记录审核版本，暂不能确认对应原文。',
+    }
+    return
+  }
+  citationSources[key] = { clauses: [], logicalPages: false, loading: true, error: '' }
+  const controller = new AbortController()
+  sourceRequests.add(controller)
+  try {
+    const { data } = await api.get<ContractDetail>(`/contracts/${contractId}`, {
+      params: { version },
+      signal: controller.signal,
+    })
+    if (disposed || contractId !== props.contractId) return
+    if (data.id !== contractId || data.review_version !== version || !Array.isArray(data.clauses))
+      throw new Error('引用原文版本不一致，未展示其他版本内容。')
+    citationSources[key] = {
+      clauses: data.clauses,
+      logicalPages: data.pages?.some((p) => p.extraction_method === 'DOCX_LOGICAL') || false,
+      loading: false,
+      error: '',
+    }
+  } catch (e) {
+    if (!disposed && !controller.signal.aborted)
+      citationSources[key] = { clauses: [], logicalPages: false, loading: false, error: errorMessage(e) }
+  } finally {
+    sourceRequests.delete(controller)
+  }
+}
 const sessions = ref<Session[]>([]),
   sessionId = ref<number | null>(null),
   messages = ref<Message[]>([]),
   input = ref(''),
   loading = ref(false),
   sending = ref(false),
+  pending = ref(''),
   error = ref(''),
   scrollArea = ref<HTMLElement>()
 async function history() {
@@ -31,7 +101,10 @@ async function history() {
 }
 async function scroll() {
   await nextTick()
-  scrollArea.value?.scrollTo({ top: scrollArea.value.scrollHeight, behavior: 'smooth' })
+  scrollArea.value?.scrollTo({
+    top: scrollArea.value.scrollHeight,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  })
 }
 async function newSession() {
   sessionId.value = null
@@ -41,16 +114,23 @@ async function newSession() {
 }
 async function send() {
   const content = input.value.trim()
-  if (!content || sending.value) return
+  if (!content || sending.value || loading.value) return
   sending.value = true
+  pending.value = content
   error.value = ''
+  await scroll()
   try {
+    const created = !sessionId.value
     if (!sessionId.value) {
       const { data } = await api.post<Session>(`/contracts/${props.contractId}/chat/sessions`)
       sessionId.value = data.id
       sessions.value.unshift(data)
     }
-    const response = await api.post<Message>(`/chat/sessions/${sessionId.value}/messages`, { content })
+    const response = await api.post<Message>(`/chat/sessions/${sessionId.value}/messages`, {
+      content,
+      review_version: props.reviewVersion,
+    })
+    pending.value = ''
     messages.value.push(
       {
         id: -Date.now(),
@@ -64,14 +144,23 @@ async function send() {
       },
       response.data,
     )
-    input.value = ''
+    if (input.value.trim() === content) input.value = ''
     const active = sessions.value.find((s) => s.id === sessionId.value)
-    if (active) active.title = content.slice(0, 30)
+    if (active && created) active.title = content.slice(0, 80)
     await scroll()
   } catch (e) {
     error.value = errorMessage(e)
   } finally {
+    pending.value = ''
     sending.value = false
+  }
+}
+async function copyClause(text: string) {
+  try {
+    await navigator.clipboard.writeText(text)
+    ElMessage.success('建议条款已复制')
+  } catch {
+    ElMessage.error('复制失败，请选择建议条款文本手动复制')
   }
 }
 onMounted(async () => {
@@ -95,6 +184,35 @@ watch(
     if (q) input.value = q
   },
 )
+watch(
+  () => [
+    messages.value
+      .filter((m) => m.role === 'assistant' && m.citations?.length)
+      .map((m) => m.review_version || 0)
+      .join(','),
+    props.clauses,
+    props.reviewVersion,
+  ],
+  () => {
+    if (props.clauses && props.reviewVersion)
+      citationSources[`${props.contractId}:${props.reviewVersion}`] = {
+        clauses: props.clauses,
+        logicalPages: Boolean(props.logicalPages),
+        loading: false,
+        error: '',
+      }
+    for (const version of new Set(
+      messages.value
+        .filter((m) => m.role === 'assistant' && m.citations?.length)
+        .map((m) => m.review_version || 0),
+    ))
+      void loadCitationSource(version)
+  },
+)
+onBeforeUnmount(() => {
+  disposed = true
+  for (const controller of sourceRequests) controller.abort()
+})
 </script>
 <template>
   <div class="contract-chat">
@@ -117,14 +235,15 @@ watch(
       <el-skeleton v-if="loading" :rows="5" animated />
       <div v-else-if="!messages.length" class="chat-welcome">
         <span><Sparkles :size="24" /></span>
-        <h3>从原文出发，进一步询问</h3>
+        <h3>查细节、问风险，逐轮完善条款</h3>
         <p>
           助手将检索当前合同的相关条款，
           <br />
-          为你解释风险或生成修改建议。
+          回答合同细节，并在上一版建议稿上继续修改。
         </p>
         <button
           v-for="question in [
+            '合同双方是谁？付款期限如何约定？',
             '解释一下无限责任风险',
             '把违约责任上限改为合同金额的20%',
             '如果我是乙方，需要注意哪些问题？',
@@ -143,12 +262,14 @@ watch(
           <small v-if="message.review_version">v{{ message.review_version }}</small>
         </div>
         <p>{{ message.content }}</p>
-        <div v-if="message.citations.length" class="chat-citations">
-          <button v-for="citation in message.citations" :key="citation" @click="emit('locate', citation)">
-            <Quote :size="12" />
-            {{ citation }}
-          </button>
-        </div>
+        <ChatCitations
+          v-if="message.role === 'assistant' && message.citations?.length"
+          :citations="message.citations"
+          :version="message.review_version || 0"
+          :source="sourceFor(message.review_version || 0)"
+          @locate="emit('locate', $event)"
+          @retry="loadCitationSource(message.review_version || 0, true)"
+        />
         <div v-if="message.revision" class="revision-diff">
           <div class="diff-original">
             <strong>原条款</strong>
@@ -157,12 +278,28 @@ watch(
           <div class="diff-suggested">
             <strong>建议条款</strong>
             <p>{{ message.revision.suggested_clause }}</p>
+            <el-button
+              size="small"
+              aria-label="复制建议条款"
+              @click="copyClause(message.revision.suggested_clause)"
+            >
+              <Copy :size="14" />
+              复制建议条款
+            </el-button>
           </div>
           <ul>
             <li v-for="change in message.revision.changes" :key="change">{{ change }}</li>
           </ul>
+          <p v-if="message.revision.reason">
+            <strong>修改理由：</strong>
+            {{ message.revision.reason }}
+          </p>
           <small>{{ message.revision.risk_reduction }}</small>
         </div>
+      </article>
+      <article v-if="pending" class="chat-message user" aria-label="正在发送的问题">
+        <div class="chat-speaker">你</div>
+        <p>{{ pending }}</p>
       </article>
       <div v-if="sending" class="chat-thinking" role="status">
         <span></span>
@@ -184,7 +321,7 @@ watch(
         @keydown.ctrl.enter.prevent="send"
       />
       <div>
-        <small>Ctrl + Enter 发送 · 原合同不会被覆盖</small>
+        <small>可追问“保留其他内容，再改为…” · Ctrl + Enter 发送</small>
         <el-button
           type="primary"
           :loading="sending"
@@ -196,6 +333,6 @@ watch(
         </el-button>
       </div>
     </form>
-    <p class="chat-disclaimer">回答仅用于辅助审核，最终结论需专业法务确认。</p>
+    <p class="chat-disclaimer">建议稿不会覆盖原合同；回答仅辅助审核，采用前请由专业法务复核。</p>
   </div>
 </template>

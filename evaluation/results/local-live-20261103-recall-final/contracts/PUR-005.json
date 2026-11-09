@@ -1,0 +1,545 @@
+{
+  "contract_id": "PUR-005",
+  "contract_type": "PURCHASE",
+  "elements": {
+    "contract_name": {
+      "raw": "包装材料供货合同",
+      "normalized": "包装材料供货合同",
+      "source_text": "包装材料供货合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "PUR-2026-005",
+      "normalized": "PUR-2026-005",
+      "source_text": "合同编号：PUR-2026-005",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "澄川智造有限公司",
+      "normalized": "澄川智造有限公司",
+      "source_text": "甲方：澄川智造有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "远岑供应链有限公司",
+      "normalized": "远岑供应链有限公司",
+      "source_text": "乙方：远岑供应链有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026-09-05",
+      "normalized": "2026-09-05",
+      "source_text": "签署日期：2026-09-05",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "480,000",
+      "normalized": "480000",
+      "source_text": "合同金额：￥480,000元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "元",
+      "normalized": "CNY",
+      "source_text": "合同金额：￥480,000元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026-10-05",
+      "normalized": "2026-10-05",
+      "source_text": "履行开始日期：2026-10-05",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027-10-04",
+      "normalized": "2027-10-04",
+      "source_text": "履行结束日期：2027-10-04",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "分期银行转账",
+      "normalized": "分期银行转账",
+      "source_text": "付款方式：分期银行转账",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "normalized": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+      "normalized": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+      "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+      "normalized": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+      "source_text": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+      "confidence": 1.0
+    },
+    "contact": {
+      "raw": "陈明",
+      "normalized": "陈明",
+      "source_text": "甲方授权代表：陈明",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款约定责任方对一切损失承担无上限责任，未设置金额上限，可能导致责任敞口过大。",
+      "potential_impact": "发生大额违约或损失时，责任方可能面临超出预期的巨额赔偿。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "责任方对因本合同产生的可证明的直接损失承担违约责任，累计赔偿总额不超过合同总金额的100%（示例建议值，需结合交易背景确认），但因故意或重大过失造成的损失除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方完全免责而乙方需赔偿全部损失，双方责任分配严重不对等。",
+      "potential_impact": "乙方承担了所有违约风险，甲方在违约时可能无需承担任何赔偿责任。",
+      "matched_rule": null,
+      "suggestion": "按双方过错与实际损失合理分配赔偿责任。",
+      "suggested_clause": "双方均应对因自身违约行为给对方造成的实际损失承担赔偿责任，赔偿金额以实际损失为限。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方任意解除且拒绝结算补偿",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第11条  解除与交接\n委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "evidence": "委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第11条",
+      "reason": "委托方拥有任意终止权，且明确排除乙方请求结算或补偿的权利，属于单方解除且拒绝结算补偿的典型情形。",
+      "potential_impact": "乙方在投入成本后可能因委托方任意终止而无法收回已发生的成本或获得合理补偿，导致资金占用和回款风险。",
+      "matched_rule": null,
+      "suggestion": "建议明确解除事由、通知期限，并约定委托方任意终止时应结算已完成工作并支付合理补偿。",
+      "suggested_clause": "委托方有权提前合理期限书面通知乙方终止本合同，但应结算乙方已完成的工作量并支付相应款项及合理补偿。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方任意解除且拒绝结算补偿",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第11条  解除与交接\n委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "evidence": "委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第11条",
+      "reason": "委托方拥有任意终止权，且明确排除乙方请求结算或补偿的权利，属于单方解除且拒绝结算补偿的典型情形。",
+      "potential_impact": "乙方在投入成本后可能因委托方任意终止而无法收回已发生的成本或获得合理补偿，导致资金占用和回款风险。",
+      "matched_rule": "UNILATERAL_TERMINATION",
+      "suggestion": "建议明确解除事由、通知期限，并约定委托方任意终止时应结算已完成工作并支付合理补偿。",
+      "suggested_clause": "委托方有权提前合理期限书面通知乙方终止本合同，但应结算乙方已完成的工作量并支付相应款项及合理补偿。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "双方赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方完全免责而乙方需赔偿全部损失，双方责任分配严重不对等。",
+      "potential_impact": "乙方承担了所有违约风险，甲方在违约时可能无需承担任何赔偿责任。",
+      "matched_rule": "ASYMMETRIC_LIABILITY",
+      "suggestion": "按双方过错与实际损失合理分配赔偿责任。",
+      "suggested_clause": "双方均应对因自身违约行为给对方造成的实际损失承担赔偿责任，赔偿金额以实际损失为限。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款约定责任方对一切损失承担无上限责任，未设置金额上限，可能导致责任敞口过大。",
+      "potential_impact": "发生大额违约或损失时，责任方可能面临超出预期的巨额赔偿。",
+      "matched_rule": "UNLIMITED_LIABILITY",
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "责任方对因本合同产生的可证明的直接损失承担违约责任，累计赔偿总额不超过合同总金额的100%（示例建议值，需结合交易背景确认），但因故意或重大过失造成的损失除外。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "PURCHASE",
+    "confidence": 0.98,
+    "reason": "合同标题明确为供货合同，且条款规定乙方向甲方供应货物，符合采购合同特征。",
+    "evidence": "包装材料供货合同"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "包装材料供货合同",
+        "normalized_value": "包装材料供货合同",
+        "confidence": 1.0,
+        "source_text": "包装材料供货合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "PUR-2026-005",
+        "normalized_value": "PUR-2026-005",
+        "confidence": 1.0,
+        "source_text": "合同编号：PUR-2026-005"
+      },
+      {
+        "key": "party_a",
+        "value": "澄川智造有限公司",
+        "normalized_value": "澄川智造有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方：澄川智造有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "远岑供应链有限公司",
+        "normalized_value": "远岑供应链有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方：远岑供应链有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026-09-05",
+        "normalized_value": "2026-09-05",
+        "confidence": 1.0,
+        "source_text": "签署日期：2026-09-05"
+      },
+      {
+        "key": "amount",
+        "value": "480,000",
+        "normalized_value": "480000",
+        "confidence": 1.0,
+        "source_text": "合同金额：￥480,000元"
+      },
+      {
+        "key": "currency",
+        "value": "元",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额：￥480,000元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026-10-05",
+        "normalized_value": "2026-10-05",
+        "confidence": 1.0,
+        "source_text": "履行开始日期：2026-10-05"
+      },
+      {
+        "key": "end_date",
+        "value": "2027-10-04",
+        "normalized_value": "2027-10-04",
+        "confidence": 1.0,
+        "source_text": "履行结束日期：2027-10-04"
+      },
+      {
+        "key": "payment_method",
+        "value": "分期银行转账",
+        "normalized_value": "分期银行转账",
+        "confidence": 1.0,
+        "source_text": "付款方式：分期银行转账"
+      },
+      {
+        "key": "acceptance",
+        "value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "normalized_value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "confidence": 1.0,
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized_value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "confidence": 1.0,
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+      },
+      {
+        "key": "confidentiality",
+        "value": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+        "normalized_value": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+        "confidence": 1.0,
+        "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务"
+      },
+      {
+        "key": "liability",
+        "value": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+        "normalized_value": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失",
+        "confidence": 1.0,
+        "source_text": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失"
+      },
+      {
+        "key": "contact",
+        "value": "陈明",
+        "normalized_value": "陈明",
+        "confidence": 1.0,
+        "source_text": "甲方授权代表：陈明"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款约定责任方对一切损失承担无上限责任，未设置金额上限，可能导致责任敞口过大。",
+      "potential_impact": "发生大额违约或损失时，责任方可能面临超出预期的巨额赔偿。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "责任方对因本合同产生的可证明的直接损失承担违约责任，累计赔偿总额不超过合同总金额的100%（示例建议值，需结合交易背景确认），但因故意或重大过失造成的损失除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方完全免责而乙方需赔偿全部损失，双方责任分配严重不对等。",
+      "potential_impact": "乙方承担了所有违约风险，甲方在违约时可能无需承担任何赔偿责任。",
+      "matched_rule": null,
+      "suggestion": "按双方过错与实际损失合理分配赔偿责任。",
+      "suggested_clause": "双方均应对因自身违约行为给对方造成的实际损失承担赔偿责任，赔偿金额以实际损失为限。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方任意解除且拒绝结算补偿",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第11条  解除与交接\n委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "evidence": "委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第11条",
+      "reason": "委托方拥有任意终止权，且明确排除乙方请求结算或补偿的权利，属于单方解除且拒绝结算补偿的典型情形。",
+      "potential_impact": "乙方在投入成本后可能因委托方任意终止而无法收回已发生的成本或获得合理补偿，导致资金占用和回款风险。",
+      "matched_rule": null,
+      "suggestion": "建议明确解除事由、通知期限，并约定委托方任意终止时应结算已完成工作并支付合理补偿。",
+      "suggested_clause": "委托方有权提前合理期限书面通知乙方终止本合同，但应结算乙方已完成的工作量并支付相应款项及合理补偿。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.4694,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 967,
+            "total_tokens": 1031,
+            "completion_tokens": 64,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 64,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 18.0532,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1135,
+            "total_tokens": 2322,
+            "completion_tokens": 1187,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1187,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.568,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1917,
+            "total_tokens": 1933,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 9.5749,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 2124,
+            "total_tokens": 2533,
+            "completion_tokens": 409,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 409,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 5.955,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1683,
+            "total_tokens": 1928,
+            "completion_tokens": 245,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 245,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.4703,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1542,
+            "total_tokens": 1558,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 30.142
+}

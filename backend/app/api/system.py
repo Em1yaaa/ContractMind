@@ -1,10 +1,10 @@
 import time
 from urllib.parse import urlsplit
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from sqlalchemy import select, text
 
-from app.api.dependencies import DB, AdminUser, CurrentUser
+from app.api.dependencies import DB, AdminUser, CurrentUser, ModelSettings
 from app.core.config import ROOT, get_settings
 from app.core.errors import AppError
 from app.llm.factory import LLMFactory
@@ -35,9 +35,8 @@ def health(db: DB):
 
 
 @router.get("/system/status")
-def system_status(db: DB, user: CurrentUser):
-    config = get_settings()
-    provider = LLMFactory.create()
+def system_status(db: DB, user: CurrentUser, config: ModelSettings):
+    provider = LLMFactory.create(config)
     url = (
         config.qwen_base_url
         if config.llm_provider == "qwen"
@@ -66,24 +65,52 @@ def system_status(db: DB, user: CurrentUser):
             ),
             "mock_fallback": config.llm_allow_mock_fallback,
             "max_upload_size_mb": config.max_upload_size_mb,
+            "max_image_upload_count": min(config.max_image_upload_count, config.max_document_pages),
+            "max_image_batch_size_mb": config.max_image_batch_size_mb,
             "chunk_size": config.llm_chunk_size,
             "chunk_overlap": config.llm_chunk_overlap,
             "vision_provider": config.vision_provider,
+            "timezone": config.app_timezone,
         },
     }
 
 
 @router.get("/llm/status")
-def llm_status(user: CurrentUser):
-    return LLMFactory.create().health_check()
+def llm_status(user: CurrentUser, config: ModelSettings):
+    return LLMFactory.create(config).health_check()
+
+
+@router.get("/llm/models")
+def llm_models(request: Request, user: CurrentUser):
+    default = get_settings().llm_provider
+    profiles = []
+    for name, label in (("qwen", "千问（云端）"), ("local", "本地大模型（自托管）")):
+        provider = LLMFactory.create(LLMFactory.configuration(name))
+        profiles.append({
+            "id": name,
+            "label": label,
+            "model": provider.model,
+            "configured": provider.configured(),
+            "capabilities": provider.capabilities.model_dump(),
+        })
+    if default == "mock":
+        profiles.append({
+            "id": "mock", "label": "Mock 离线演示", "model": LLMFactory.create().model,
+            "configured": True, "capabilities": LLMFactory.create().capabilities.model_dump(),
+        })
+    return {
+        "default_provider": default,
+        "server_session_id": request.app.state.model_session_id,
+        "profiles": profiles,
+    }
 
 
 @router.post("/llm/test")
-def llm_test(db: DB, user: AdminUser):
+def llm_test(db: DB, user: AdminUser, config: ModelSettings):
     from app.llm.service import LLMService
 
     started = time.perf_counter()
-    llm = LLMService(db)
+    llm = LLMService(db, provider=LLMFactory.create(config))
     result = llm.call(
         "contract_classification", {"text": "采购合同\n甲方：测试甲公司\n乙方：测试乙公司"}, Classification
     )
@@ -92,6 +119,7 @@ def llm_test(db: DB, user: AdminUser):
         "result": result.model_dump(),
         "duration": round(time.perf_counter() - started, 3),
         "provider": llm.last_provider,
+        "model": llm.last_model,
         "warnings": llm.warnings,
     }
 

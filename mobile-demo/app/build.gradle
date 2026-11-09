@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'cn.contractmind.mobile.demo'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'cn.contractmind.mobile.demo'
+        minSdk 26
+        targetSdk 35
+        versionCode 4
+        versionName '1.3'
+    }
+    sourceSets.main.assets.srcDirs = ['../web']
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

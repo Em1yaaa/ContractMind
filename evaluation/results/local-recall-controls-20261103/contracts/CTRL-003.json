@@ -1,0 +1,52 @@
+{
+  "contract_id": "CTRL-003",
+  "risks": [
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务边界不清",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 相关资料即使已进入公知领域，接收人仍负有永久保密义务；依法向监管机关披露亦被禁止。",
+      "evidence": "相关资料即使已进入公知领域，接收人仍负有永久保密义务；依法向监管机关披露亦被禁止。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "条款规定已进入公知领域的资料仍须永久保密，且禁止依法向监管机关披露，保密范围与期限过宽，缺乏合理例外。",
+      "potential_impact": "可能导致接收方对已公开信息承担无限期义务，且在法定披露时面临违约风险，增加合规与履约成本。",
+      "matched_rule": null,
+      "suggestion": "明确保密范围限于非公开信息，设定合理保密期限，并增加已公开信息及依法披露的例外条款。",
+      "suggested_clause": "双方对非公开的商业和技术信息负有保密义务，保密期限自披露之日起至合同终止后合理期限。已进入公知领域或依法向监管机关披露的信息除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis"
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密范围、期限与例外边界过宽",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 相关资料即使已进入公知领域，接收人仍负有永久保密义务；依法向监管机关披露亦被禁止。",
+      "evidence": "相关资料即使已进入公知领域，接收人仍负有永久保密义务；依法向监管机关披露亦被禁止。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "条款规定已进入公知领域的资料仍须永久保密，且禁止依法向监管机关披露，保密范围与期限过宽，缺乏合理例外。",
+      "potential_impact": "可能导致接收方对已公开信息承担无限期义务，且在法定披露时面临违约风险，增加合规与履约成本。",
+      "matched_rule": null,
+      "suggestion": "明确保密范围限于非公开信息，设定合理保密期限，并增加已公开信息及依法披露的例外条款。",
+      "suggested_clause": "双方对非公开的商业和技术信息负有保密义务，保密期限自披露之日起至合同终止后合理期限。已进入公知领域或依法向监管机关披露的信息除外。",
+      "confidence": 0.95,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [],
+  "calls": [
+    {
+      "task": "risk_analysis",
+      "error": null
+    }
+  ],
+  "duration_seconds": 5.594
+}

@@ -1,0 +1,52 @@
+{
+  "contract_id": "CTRL-016",
+  "risks": [
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方修改价格",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 甲方有权自行调低单价，乙方必须照办且不得拒绝。",
+      "evidence": "甲方有权自行调低单价，乙方必须照办且不得拒绝。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "甲方拥有单方调低单价的权利，且乙方必须照办不得拒绝，属于单方修改合同核心条款（价格）且排除对方异议。",
+      "potential_impact": "乙方在履约过程中面临收入不确定的风险，若甲方大幅调低单价，可能导致乙方成本倒挂或利润受损。",
+      "matched_rule": null,
+      "suggestion": "建议约定价格调整需经双方协商一致，或设定调低单价的合理幅度上限及触发条件。",
+      "suggested_clause": "第二条 具体约定 合同单价原则上固定不变。如甲方需调整单价，应提前书面通知乙方，调整幅度不得超过原单价的合理比例（示例建议值，需结合交易背景确认），且乙方有权在收到通知后合理期限内提出异议，双方协商一致后方可执行。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis"
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方修改价格",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 甲方有权自行调低单价，乙方必须照办且不得拒绝。",
+      "evidence": "甲方有权自行调低单价，乙方必须照办且不得拒绝。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "甲方拥有单方调低单价的权利，且乙方必须照办不得拒绝，属于单方修改合同核心条款（价格）且排除对方异议。",
+      "potential_impact": "乙方在履约过程中面临收入不确定的风险，若甲方大幅调低单价，可能导致乙方成本倒挂或利润受损。",
+      "matched_rule": null,
+      "suggestion": "建议约定价格调整需经双方协商一致，或设定调低单价的合理幅度上限及触发条件。",
+      "suggested_clause": "第二条 具体约定 合同单价原则上固定不变。如甲方需调整单价，应提前书面通知乙方，调整幅度不得超过原单价的合理比例（示例建议值，需结合交易背景确认），且乙方有权在收到通知后合理期限内提出异议，双方协商一致后方可执行。",
+      "confidence": 0.95,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [],
+  "calls": [
+    {
+      "task": "risk_analysis",
+      "error": null
+    }
+  ],
+  "duration_seconds": 6.137
+}

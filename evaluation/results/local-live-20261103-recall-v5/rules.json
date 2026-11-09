@@ -1,0 +1,267 @@
+[
+  {
+    "code": "UNLIMITED_LIABILITY",
+    "name": "无限责任",
+    "category": "责任",
+    "description": "企业演示审核政策：无限责任。命中需结合交易背景人工复核。",
+    "default_level": "HIGH",
+    "keywords": [
+      "无限责任",
+      "无限连带责任",
+      "不设上限"
+    ],
+    "regex_pattern": "",
+    "suggestion_template": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "EXCESSIVE_PENALTY",
+    "name": "违约金比例偏高",
+    "category": "违约",
+    "description": "企业演示审核政策：违约金比例偏高。命中需结合交易背景人工复核。",
+    "default_level": "HIGH",
+    "keywords": [],
+    "regex_pattern": "违约金[^。\\n]{0,30}?(?:[3-9]\\d|1\\d{2})\\s*[%％]",
+    "suggestion_template": "违约金应与实际损失相适应，重新协商比例及调整机制。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "UNILATERAL_TERMINATION",
+    "name": "单方解除权",
+    "category": "解除",
+    "description": "企业演示审核政策：单方解除权。命中需结合交易背景人工复核。",
+    "default_level": "HIGH",
+    "keywords": [
+      "单方解除",
+      "随时解除",
+      "任意解除"
+    ],
+    "regex_pattern": "",
+    "suggestion_template": "明确解除事由、通知期限及双方对等的解除权。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "AUTO_RENEWAL",
+    "name": "自动续约通知不足",
+    "category": "期限",
+    "description": "企业演示审核政策：自动续约通知不足。命中需结合交易背景人工复核。",
+    "default_level": "MEDIUM",
+    "keywords": [
+      "自动续约",
+      "自动续期"
+    ],
+    "regex_pattern": "",
+    "suggestion_template": "明确续约通知和退出机制，要求续约前书面确认。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "UNFAIR_PAYMENT",
+    "name": "付款条件受单方控制",
+    "category": "付款",
+    "description": "企业演示审核政策：付款条件受单方控制。命中需结合交易背景人工复核。",
+    "default_level": "HIGH",
+    "keywords": [
+      "收到第三方付款后",
+      "甲方资金到位后",
+      "无须支付"
+    ],
+    "regex_pattern": "",
+    "suggestion_template": "设定独立于第三方付款的支付期限与逾期责任。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "LONG_PAYMENT",
+    "name": "付款周期过长",
+    "category": "付款",
+    "description": "企业演示审核政策：付款周期过长。命中需结合交易背景人工复核。",
+    "default_level": "MEDIUM",
+    "keywords": [],
+    "regex_pattern": "(?:付款|支付|验收|发票)[^。\\n]{0,40}?(?:9\\d|[1-9]\\d{2,})\\s*(?:日|天)",
+    "suggestion_template": "约定验收后30日内付款或双方协商的合理账期。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "UNCLEAR_ACCEPTANCE",
+    "name": "验收标准不明确",
+    "category": "验收",
+    "description": "企业演示审核政策：验收标准不明确。命中需结合交易背景人工复核。",
+    "default_level": "MEDIUM",
+    "keywords": [
+      "甲方满意为准",
+      "自行决定验收",
+      "验收标准另行确定"
+    ],
+    "regex_pattern": "",
+    "suggestion_template": "在附件中明确验收指标、期限及异议处理流程。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "UNCLEAR_IP",
+    "name": "知识产权分配不清",
+    "category": "知识产权",
+    "description": "企业演示审核政策：知识产权分配不清。命中需结合交易背景人工复核。",
+    "default_level": "HIGH",
+    "keywords": [
+      "全部归甲方",
+      "知识产权另行协商"
+    ],
+    "regex_pattern": "",
+    "suggestion_template": "区分既有知识产权与新成果，明确授权范围和费用。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "UNBALANCED_CONFIDENTIALITY",
+    "name": "保密义务边界不清",
+    "category": "保密",
+    "description": "企业演示审核政策：保密义务边界不清。命中需结合交易背景人工复核。",
+    "default_level": "MEDIUM",
+    "keywords": [
+      "所有信息永久保密",
+      "任何信息均应永久"
+    ],
+    "regex_pattern": "",
+    "suggestion_template": "明确保密范围、期限、已公开信息例外及依法披露规则。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "UNFAVORABLE_JURISDICTION",
+    "name": "管辖成本需核查",
+    "category": "争议",
+    "description": "企业演示审核政策：管辖成本需核查。命中需结合交易背景人工复核。",
+    "default_level": "MEDIUM",
+    "keywords": [
+      "甲方指定的境外法院",
+      "甲方单方指定"
+    ],
+    "regex_pattern": "",
+    "suggestion_template": "协商有实际联系且合理的法院或明确仲裁机构。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "MISSING_DISPUTE",
+    "name": "争议解决条款待补充",
+    "category": "争议",
+    "description": "企业演示审核政策：争议解决条款待补充。命中需结合交易背景人工复核。",
+    "default_level": "MEDIUM",
+    "keywords": [],
+    "regex_pattern": "",
+    "suggestion_template": "补充争议解决程序及明确的法院或仲裁机构。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "MISSING_FORCE_MAJEURE",
+    "name": "不可抗力条款待补充",
+    "category": "不可抗力",
+    "description": "企业演示审核政策：不可抗力条款待补充。命中需结合交易背景人工复核。",
+    "default_level": "LOW",
+    "keywords": [],
+    "regex_pattern": "",
+    "suggestion_template": "补充通知、举证、减损及合同解除机制。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "UNEQUAL_COMPENSATION",
+    "name": "赔偿责任不对等",
+    "category": "责任",
+    "description": "企业演示审核政策：赔偿责任不对等。命中需结合交易背景人工复核。",
+    "default_level": "HIGH",
+    "keywords": [
+      "甲方不承担任何责任",
+      "乙方承担全部损失"
+    ],
+    "regex_pattern": "",
+    "suggestion_template": "按双方过错与实际损失合理分配赔偿责任。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "UNILATERAL_CHANGE",
+    "name": "单方修改权",
+    "category": "权利义务",
+    "description": "企业演示审核政策：单方修改权。命中需结合交易背景人工复核。",
+    "default_level": "HIGH",
+    "keywords": [
+      "单方修改",
+      "单方变更价格"
+    ],
+    "regex_pattern": "",
+    "suggestion_template": "合同变更须经双方书面协商一致。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "MISSING_CAP",
+    "name": "责任上限待补充",
+    "category": "责任",
+    "description": "企业演示审核政策：责任上限待补充。命中需结合交易背景人工复核。",
+    "default_level": "MEDIUM",
+    "keywords": [],
+    "regex_pattern": "",
+    "suggestion_template": "明确累计责任上限、适用范围及法定例外。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "UNFAIR_OBLIGATIONS",
+    "name": "权利义务失衡",
+    "category": "权利义务",
+    "description": "企业演示审核政策：权利义务失衡。命中需结合交易背景人工复核。",
+    "default_level": "MEDIUM",
+    "keywords": [
+      "最终解释权归甲方",
+      "乙方无权提出异议"
+    ],
+    "regex_pattern": "",
+    "suggestion_template": "删除单方解释权，保留双方异议与救济渠道。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "MISSING_PARTY",
+    "name": "主体信息缺失",
+    "category": "主体",
+    "description": "企业演示审核政策：主体信息缺失。命中需结合交易背景人工复核。",
+    "default_level": "HIGH",
+    "keywords": [],
+    "regex_pattern": "",
+    "suggestion_template": "补充双方完整名称、统一社会信用代码及联系人。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "AMOUNT_CONFLICT",
+    "name": "合同金额表述冲突",
+    "category": "金额",
+    "description": "企业演示审核政策：合同金额表述冲突。命中需结合交易背景人工复核。",
+    "default_level": "HIGH",
+    "keywords": [],
+    "regex_pattern": "",
+    "suggestion_template": "核对正文与附件合同总金额，统一金额及币种。",
+    "applicable_contract_types": [],
+    "enabled": true
+  },
+  {
+    "code": "DATE_LOGIC",
+    "name": "履行日期逻辑异常",
+    "category": "期限",
+    "description": "企业演示审核政策：履行日期逻辑异常。命中需结合交易背景人工复核。",
+    "default_level": "MEDIUM",
+    "keywords": [],
+    "regex_pattern": "",
+    "suggestion_template": "核对开始、结束与签署日期，说明追溯生效安排。",
+    "applicable_contract_types": [],
+    "enabled": true
+  }
+]

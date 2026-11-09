@@ -1,0 +1,584 @@
+{
+  "contract_id": "SAL-006",
+  "contract_type": "SALES",
+  "elements": {
+    "contract_name": {
+      "raw": "年度产品销售框架合同",
+      "normalized": "年度产品销售框架合同",
+      "source_text": "年度产品销售框架合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "SAL-2026-006",
+      "normalized": "SAL-2026-006",
+      "source_text": "合同编号 | SAL-2026-006",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "青岚科技股份有限公司",
+      "normalized": "青岚科技股份有限公司",
+      "source_text": "甲方 | 青岚科技股份有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "浦岳商贸有限公司",
+      "normalized": "浦岳商贸有限公司",
+      "source_text": "乙方 | 浦岳商贸有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026/09/06",
+      "normalized": "2026-09-06",
+      "source_text": "签署日期 | 2026/09/06",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "人民币陆拾万元整",
+      "normalized": "600000",
+      "source_text": "合同金额 | 人民币陆拾万元整",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "人民币",
+      "normalized": "CNY",
+      "source_text": "人民币陆拾万元整",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026/10/06",
+      "normalized": "2026-10-06",
+      "source_text": "履行开始日期 | 2026/10/06",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027/10/05",
+      "normalized": "2027-10-05",
+      "source_text": "履行结束日期 | 2027/10/05",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "银行转账",
+      "normalized": "银行转账",
+      "source_text": "付款方式 | 银行转账",
+      "confidence": 1.0
+    },
+    "payment_cycle": {
+      "raw": "验收完成后120个自然日",
+      "normalized": "验收完成后120个自然日",
+      "source_text": "款项于验收完成后120个自然日支付",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "normalized": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有",
+      "normalized": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有",
+      "source_text": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息",
+      "normalized": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息",
+      "source_text": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "normalized": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地有管辖权的人民法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "contact": {
+      "raw": "陈明",
+      "normalized": "陈明",
+      "source_text": "甲方授权代表 | 陈明",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款周期过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "evidence": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "合同约定验收完成后120个自然日付款，账期较长，且以自然日计算，可能增加资金占用成本。",
+      "potential_impact": "卖方回款周期延长，增加资金占用成本和坏账风险。",
+      "matched_rule": null,
+      "suggestion": "建议缩短账期至双方协商的合理期限，或明确以工作日计算。",
+      "suggested_clause": "款项于验收完成后30日内支付。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权归属范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第5条  知识产权\n乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "evidence": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第5条",
+      "reason": "条款将乙方履约前已有的背景知识产权及履约中形成的全部知识产权均无偿转让给甲方，未区分背景权利与新增成果，也未保留乙方对通用工具或既有技术的权利。",
+      "potential_impact": "乙方可能丧失对其既有技术、通用工具或背景知识产权的所有权，导致后续业务受限或需向甲方支付额外费用。",
+      "matched_rule": null,
+      "suggestion": "建议区分背景知识产权与新增成果，明确仅转让为本合同专门开发的新增成果，并保留乙方对背景知识产权及通用工具的权利。",
+      "suggested_clause": "乙方履约前已有的背景知识产权仍归乙方所有，乙方授予甲方在本合同范围内的非独占、不可转让的使用权。乙方为本合同专门开发的新增知识产权归甲方所有，乙方保留对其背景知识产权及通用工具的权利。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务范围与期限过宽",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  保密义务\n接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "evidence": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定保密义务覆盖“任何来源”的信息且期限为“无限期”，甚至包括“已经公开的信息”，缺乏对保密范围、期限及公开信息例外的合理界定。",
+      "potential_impact": "接收方需对包括已公开信息在内的所有信息承担永久保密义务，增加了合规成本和潜在违约风险。",
+      "matched_rule": null,
+      "suggestion": "建议明确保密信息范围为非公开信息，设定合理的保密期限（如合同终止后合理期限），并明确已公开信息、独立开发信息等例外情形。",
+      "suggested_clause": "接收方对非公开的保密信息承担保密义务，保密期限至合同终止后合理期限。保密义务不适用于已公开的信息、接收方独立开发的信息或依法披露的信息。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权归属范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第5条  知识产权\n乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "evidence": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第5条",
+      "reason": "条款将乙方履约前已有的背景知识产权及履约中形成的全部知识产权均无偿转让给甲方，未区分背景权利与新增成果，也未保留乙方对通用工具或既有技术的权利。",
+      "potential_impact": "乙方可能丧失对其既有技术、通用工具或背景知识产权的所有权，导致后续业务受限或需向甲方支付额外费用。",
+      "matched_rule": "OVERBROAD_IP_OWNERSHIP",
+      "suggestion": "建议区分背景知识产权与新增成果，明确仅转让为本合同专门开发的新增成果，并保留乙方对背景知识产权及通用工具的权利。",
+      "suggested_clause": "乙方履约前已有的背景知识产权仍归乙方所有，乙方授予甲方在本合同范围内的非独占、不可转让的使用权。乙方为本合同专门开发的新增知识产权归甲方所有，乙方保留对其背景知识产权及通用工具的权利。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务范围与期限过宽",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  保密义务\n接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "evidence": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定保密义务覆盖“任何来源”的信息且期限为“无限期”，甚至包括“已经公开的信息”，缺乏对保密范围、期限及公开信息例外的合理界定。",
+      "potential_impact": "接收方需对包括已公开信息在内的所有信息承担永久保密义务，增加了合规成本和潜在违约风险。",
+      "matched_rule": "OVERBROAD_CONFIDENTIALITY",
+      "suggestion": "建议明确保密信息范围为非公开信息，设定合理的保密期限（如合同终止后合理期限），并明确已公开信息、独立开发信息等例外情形。",
+      "suggested_clause": "接收方对非公开的保密信息承担保密义务，保密期限至合同终止后合理期限。保密义务不适用于已公开的信息、接收方独立开发的信息或依法披露的信息。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款周期过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "evidence": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "合同约定验收完成后120个自然日付款，账期较长，且以自然日计算，可能增加资金占用成本。",
+      "potential_impact": "卖方回款周期延长，增加资金占用成本和坏账风险。",
+      "matched_rule": "LONG_PAYMENT_TERM",
+      "suggestion": "建议缩短账期至双方协商的合理期限，或明确以工作日计算。",
+      "suggested_clause": "款项于验收完成后30日内支付。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "SALES",
+    "confidence": 0.98,
+    "reason": "合同标题明确为“年度产品销售框架合同”，且第1条约定甲方向乙方销售产品，符合销售合同特征。",
+    "evidence": "年度产品销售框架合同"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "年度产品销售框架合同",
+        "normalized_value": "年度产品销售框架合同",
+        "confidence": 1.0,
+        "source_text": "年度产品销售框架合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "SAL-2026-006",
+        "normalized_value": "SAL-2026-006",
+        "confidence": 1.0,
+        "source_text": "合同编号 | SAL-2026-006"
+      },
+      {
+        "key": "party_a",
+        "value": "青岚科技股份有限公司",
+        "normalized_value": "青岚科技股份有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方 | 青岚科技股份有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "浦岳商贸有限公司",
+        "normalized_value": "浦岳商贸有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方 | 浦岳商贸有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026/09/06",
+        "normalized_value": "2026-09-06",
+        "confidence": 1.0,
+        "source_text": "签署日期 | 2026/09/06"
+      },
+      {
+        "key": "amount",
+        "value": "人民币陆拾万元整",
+        "normalized_value": "600000",
+        "confidence": 1.0,
+        "source_text": "合同金额 | 人民币陆拾万元整"
+      },
+      {
+        "key": "currency",
+        "value": "人民币",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "人民币陆拾万元整"
+      },
+      {
+        "key": "start_date",
+        "value": "2026/10/06",
+        "normalized_value": "2026-10-06",
+        "confidence": 1.0,
+        "source_text": "履行开始日期 | 2026/10/06"
+      },
+      {
+        "key": "end_date",
+        "value": "2027/10/05",
+        "normalized_value": "2027-10-05",
+        "confidence": 1.0,
+        "source_text": "履行结束日期 | 2027/10/05"
+      },
+      {
+        "key": "payment_method",
+        "value": "银行转账",
+        "normalized_value": "银行转账",
+        "confidence": 1.0,
+        "source_text": "付款方式 | 银行转账"
+      },
+      {
+        "key": "payment_cycle",
+        "value": "验收完成后120个自然日",
+        "normalized_value": "验收完成后120个自然日",
+        "confidence": 1.0,
+        "source_text": "款项于验收完成后120个自然日支付"
+      },
+      {
+        "key": "acceptance",
+        "value": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "normalized_value": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "confidence": 1.0,
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有",
+        "normalized_value": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有",
+        "confidence": 1.0,
+        "source_text": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有"
+      },
+      {
+        "key": "confidentiality",
+        "value": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息",
+        "normalized_value": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息",
+        "confidence": 1.0,
+        "source_text": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息"
+      },
+      {
+        "key": "liability",
+        "value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "normalized_value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "confidence": 1.0,
+        "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0,
+        "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地有管辖权的人民法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "contact",
+        "value": "陈明",
+        "normalized_value": "陈明",
+        "confidence": 1.0,
+        "source_text": "甲方授权代表 | 陈明"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款周期过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "evidence": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "合同约定验收完成后120个自然日付款，账期较长，且以自然日计算，可能增加资金占用成本。",
+      "potential_impact": "卖方回款周期延长，增加资金占用成本和坏账风险。",
+      "matched_rule": null,
+      "suggestion": "建议缩短账期至双方协商的合理期限，或明确以工作日计算。",
+      "suggested_clause": "款项于验收完成后30日内支付。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权归属范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第5条  知识产权\n乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "evidence": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第5条",
+      "reason": "条款将乙方履约前已有的背景知识产权及履约中形成的全部知识产权均无偿转让给甲方，未区分背景权利与新增成果，也未保留乙方对通用工具或既有技术的权利。",
+      "potential_impact": "乙方可能丧失对其既有技术、通用工具或背景知识产权的所有权，导致后续业务受限或需向甲方支付额外费用。",
+      "matched_rule": null,
+      "suggestion": "建议区分背景知识产权与新增成果，明确仅转让为本合同专门开发的新增成果，并保留乙方对背景知识产权及通用工具的权利。",
+      "suggested_clause": "乙方履约前已有的背景知识产权仍归乙方所有，乙方授予甲方在本合同范围内的非独占、不可转让的使用权。乙方为本合同专门开发的新增知识产权归甲方所有，乙方保留对其背景知识产权及通用工具的权利。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务范围与期限过宽",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  保密义务\n接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "evidence": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定保密义务覆盖“任何来源”的信息且期限为“无限期”，甚至包括“已经公开的信息”，缺乏对保密范围、期限及公开信息例外的合理界定。",
+      "potential_impact": "接收方需对包括已公开信息在内的所有信息承担永久保密义务，增加了合规成本和潜在违约风险。",
+      "matched_rule": null,
+      "suggestion": "建议明确保密信息范围为非公开信息，设定合理的保密期限（如合同终止后合理期限），并明确已公开信息、独立开发信息等例外情形。",
+      "suggested_clause": "接收方对非公开的保密信息承担保密义务，保密期限至合同终止后合理期限。保密义务不适用于已公开的信息、接收方独立开发的信息或依法披露的信息。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.7719,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 980,
+            "total_tokens": 1050,
+            "completion_tokens": 70,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 70,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 11.5604,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1148,
+            "total_tokens": 2516,
+            "completion_tokens": 1368,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1368,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 5.7721,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1714,
+            "total_tokens": 1911,
+            "completion_tokens": 197,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 197,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 13.2918,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1798,
+            "total_tokens": 2358,
+            "completion_tokens": 560,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 560,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.5806,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1869,
+            "total_tokens": 1885,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.5808,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 2013,
+            "total_tokens": 2029,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 24.958
+}

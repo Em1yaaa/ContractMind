@@ -1,0 +1,522 @@
+{
+  "contract_id": "TEC-004",
+  "contract_type": "SOFTWARE",
+  "elements": {
+    "contract_name": {
+      "raw": "数据平台开发协议",
+      "normalized": "数据平台开发协议",
+      "source_text": "数据平台开发协议",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "TEC-2026-004",
+      "normalized": "TEC-2026-004",
+      "source_text": "合同编号 | TEC-2026-004",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "云策数字技术有限公司",
+      "normalized": "云策数字技术有限公司",
+      "source_text": "甲方 | 云策数字技术有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "砺新软件研究有限公司",
+      "normalized": "砺新软件研究有限公司",
+      "source_text": "乙方 | 砺新软件研究有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026年09月04日",
+      "normalized": "2026-09-04",
+      "source_text": "签署日期 | 2026年09月04日",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "25万元",
+      "normalized": "250000",
+      "source_text": "合同金额 | 人民币25万元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "人民币",
+      "normalized": "CNY",
+      "source_text": "合同金额 | 人民币25万元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026年10月04日",
+      "normalized": "2026-10-04",
+      "source_text": "履行开始日期 | 2026年10月04日",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027年10月03日",
+      "normalized": "2027-10-03",
+      "source_text": "履行结束日期 | 2027年10月03日",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "对公账户电汇",
+      "normalized": "对公账户电汇",
+      "source_text": "付款方式 | 对公账户电汇",
+      "confidence": 1.0
+    },
+    "payment_cycle": {
+      "raw": "双方完成结算确认之日起六个月内",
+      "normalized": "结算确认后6个月内",
+      "source_text": "双方完成结算确认之日起六个月内",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "验收结论完全根据甲方主观评价作出",
+      "normalized": "甲方主观评价",
+      "source_text": "验收结论完全根据甲方主观评价作出",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "normalized": "原有归各自，新增书面确认",
+      "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+      "normalized": "3年",
+      "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "normalized": "按过错赔偿直接损失",
+      "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "协商不成诉讼",
+      "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "contact": {
+      "raw": "陈明",
+      "normalized": "陈明",
+      "source_text": "甲方授权代表 | 陈明",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款期限过长",
+      "category": "付款",
+      "risk_level": "HIGH",
+      "original_clause": "第2条  价款与支付\n双方完成结算确认之日起六个月内，付款方再向收款方支付相应款项。",
+      "evidence": "第2条  价款与支付\n双方完成结算确认之日起六个月内，付款方再向收款方支付相应款项。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第2条",
+      "reason": "结算确认后的付款期限长达六个月，超出了常规软件开发的付款周期。",
+      "potential_impact": "收款方将面临较长的资金占用期，增加现金流压力和坏账风险。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款期限，或约定分阶段付款以平衡双方资金压力。",
+      "suggested_clause": "双方完成结算确认之日起合理期限内，付款方应向收款方支付相应款项。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "SUBJECTIVE_ACCEPTANCE",
+      "risk_name": "验收标准主观化",
+      "category": "验收",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  验收程序\n验收结论完全根据甲方主观评价作出。",
+      "evidence": "第6条  验收程序\n验收结论完全根据甲方主观评价作出。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "验收缺乏客观量化标准，完全依赖甲方主观评价，导致乙方交付成果是否合格难以确定。",
+      "potential_impact": "甲方可能以主观不满意为由拒绝验收，导致乙方无法按期获得付款或陷入无休止的整改循环。",
+      "matched_rule": null,
+      "suggestion": "建议将验收标准细化为可量化的技术指标或功能清单，并约定在合理期限内未提出书面异议即视为验收合格。",
+      "suggested_clause": "验收结论应基于双方确认的客观技术指标和功能清单作出。甲方应在收到交付物后合理期限内完成验收，逾期未提出书面异议的，视为验收合格。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款期限过长",
+      "category": "付款",
+      "risk_level": "HIGH",
+      "original_clause": "第2条  价款与支付\n双方完成结算确认之日起六个月内，付款方再向收款方支付相应款项。",
+      "evidence": "第2条  价款与支付\n双方完成结算确认之日起六个月内，付款方再向收款方支付相应款项。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第2条",
+      "reason": "结算确认后的付款期限长达六个月，超出了常规软件开发的付款周期。",
+      "potential_impact": "收款方将面临较长的资金占用期，增加现金流压力和坏账风险。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款期限，或约定分阶段付款以平衡双方资金压力。",
+      "suggested_clause": "双方完成结算确认之日起合理期限内，付款方应向收款方支付相应款项。",
+      "confidence": 0.95,
+      "source": "LLM"
+    },
+    {
+      "risk_type": "SUBJECTIVE_ACCEPTANCE",
+      "risk_name": "验收标准主观化",
+      "category": "验收",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  验收程序\n验收结论完全根据甲方主观评价作出。",
+      "evidence": "第6条  验收程序\n验收结论完全根据甲方主观评价作出。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "验收缺乏客观量化标准，完全依赖甲方主观评价，导致乙方交付成果是否合格难以确定。",
+      "potential_impact": "甲方可能以主观不满意为由拒绝验收，导致乙方无法按期获得付款或陷入无休止的整改循环。",
+      "matched_rule": null,
+      "suggestion": "建议将验收标准细化为可量化的技术指标或功能清单，并约定在合理期限内未提出书面异议即视为验收合格。",
+      "suggested_clause": "验收结论应基于双方确认的客观技术指标和功能清单作出。甲方应在收到交付物后合理期限内完成验收，逾期未提出书面异议的，视为验收合格。",
+      "confidence": 0.95,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "SOFTWARE",
+    "confidence": 0.95,
+    "reason": "合同标题为数据平台开发协议，且明确约定交付物包括源代码、部署文件等软件开发成果。",
+    "evidence": "交付物包括源代码、部署文件、接口文档和测试报告"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "数据平台开发协议",
+        "normalized_value": "数据平台开发协议",
+        "confidence": 1.0,
+        "source_text": "数据平台开发协议"
+      },
+      {
+        "key": "contract_number",
+        "value": "TEC-2026-004",
+        "normalized_value": "TEC-2026-004",
+        "confidence": 1.0,
+        "source_text": "合同编号 | TEC-2026-004"
+      },
+      {
+        "key": "party_a",
+        "value": "云策数字技术有限公司",
+        "normalized_value": "云策数字技术有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方 | 云策数字技术有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "砺新软件研究有限公司",
+        "normalized_value": "砺新软件研究有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方 | 砺新软件研究有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026年09月04日",
+        "normalized_value": "2026-09-04",
+        "confidence": 1.0,
+        "source_text": "签署日期 | 2026年09月04日"
+      },
+      {
+        "key": "amount",
+        "value": "25万元",
+        "normalized_value": "250000",
+        "confidence": 1.0,
+        "source_text": "合同金额 | 人民币25万元"
+      },
+      {
+        "key": "currency",
+        "value": "人民币",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额 | 人民币25万元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026年10月04日",
+        "normalized_value": "2026-10-04",
+        "confidence": 1.0,
+        "source_text": "履行开始日期 | 2026年10月04日"
+      },
+      {
+        "key": "end_date",
+        "value": "2027年10月03日",
+        "normalized_value": "2027-10-03",
+        "confidence": 1.0,
+        "source_text": "履行结束日期 | 2027年10月03日"
+      },
+      {
+        "key": "payment_method",
+        "value": "对公账户电汇",
+        "normalized_value": "对公账户电汇",
+        "confidence": 1.0,
+        "source_text": "付款方式 | 对公账户电汇"
+      },
+      {
+        "key": "payment_cycle",
+        "value": "双方完成结算确认之日起六个月内",
+        "normalized_value": "结算确认后6个月内",
+        "confidence": 1.0,
+        "source_text": "双方完成结算确认之日起六个月内"
+      },
+      {
+        "key": "acceptance",
+        "value": "验收结论完全根据甲方主观评价作出",
+        "normalized_value": "甲方主观评价",
+        "confidence": 1.0,
+        "source_text": "验收结论完全根据甲方主观评价作出"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized_value": "原有归各自，新增书面确认",
+        "confidence": 1.0,
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+      },
+      {
+        "key": "confidentiality",
+        "value": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+        "normalized_value": "3年",
+        "confidence": 1.0,
+        "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务"
+      },
+      {
+        "key": "liability",
+        "value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "normalized_value": "按过错赔偿直接损失",
+        "confidence": 1.0,
+        "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "协商不成诉讼",
+        "confidence": 1.0,
+        "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "contact",
+        "value": "陈明",
+        "normalized_value": "陈明",
+        "confidence": 1.0,
+        "source_text": "甲方授权代表 | 陈明"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款期限过长",
+      "category": "付款",
+      "risk_level": "HIGH",
+      "original_clause": "第2条  价款与支付\n双方完成结算确认之日起六个月内，付款方再向收款方支付相应款项。",
+      "evidence": "第2条  价款与支付\n双方完成结算确认之日起六个月内，付款方再向收款方支付相应款项。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第2条",
+      "reason": "结算确认后的付款期限长达六个月，超出了常规软件开发的付款周期。",
+      "potential_impact": "收款方将面临较长的资金占用期，增加现金流压力和坏账风险。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款期限，或约定分阶段付款以平衡双方资金压力。",
+      "suggested_clause": "双方完成结算确认之日起合理期限内，付款方应向收款方支付相应款项。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "SUBJECTIVE_ACCEPTANCE",
+      "risk_name": "验收标准主观化",
+      "category": "验收",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  验收程序\n验收结论完全根据甲方主观评价作出。",
+      "evidence": "第6条  验收程序\n验收结论完全根据甲方主观评价作出。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "验收缺乏客观量化标准，完全依赖甲方主观评价，导致乙方交付成果是否合格难以确定。",
+      "potential_impact": "甲方可能以主观不满意为由拒绝验收，导致乙方无法按期获得付款或陷入无休止的整改循环。",
+      "matched_rule": null,
+      "suggestion": "建议将验收标准细化为可量化的技术指标或功能清单，并约定在合理期限内未提出书面异议即视为验收合格。",
+      "suggested_clause": "验收结论应基于双方确认的客观技术指标和功能清单作出。甲方应在收到交付物后合理期限内完成验收，逾期未提出书面异议的，视为验收合格。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.3416,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 983,
+            "total_tokens": 1057,
+            "completion_tokens": 74,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 74,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 11.5106,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1151,
+            "total_tokens": 2453,
+            "completion_tokens": 1302,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1302,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 5.4342,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1174,
+            "total_tokens": 1372,
+            "completion_tokens": 198,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 198,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 6.3657,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1158,
+            "total_tokens": 1394,
+            "completion_tokens": 236,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 236,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 4.1024,
+          "retry_count": 1,
+          "usage": {
+            "prompt_tokens": 2414,
+            "total_tokens": 2418,
+            "completion_tokens": 4,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 4,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 4.0291,
+          "retry_count": 1,
+          "usage": {
+            "prompt_tokens": 2808,
+            "total_tokens": 2812,
+            "completion_tokens": 4,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 4,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 21.97
+}

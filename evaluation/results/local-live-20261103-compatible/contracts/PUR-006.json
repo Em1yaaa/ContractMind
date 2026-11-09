@@ -1,0 +1,220 @@
+{
+  "contract_id": "PUR-006",
+  "contract_type": "PURCHASE",
+  "elements": {},
+  "risks": [
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方修改权",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "evidence": "甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方修改合同内容的权利，且明确乙方无权提出异议，属于典型的单方修改风险。",
+      "potential_impact": "甲方可能在不合理或不利乙方的情况下单方面变更合同条款，导致乙方履约成本增加或权益受损，且乙方缺乏有效的救济渠道。",
+      "matched_rule": null,
+      "suggestion": "建议修改为合同变更须经双方书面协商一致，或规定单方修改需提前通知且不得实质性加重对方义务。",
+      "suggested_clause": "第9条 合同变更\n本合同的任何变更或修改，须经甲乙双方协商一致，并以书面形式（包括电子邮件）确认后方可生效。未经双方书面确认的单方修改，对另一方不具有约束力。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方修改权且相对方无异议权",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "evidence": "甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方修改合同内容的权利，且明确乙方无权提出异议，属于典型的单方修改风险。",
+      "potential_impact": "甲方可能在不合理或不利乙方的情况下单方面变更合同条款，导致乙方履约成本增加或权益受损，且乙方缺乏有效的救济渠道。",
+      "matched_rule": "UNILATERAL_MODIFICATION",
+      "suggestion": "建议修改为合同变更须经双方书面协商一致，或规定单方修改需提前通知且不得实质性加重对方义务。",
+      "suggested_clause": "第9条 合同变更\n本合同的任何变更或修改，须经甲乙双方协商一致，并以书面形式（包括电子邮件）确认后方可生效。未经双方书面确认的单方修改，对另一方不具有约束力。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "PURCHASE",
+    "confidence": 0.98,
+    "reason": "合同标题明确为采购合同，且条款规定乙方向甲方供应货物，符合采购特征。",
+    "evidence": "工业备件采购合同"
+  },
+  "element_outputs": null,
+  "risk_outputs": [
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方修改权",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "evidence": "甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方修改合同内容的权利，且明确乙方无权提出异议，属于典型的单方修改风险。",
+      "potential_impact": "甲方可能在不合理或不利乙方的情况下单方面变更合同条款，导致乙方履约成本增加或权益受损，且乙方缺乏有效的救济渠道。",
+      "matched_rule": null,
+      "suggestion": "建议修改为合同变更须经双方书面协商一致，或规定单方修改需提前通知且不得实质性加重对方义务。",
+      "suggested_clause": "第9条 合同变更\n本合同的任何变更或修改，须经甲乙双方协商一致，并以书面形式（包括电子邮件）确认后方可生效。未经双方书面确认的单方修改，对另一方不具有约束力。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 143.2165,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 977,
+            "total_tokens": 1041,
+            "completion_tokens": 64,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 64,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": "LLM_TIMEOUT",
+      "error_message": "大模型请求超时",
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "FAILED",
+          "error_code": "LLM_TIMEOUT",
+          "duration": 181.1956,
+          "retry_count": 0,
+          "usage": {}
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 75.3118,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1178,
+            "total_tokens": 1367,
+            "completion_tokens": 189,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 189,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 81.9342,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1176,
+            "total_tokens": 1696,
+            "completion_tokens": 520,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 520,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 6.219,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1266,
+            "total_tokens": 1514,
+            "completion_tokens": 248,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 248,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 4.2375,
+          "retry_count": 1,
+          "usage": {
+            "prompt_tokens": 2794,
+            "total_tokens": 2798,
+            "completion_tokens": 4,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 4,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 267.026
+}

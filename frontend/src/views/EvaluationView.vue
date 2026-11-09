@@ -87,6 +87,9 @@ onMounted(load)
               Precision {{ percent(latest.metrics.elements.precision) }} · Recall
               {{ percent(latest.metrics.elements.recall) }}
             </small>
+            <small v-if="latest.metrics.elements_exact">
+              原值精确 F1 {{ percent(latest.metrics.elements_exact.f1) }}
+            </small>
           </section>
           <section class="panel">
             <span>风险识别 F1</span>
@@ -131,8 +134,8 @@ onMounted(load)
     <section class="panel evaluation-method">
       <h3>评测口径</h3>
       <p>
-        分类按整份合同比较类型标签；要素按字段与归一化值精确匹配，风险按合同内风险类型集合统计微平均 Precision
-        / Recall / F1。多次出现同一类型不重复计数。缺失预测不会从分母中移除。
+        分类按整份合同比较类型标签；要素同时报告原值精确匹配与归一化匹配；风险映射为 canonical 类型后，按合同内类型集合统计微平均
+        Precision / Recall / F1。多次出现同一类型不重复计数。缺失预测不会从分母中移除。
       </p>
       <p>
         后续可使用专家标注的独立测试集，在保持相同口径的条件下比较 Qwen、本地模型及不同 Prompt

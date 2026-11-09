@@ -1,0 +1,630 @@
+{
+  "contract_id": "SER-006",
+  "contract_type": "OUTSOURCING",
+  "elements": {
+    "contract_name": {
+      "raw": "客户支持服务外包合同",
+      "normalized": "客户支持服务外包合同",
+      "source_text": "客户支持服务外包合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "SER-2026-006",
+      "normalized": "SER-2026-006",
+      "source_text": "合同编号 | SER-2026-006",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "星屿实业有限公司",
+      "normalized": "星屿实业有限公司",
+      "source_text": "甲方 | 星屿实业有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "衡越企业服务有限公司",
+      "normalized": "衡越企业服务有限公司",
+      "source_text": "乙方 | 衡越企业服务有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026/09/06",
+      "normalized": "2026-09-06",
+      "source_text": "签署日期 | 2026/09/06",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "人民币陆拾万元整",
+      "normalized": "600000",
+      "source_text": "合同金额 | 人民币陆拾万元整",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "人民币",
+      "normalized": "CNY",
+      "source_text": "人民币陆拾万元整",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026/10/06",
+      "normalized": "2026-10-06",
+      "source_text": "履行开始日期 | 2026/10/06",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027/10/05",
+      "normalized": "2027-10-05",
+      "source_text": "履行结束日期 | 2027/10/05",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "银行转账",
+      "normalized": "银行转账",
+      "source_text": "付款方式 | 银行转账",
+      "confidence": 1.0
+    },
+    "payment_cycle": {
+      "raw": "验收完成后120个自然日",
+      "normalized": "验收完成后120个自然日",
+      "source_text": "款项于验收完成后120个自然日支付",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "normalized": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "乙方须对履约中接触的所有信息永久保密，不设任何例外",
+      "normalized": "乙方须对履约中接触的所有信息永久保密，不设任何例外",
+      "source_text": "乙方须对履约中接触的所有信息永久保密，不设任何例外",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "normalized": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地有管辖权的人民法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款期限过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "evidence": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "验收完成后120个自然日的付款周期较长，超出了常规商业账期。",
+      "potential_impact": "乙方将面临较长的资金占用期，增加现金流压力和回款风险。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款周期，或约定分阶段付款以平衡双方资金压力。",
+      "suggested_clause": "款项于验收完成后合理期限内支付。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务边界不清",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  保密义务\n乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "evidence": "乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定“所有信息”且“不设任何例外”，未排除已公开信息、非因乙方过错获知或依法必须披露的情形，导致保密范围过宽且缺乏合理边界。",
+      "potential_impact": "乙方需对非核心或已公开信息承担无限期保密义务，增加合规成本，且在发生法定披露或信息泄露争议时缺乏抗辩空间。",
+      "matched_rule": "OVERBROAD_CONFIDENTIALITY",
+      "suggestion": "明确保密信息的定义与范围，增加已公开信息、非因乙方过错获知及依法披露等合理例外，并设定合理的保密期限。",
+      "suggested_clause": "乙方须对履约中接触的非公开信息承担保密义务，保密期限至合同终止后合理期限届满。保密义务不适用于已公开信息、非因乙方过错获知的信息或依法必须披露的信息。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方变更权",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "evidence": "甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方变更合同内容的权利，且变更通知到达即生效，乙方无需同意，导致合同核心条款可能被单方修改。",
+      "potential_impact": "乙方可能被迫接受对其不利的变更（如降低价格、缩短工期），增加履约成本和不确定性。",
+      "matched_rule": null,
+      "suggestion": "建议修改为双方协商一致后变更，或限定单方变更的范围和幅度。",
+      "suggested_clause": "合同变更须经双方协商一致，并以书面补充协议形式确认。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第10条  解除与交接\n甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "evidence": "甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第10条",
+      "reason": "条款赋予甲方随时单方解除合同的权利，且无需说明理由或给予补救期，乙方缺乏对等的解除权。",
+      "potential_impact": "甲方可能随时终止合同，导致乙方前期投入无法收回，且乙方缺乏合理的补救机会。",
+      "matched_rule": null,
+      "suggestion": "明确解除事由、通知期限及双方对等的解除权。",
+      "suggested_clause": "甲方有权在提前合理期限通知乙方后单方解除合同，乙方享有对等的解除权。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权缺少合理边界",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第10条  解除与交接\n甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "evidence": "甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第10条",
+      "reason": "条款赋予甲方随时单方解除合同的权利，且无需说明理由或给予补救期，乙方缺乏对等的解除权。",
+      "potential_impact": "甲方可能随时终止合同，导致乙方前期投入无法收回，且乙方缺乏合理的补救机会。",
+      "matched_rule": "UNILATERAL_TERMINATION",
+      "suggestion": "明确解除事由、通知期限及双方对等的解除权。",
+      "suggested_clause": "甲方有权在提前合理期限通知乙方后单方解除合同，乙方享有对等的解除权。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密范围、期限与例外边界过宽",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  保密义务\n乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "evidence": "乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定“所有信息”且“不设任何例外”，未排除已公开信息、非因乙方过错获知或依法必须披露的情形，导致保密范围过宽且缺乏合理边界。",
+      "potential_impact": "乙方需对非核心或已公开信息承担无限期保密义务，增加合规成本，且在发生法定披露或信息泄露争议时缺乏抗辩空间。",
+      "matched_rule": "OVERBROAD_CONFIDENTIALITY",
+      "suggestion": "明确保密信息的定义与范围，增加已公开信息、非因乙方过错获知及依法披露等合理例外，并设定合理的保密期限。",
+      "suggested_clause": "乙方须对履约中接触的非公开信息承担保密义务，保密期限至合同终止后合理期限届满。保密义务不适用于已公开信息、非因乙方过错获知的信息或依法必须披露的信息。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方变更权",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "evidence": "甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方变更合同内容的权利，且变更通知到达即生效，乙方无需同意，导致合同核心条款可能被单方修改。",
+      "potential_impact": "乙方可能被迫接受对其不利的变更（如降低价格、缩短工期），增加履约成本和不确定性。",
+      "matched_rule": null,
+      "suggestion": "建议修改为双方协商一致后变更，或限定单方变更的范围和幅度。",
+      "suggested_clause": "合同变更须经双方协商一致，并以书面补充协议形式确认。",
+      "confidence": 0.95,
+      "source": "LLM"
+    },
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款期限过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "evidence": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "验收完成后120个自然日的付款周期较长，超出了常规商业账期。",
+      "potential_impact": "乙方将面临较长的资金占用期，增加现金流压力和回款风险。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款周期，或约定分阶段付款以平衡双方资金压力。",
+      "suggested_clause": "款项于验收完成后合理期限内支付。",
+      "confidence": 0.9,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [
+    "discarded_ungrounded_element:contact"
+  ],
+  "classification": {
+    "contract_type": "OUTSOURCING",
+    "confidence": 1.0,
+    "reason": "合同标题明确为“客户支持服务外包合同”，且条款约定乙方依据工作说明书向甲方提供专业服务。",
+    "evidence": "客户支持服务外包合同"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "客户支持服务外包合同",
+        "normalized_value": "客户支持服务外包合同",
+        "confidence": 1.0,
+        "source_text": "客户支持服务外包合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "SER-2026-006",
+        "normalized_value": "SER-2026-006",
+        "confidence": 1.0,
+        "source_text": "合同编号 | SER-2026-006"
+      },
+      {
+        "key": "party_a",
+        "value": "星屿实业有限公司",
+        "normalized_value": "星屿实业有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方 | 星屿实业有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "衡越企业服务有限公司",
+        "normalized_value": "衡越企业服务有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方 | 衡越企业服务有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026/09/06",
+        "normalized_value": "2026-09-06",
+        "confidence": 1.0,
+        "source_text": "签署日期 | 2026/09/06"
+      },
+      {
+        "key": "amount",
+        "value": "人民币陆拾万元整",
+        "normalized_value": "600000",
+        "confidence": 1.0,
+        "source_text": "合同金额 | 人民币陆拾万元整"
+      },
+      {
+        "key": "currency",
+        "value": "人民币",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "人民币陆拾万元整"
+      },
+      {
+        "key": "start_date",
+        "value": "2026/10/06",
+        "normalized_value": "2026-10-06",
+        "confidence": 1.0,
+        "source_text": "履行开始日期 | 2026/10/06"
+      },
+      {
+        "key": "end_date",
+        "value": "2027/10/05",
+        "normalized_value": "2027-10-05",
+        "confidence": 1.0,
+        "source_text": "履行结束日期 | 2027/10/05"
+      },
+      {
+        "key": "payment_method",
+        "value": "银行转账",
+        "normalized_value": "银行转账",
+        "confidence": 1.0,
+        "source_text": "付款方式 | 银行转账"
+      },
+      {
+        "key": "payment_cycle",
+        "value": "验收完成后120个自然日",
+        "normalized_value": "验收完成后120个自然日",
+        "confidence": 1.0,
+        "source_text": "款项于验收完成后120个自然日支付"
+      },
+      {
+        "key": "acceptance",
+        "value": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "normalized_value": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "confidence": 1.0,
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized_value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "confidence": 1.0,
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+      },
+      {
+        "key": "confidentiality",
+        "value": "乙方须对履约中接触的所有信息永久保密，不设任何例外",
+        "normalized_value": "乙方须对履约中接触的所有信息永久保密，不设任何例外",
+        "confidence": 1.0,
+        "source_text": "乙方须对履约中接触的所有信息永久保密，不设任何例外"
+      },
+      {
+        "key": "liability",
+        "value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "normalized_value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "confidence": 1.0,
+        "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0,
+        "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地有管辖权的人民法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "contact",
+        "value": "陈明; 林悦",
+        "normalized_value": "陈明; 林悦",
+        "confidence": 0.9,
+        "source_text": "甲方授权代表 | 陈明\n乙方授权代表 | 林悦"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款期限过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "evidence": "第3条  价款与支付\n款项于验收完成后120个自然日支付。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "验收完成后120个自然日的付款周期较长，超出了常规商业账期。",
+      "potential_impact": "乙方将面临较长的资金占用期，增加现金流压力和回款风险。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款周期，或约定分阶段付款以平衡双方资金压力。",
+      "suggested_clause": "款项于验收完成后合理期限内支付。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务边界不清",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  保密义务\n乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "evidence": "乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定“所有信息”且“不设任何例外”，未排除已公开信息、非因乙方过错获知或依法必须披露的情形，导致保密范围过宽且缺乏合理边界。",
+      "potential_impact": "乙方需对非核心或已公开信息承担无限期保密义务，增加合规成本，且在发生法定披露或信息泄露争议时缺乏抗辩空间。",
+      "matched_rule": "OVERBROAD_CONFIDENTIALITY",
+      "suggestion": "明确保密信息的定义与范围，增加已公开信息、非因乙方过错获知及依法披露等合理例外，并设定合理的保密期限。",
+      "suggested_clause": "乙方须对履约中接触的非公开信息承担保密义务，保密期限至合同终止后合理期限届满。保密义务不适用于已公开信息、非因乙方过错获知的信息或依法必须披露的信息。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方变更权",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "evidence": "甲方发出的变更通知到达即生效，无须取得乙方同意。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方变更合同内容的权利，且变更通知到达即生效，乙方无需同意，导致合同核心条款可能被单方修改。",
+      "potential_impact": "乙方可能被迫接受对其不利的变更（如降低价格、缩短工期），增加履约成本和不确定性。",
+      "matched_rule": null,
+      "suggestion": "建议修改为双方协商一致后变更，或限定单方变更的范围和幅度。",
+      "suggested_clause": "合同变更须经双方协商一致，并以书面补充协议形式确认。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第10条  解除与交接\n甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "evidence": "甲方有权随时单方解除合同，无需说明理由或给予补救期。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第10条",
+      "reason": "条款赋予甲方随时单方解除合同的权利，且无需说明理由或给予补救期，乙方缺乏对等的解除权。",
+      "potential_impact": "甲方可能随时终止合同，导致乙方前期投入无法收回，且乙方缺乏合理的补救机会。",
+      "matched_rule": null,
+      "suggestion": "明确解除事由、通知期限及双方对等的解除权。",
+      "suggested_clause": "甲方有权在提前合理期限通知乙方后单方解除合同，乙方享有对等的解除权。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 54.6451,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 967,
+            "total_tokens": 1037,
+            "completion_tokens": 70,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 70,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 63.6525,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1135,
+            "total_tokens": 2535,
+            "completion_tokens": 1400,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1400,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 9.0037,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1172,
+            "total_tokens": 1358,
+            "completion_tokens": 186,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 186,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 12.2199,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1245,
+            "total_tokens": 1547,
+            "completion_tokens": 302,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 302,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 8.0167,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1218,
+            "total_tokens": 1622,
+            "completion_tokens": 404,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 404,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.2469,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1381,
+            "total_tokens": 1397,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 80.731
+}

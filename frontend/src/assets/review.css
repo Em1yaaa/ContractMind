@@ -748,6 +748,14 @@
   line-height: 18px;
   padding: 0 4px;
 }
+.standard-item-summary {
+  background: #f6f8fb;
+  border-color: var(--line);
+}
+.standard-item-summary h4,
+.standard-item-summary > div {
+  color: var(--muted);
+}
 .comparison-item {
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -977,23 +985,6 @@
 .chat-message.user .chat-speaker {
   justify-content: flex-end;
 }
-.chat-citations {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  margin-top: 9px;
-}
-.chat-citations button {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid #dce6f3;
-  background: #fff;
-  border-radius: 4px;
-  color: #6483b1;
-  font-size: 12px;
-  padding: 3px 6px;
-}
 .revision-diff {
   margin-top: 12px;
   font-size: 12px;
@@ -1017,6 +1008,11 @@
 }
 .revision-diff p {
   margin-top: 5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diff-suggested .el-button {
+  margin-top: 8px;
 }
 .revision-diff ul {
   padding-left: 20px;

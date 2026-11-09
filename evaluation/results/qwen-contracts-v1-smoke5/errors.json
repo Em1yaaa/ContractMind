@@ -1,0 +1,316 @@
+[
+  {
+    "contract_id": "LEA-006",
+    "status": "SUCCESS",
+    "error": null,
+    "llm_errors": [
+      "LLM_ERROR",
+      "LLM_TRUNCATED"
+    ],
+    "degraded_stages": [
+      "CLAUSE_COMPARISON",
+      "RISK_ANALYSIS",
+      "VISUAL_ANALYSIS"
+    ]
+  },
+  {
+    "contract_id": "PUR-001",
+    "status": "SUCCESS",
+    "error": null,
+    "llm_errors": [
+      "LLM_ERROR"
+    ],
+    "degraded_stages": [
+      "CLAUSE_COMPARISON",
+      "VISUAL_ANALYSIS"
+    ]
+  },
+  {
+    "contract_id": "SAL-003",
+    "status": "SUCCESS",
+    "error": null,
+    "llm_errors": [
+      "LLM_ERROR"
+    ],
+    "degraded_stages": [
+      "CLAUSE_COMPARISON",
+      "VISUAL_ANALYSIS"
+    ]
+  },
+  {
+    "contract_id": "SER-005",
+    "status": "SUCCESS",
+    "error": null,
+    "llm_errors": [
+      "LLM_ERROR",
+      "LLM_TRUNCATED"
+    ],
+    "degraded_stages": [
+      "CLAUSE_COMPARISON",
+      "RISK_ANALYSIS",
+      "VISUAL_ANALYSIS"
+    ]
+  },
+  {
+    "contract_id": "TEC-004",
+    "status": "SUCCESS",
+    "error": null,
+    "llm_errors": [
+      "LLM_ERROR"
+    ],
+    "degraded_stages": [
+      "CLAUSE_COMPARISON",
+      "VISUAL_ANALYSIS"
+    ]
+  },
+  {
+    "contract_id": "PUR-002",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "PUR-003",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "PUR-004",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "PUR-005",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "PUR-006",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "SAL-001",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "SAL-002",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "SAL-004",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "SAL-005",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "SAL-006",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "SER-001",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "SER-002",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "SER-003",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "SER-004",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "SER-006",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "TEC-001",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "TEC-002",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "TEC-003",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "TEC-005",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "TEC-006",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "LEA-001",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "LEA-002",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "LEA-003",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "LEA-004",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  },
+  {
+    "contract_id": "LEA-005",
+    "status": "NO_RESULT",
+    "error": {
+      "code": "NO_RESULT",
+      "message": "该合同尚无审核结果"
+    },
+    "llm_errors": [],
+    "degraded_stages": []
+  }
+]

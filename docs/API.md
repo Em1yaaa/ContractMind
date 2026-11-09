@@ -14,7 +14,7 @@ ADMIN 可查看所有合同并管理配置；REVIEWER 仅自己的合同。合�
 |---|---|---|
 | GET | /health | 无需登录，检查数据库 |
 | GET | /contracts | 分页、搜索、类型/状态/风险筛选 |
-| POST | /contracts/upload | multipart file；返回 201 |
+| POST | /contracts/upload | 单文件使用multipart `file`；有序多图使用重复的`files`字段；返回201 |
 | GET / DELETE | /contracts/{id} | 当前/指定 version 详情；删除关联数据及文件 |
 | POST | /contracts/{id}/review、/re-review | 创建后台任务，返回 202；同合同忙时 409 |
 | GET | /contracts/{id}/review-status | 当前 Task 阶段、进度、失败信息 |
@@ -42,6 +42,8 @@ ADMIN 可查看所有合同并管理配置；REVIEWER 仅自己的合同。合�
 | POST | /demo/contracts/{filename}/upload | 白名单 Demo 上传到当前账号 |
 
 若本表中的简写与代码参数冲突，以 OpenAPI 为准；`docs/verification/openapi.json` 提供本次运行的快照。
+
+多图上传只接受PNG/JPG/JPEG，服务端严格按multipart中重复`files`字段的出现顺序生成多页PDF，不按文件名二次排序。前端负责自然排序和人工调序。默认每张不超过30MB、最多50张且合计不超过100MB；对应配置为`MAX_UPLOAD_SIZE_MB`、`MAX_IMAGE_UPLOAD_COUNT`、`MAX_IMAGE_BATCH_SIZE_MB`。原来的单`file`调用保持兼容。
 
 ## 错误
 

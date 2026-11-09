@@ -1,0 +1,134 @@
+{
+  "contract_id": "LEA-006",
+  "review_task_id": 16,
+  "provider": "qwen",
+  "model": "qwen3.8-max",
+  "started_at": "2026-09-12T09:38:01.466775+00:00",
+  "completed_at": "2026-09-12T09:39:33.908718+00:00",
+  "duration_seconds": 92.0,
+  "degraded_stages": [
+    "CLAUSE_COMPARISON",
+    "RISK_ANALYSIS",
+    "VISUAL_ANALYSIS"
+  ],
+  "llm_errors": [
+    "LLM_ERROR",
+    "LLM_TRUNCATED"
+  ],
+  "prediction": {
+    "contract_type": "LEASE",
+    "elements": {
+      "contract_name": {
+        "raw": "实验室租赁合同",
+        "normalized": "实验室租赁合同"
+      },
+      "contract_number": {
+        "raw": "LEA-2026-006",
+        "normalized": "LEA-2026-006"
+      },
+      "party_a": {
+        "raw": "安澜资产运营有限公司",
+        "normalized": "安澜资产运营有限公司"
+      },
+      "party_b": {
+        "raw": "启禾创新有限公司",
+        "normalized": "启禾创新有限公司"
+      },
+      "signing_date": {
+        "raw": "2026/09/06",
+        "normalized": "2026-09-06"
+      },
+      "amount": {
+        "raw": "人民币陆拾万元整",
+        "normalized": "600000"
+      },
+      "currency": {
+        "raw": "人民币",
+        "normalized": "CNY"
+      },
+      "start_date": {
+        "raw": "2026/10/06",
+        "normalized": "2026-10-06"
+      },
+      "end_date": {
+        "raw": "2027/10/05",
+        "normalized": "2027-10-05"
+      },
+      "payment_method": {
+        "raw": "银行转账",
+        "normalized": "银行转账"
+      },
+      "acceptance": {
+        "raw": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "normalized": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议"
+      },
+      "intellectual_property": {
+        "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+      },
+      "confidentiality": {
+        "raw": "乙方须对履约中接触的所有信息永久保密，不设任何例外",
+        "normalized": "乙方须对履约中接触的所有信息永久保密，不设任何例外"
+      },
+      "liability": {
+        "raw": "违约方须支付相当于全部合同价款35%的固定违约金",
+        "normalized": "违约方须支付相当于全部合同价款35%的固定违约金"
+      },
+      "dispute_resolution": {
+        "raw": "向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized": "向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      "jurisdiction": {
+        "raw": "合同履行地有管辖权的人民法院",
+        "normalized": "合同履行地有管辖权的人民法院"
+      }
+    },
+    "risks": [
+      {
+        "canonical_type": "UNILATERAL_TERMINATION",
+        "level": "HIGH",
+        "evidence": "委托方可任意终止本合同，乙方不得请求结算或补偿。",
+        "clause": "第10条"
+      },
+      {
+        "canonical_type": "LONG_PAYMENT_TERM",
+        "level": "HIGH",
+        "evidence": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+        "clause": "第3条"
+      },
+      {
+        "canonical_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+        "level": "HIGH",
+        "evidence": "违约方须支付相当于全部合同价款35%的固定违约金。",
+        "clause": "第8条"
+      },
+      {
+        "canonical_type": "OVERBROAD_CONFIDENTIALITY",
+        "level": "MEDIUM",
+        "evidence": "乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+        "clause": "第6条"
+      }
+    ],
+    "missing_clauses": [
+      {
+        "code": "MISSING_LIABILITY_CAP",
+        "missing_type": "KEY_REQUIRED_MISSING"
+      }
+    ],
+    "standard_clause_expectations": {
+      "合同主体": "MATCH",
+      "违约责任": "DEVIATION",
+      "责任上限": "MISSING",
+      "争议解决": "MATCH",
+      "不可抗力": "MATCH",
+      "保密义务": "DEVIATION",
+      "合同变更": "MATCH",
+      "解除与交接": "DEVIATION",
+      "通知送达": "PARTIAL_MATCH",
+      "签署生效": "PARTIAL_MATCH"
+    }
+  },
+  "status": "SUCCESS",
+  "contract_id_numeric": 10,
+  "error": null
+}

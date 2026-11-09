@@ -1,0 +1,532 @@
+{
+  "contract_id": "SER-005",
+  "contract_type": "OUTSOURCING",
+  "elements": {
+    "contract_name": {
+      "raw": "园区管理服务外包合同",
+      "normalized": "园区管理服务外包合同",
+      "source_text": "园区管理服务外包合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "SER-2026-005",
+      "normalized": "SER-2026-005",
+      "source_text": "合同编号：SER-2026-005",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "星屿实业有限公司",
+      "normalized": "星屿实业有限公司",
+      "source_text": "甲方：星屿实业有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "衡越企业服务有限公司",
+      "normalized": "衡越企业服务有限公司",
+      "source_text": "乙方：衡越企业服务有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026-09-05",
+      "normalized": "2026-09-05",
+      "source_text": "签署日期：2026-09-05",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "480,000",
+      "normalized": "480000",
+      "source_text": "合同金额：￥480,000元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "元",
+      "normalized": "CNY",
+      "source_text": "合同金额：￥480,000元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026-10-05",
+      "normalized": "2026-10-05",
+      "source_text": "履行开始日期：2026-10-05",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027-10-04",
+      "normalized": "2027-10-04",
+      "source_text": "履行结束日期：2027-10-04",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "分期银行转账",
+      "normalized": "分期银行转账",
+      "source_text": "付款方式：分期银行转账",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改。",
+      "normalized": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改。",
+      "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改。",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认。",
+      "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认。",
+      "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认。",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外。",
+      "normalized": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外。",
+      "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外。",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "normalized": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "source_text": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款约定责任方对一切损失承担无上限责任，未设置金额上限，可能导致责任敞口过大。",
+      "potential_impact": "若发生大额索赔，责任方可能面临超出预期的赔偿金额，影响财务稳定性。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "责任方对因本合同产生的可证明的直接损失承担赔偿责任，累计赔偿总额不超过合同总价的100%（示例建议值，需结合交易背景确认），但因故意或重大过失造成的损失除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方完全免责而乙方需赔偿全部损失，双方责任分配严重不对等。",
+      "potential_impact": "乙方承担了过重的违约风险，甲方在违约时缺乏约束，可能导致合作失衡。",
+      "matched_rule": null,
+      "suggestion": "按双方过错与实际损失合理分配赔偿责任。",
+      "suggested_clause": "双方均应对因自身违约给对方造成的损失承担赔偿责任，赔偿金额以实际损失为限，且不超过合同总价的100%（示例建议值，需结合交易背景确认）。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例偏高",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "固定40%的违约金比例较高，且约定不因实际损失调整，可能未体现与可能实际损失的对应关系。",
+      "potential_impact": "轻微违约可能导致高额赔偿，增加违约方的财务负担，且缺乏灵活性。",
+      "matched_rule": null,
+      "suggestion": "违约金应与实际损失相适应，重新协商比例及调整机制。",
+      "suggested_clause": "一方发生违约的，应按合同总价的10%（示例建议值，需结合交易背景确认）支付违约金；若实际损失超过或低于该金额，双方可协商调整。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "双方赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方完全免责而乙方需赔偿全部损失，双方责任分配严重不对等。",
+      "potential_impact": "乙方承担了过重的违约风险，甲方在违约时缺乏约束，可能导致合作失衡。",
+      "matched_rule": "ASYMMETRIC_LIABILITY",
+      "suggestion": "按双方过错与实际损失合理分配赔偿责任。",
+      "suggested_clause": "双方均应对因自身违约给对方造成的损失承担赔偿责任，赔偿金额以实际损失为限，且不超过合同总价的100%（示例建议值，需结合交易背景确认）。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "固定违约金比例过高",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "固定40%的违约金比例较高，且约定不因实际损失调整，可能未体现与可能实际损失的对应关系。",
+      "potential_impact": "轻微违约可能导致高额赔偿，增加违约方的财务负担，且缺乏灵活性。",
+      "matched_rule": null,
+      "suggestion": "违约金应与实际损失相适应，重新协商比例及调整机制。",
+      "suggested_clause": "一方发生违约的，应按合同总价的10%（示例建议值，需结合交易背景确认）支付违约金；若实际损失超过或低于该金额，双方可协商调整。",
+      "confidence": 0.9,
+      "source": "LLM"
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款约定责任方对一切损失承担无上限责任，未设置金额上限，可能导致责任敞口过大。",
+      "potential_impact": "若发生大额索赔，责任方可能面临超出预期的赔偿金额，影响财务稳定性。",
+      "matched_rule": "UNLIMITED_LIABILITY",
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "责任方对因本合同产生的可证明的直接损失承担赔偿责任，累计赔偿总额不超过合同总价的100%（示例建议值，需结合交易背景确认），但因故意或重大过失造成的损失除外。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "OUTSOURCING",
+    "confidence": 1.0,
+    "reason": "合同标题明确为“园区管理服务外包合同”，且条款约定乙方依据工作说明书向甲方提供专业服务。",
+    "evidence": "园区管理服务外包合同"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "园区管理服务外包合同",
+        "normalized_value": "园区管理服务外包合同",
+        "confidence": 1.0,
+        "source_text": "园区管理服务外包合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "SER-2026-005",
+        "normalized_value": "SER-2026-005",
+        "confidence": 1.0,
+        "source_text": "合同编号：SER-2026-005"
+      },
+      {
+        "key": "party_a",
+        "value": "星屿实业有限公司",
+        "normalized_value": "星屿实业有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方：星屿实业有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "衡越企业服务有限公司",
+        "normalized_value": "衡越企业服务有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方：衡越企业服务有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026-09-05",
+        "normalized_value": "2026-09-05",
+        "confidence": 1.0,
+        "source_text": "签署日期：2026-09-05"
+      },
+      {
+        "key": "amount",
+        "value": "480,000",
+        "normalized_value": "480000",
+        "confidence": 1.0,
+        "source_text": "合同金额：￥480,000元"
+      },
+      {
+        "key": "currency",
+        "value": "元",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额：￥480,000元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026-10-05",
+        "normalized_value": "2026-10-05",
+        "confidence": 1.0,
+        "source_text": "履行开始日期：2026-10-05"
+      },
+      {
+        "key": "end_date",
+        "value": "2027-10-04",
+        "normalized_value": "2027-10-04",
+        "confidence": 1.0,
+        "source_text": "履行结束日期：2027-10-04"
+      },
+      {
+        "key": "payment_method",
+        "value": "分期银行转账",
+        "normalized_value": "分期银行转账",
+        "confidence": 1.0,
+        "source_text": "付款方式：分期银行转账"
+      },
+      {
+        "key": "acceptance",
+        "value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改。",
+        "normalized_value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改。",
+        "confidence": 1.0,
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改。"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认。",
+        "normalized_value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认。",
+        "confidence": 1.0,
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认。"
+      },
+      {
+        "key": "confidentiality",
+        "value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外。",
+        "normalized_value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外。",
+        "confidence": 1.0,
+        "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外。"
+      },
+      {
+        "key": "liability",
+        "value": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+        "normalized_value": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+        "confidence": 1.0,
+        "source_text": "责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "责任方对因本合同产生的一切损失承担无上限责任。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款约定责任方对一切损失承担无上限责任，未设置金额上限，可能导致责任敞口过大。",
+      "potential_impact": "若发生大额索赔，责任方可能面临超出预期的赔偿金额，影响财务稳定性。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "责任方对因本合同产生的可证明的直接损失承担赔偿责任，累计赔偿总额不超过合同总价的100%（示例建议值，需结合交易背景确认），但因故意或重大过失造成的损失除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "ASYMMETRIC_LIABILITY",
+      "risk_name": "赔偿责任不对等",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "甲方不承担任何违约责任，乙方应赔偿甲方全部损失。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款规定甲方完全免责而乙方需赔偿全部损失，双方责任分配严重不对等。",
+      "potential_impact": "乙方承担了过重的违约风险，甲方在违约时缺乏约束，可能导致合作失衡。",
+      "matched_rule": null,
+      "suggestion": "按双方过错与实际损失合理分配赔偿责任。",
+      "suggested_clause": "双方均应对因自身违约给对方造成的损失承担赔偿责任，赔偿金额以实际损失为限，且不超过合同总价的100%（示例建议值，需结合交易背景确认）。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例偏高",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n责任方对因本合同产生的一切损失承担无上限责任。 甲方不承担任何违约责任，乙方应赔偿甲方全部损失。 一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "evidence": "一方发生一次违约即按合同总价百分之四十支付违约金，且不因实际损失调整。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "固定40%的违约金比例较高，且约定不因实际损失调整，可能未体现与可能实际损失的对应关系。",
+      "potential_impact": "轻微违约可能导致高额赔偿，增加违约方的财务负担，且缺乏灵活性。",
+      "matched_rule": null,
+      "suggestion": "违约金应与实际损失相适应，重新协商比例及调整机制。",
+      "suggested_clause": "一方发生违约的，应按合同总价的10%（示例建议值，需结合交易背景确认）支付违约金；若实际损失超过或低于该金额，双方可协商调整。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.4235,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 995,
+            "total_tokens": 1063,
+            "completion_tokens": 68,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 68,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 11.0984,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1163,
+            "total_tokens": 2422,
+            "completion_tokens": 1259,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1259,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 4.2495,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1916,
+            "total_tokens": 1932,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 13.3182,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 2275,
+            "total_tokens": 2924,
+            "completion_tokens": 649,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 649,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.3337,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1698,
+            "total_tokens": 1714,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.4183,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1545,
+            "total_tokens": 1561,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 24.511
+}

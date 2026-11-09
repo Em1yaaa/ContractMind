@@ -21,74 +21,71 @@ ContractKind = Literal[
 class Classification(BaseModel):
     contract_type: ContractKind
     confidence: float = Field(ge=0, le=1)
-    reason: str
-    evidence: str
+    reason: str = Field(max_length=180)
+    evidence: str = Field(max_length=120)
 
 
 class ElementItem(BaseModel):
     key: str
-    label: str
     value: str | None = None
     normalized_value: str | None = None
     confidence: float = Field(default=0, ge=0, le=1)
     source_text: str = ""
-    page_number: int | None = None
-    bbox: list[float] | None = None
 
 
 class ElementResult(BaseModel):
-    elements: list[ElementItem] = Field(default_factory=list, max_length=100)
+    elements: list[ElementItem] = Field(default_factory=list, max_length=30)
 
 
 class RiskItem(BaseModel):
     risk_type: str = Field(max_length=80)
     risk_name: str = Field(max_length=120)
-    category: str = Field(max_length=60)
+    category: str = Field(default="其他", max_length=60)
     risk_level: Level
-    original_clause: str
-    evidence: str = Field(min_length=1)
+    original_clause: str = ""
+    evidence: str = Field(min_length=1, max_length=600)
     page_number: int | None = None
     bbox: list[float] | None = None
     clause_number: str = ""
-    reason: str
-    potential_impact: str
+    reason: str = Field(max_length=500)
+    potential_impact: str = Field(max_length=400)
     matched_rule: str | None = None
-    suggestion: str
-    suggested_clause: str
+    suggestion: str = Field(max_length=500)
+    suggested_clause: str = Field(max_length=1200)
     confidence: float = Field(ge=0, le=1)
     source: Literal["RULE", "LLM", "HYBRID", "VISUAL"] = "LLM"
 
 
 class RiskResult(BaseModel):
-    risks: list[RiskItem] = Field(default_factory=list, max_length=100)
+    risks: list[RiskItem] = Field(default_factory=list, max_length=30)
 
 
 class ComparisonResult(BaseModel):
     status: Literal["MATCH", "PARTIAL_MATCH", "DEVIATION", "MISSING"]
-    difference: str
-    reason: str
+    difference: str = Field(max_length=400)
+    reason: str = Field(max_length=300)
     risk_level: Level
-    suggestion: str
+    suggestion: str = Field(max_length=800)
 
 
 class ReviewSummary(BaseModel):
-    overall_assessment: str
-    top_issues: list[str]
-    priority_actions: list[str]
+    overall_assessment: str = Field(max_length=600)
+    top_issues: list[str] = Field(max_length=5)
+    priority_actions: list[str] = Field(max_length=5)
     signing_recommendation: Literal["RECOMMENDED", "RECOMMENDED_AFTER_REVISION", "NOT_RECOMMENDED"]
 
 
 class Revision(BaseModel):
-    original_clause: str
-    suggested_clause: str
-    changes: list[str]
-    reason: str
-    risk_reduction: str
+    original_clause: str = Field(min_length=1, max_length=24000)
+    suggested_clause: str = Field(min_length=1, max_length=12000)
+    changes: list[str] = Field(min_length=1, max_length=20)
+    reason: str = Field(min_length=1, max_length=2000)
+    risk_reduction: str = Field(min_length=1, max_length=1000)
 
 
 class ChatAnswer(BaseModel):
-    answer: str
-    citations: list[str] = Field(default_factory=list)
+    answer: str = Field(min_length=1, max_length=8000)
+    citations: list[str] = Field(default_factory=list, max_length=12)
     revision: Revision | None = None
 
 
@@ -169,4 +166,6 @@ class FeedbackInput(BaseModel):
 
 
 class MessageInput(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    review_version: int | None = Field(default=None, ge=1)
     content: str = Field(min_length=1, max_length=4000)

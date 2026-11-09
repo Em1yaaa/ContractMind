@@ -8,6 +8,7 @@ import { useAsyncState } from '../composables/useAsyncState'
 import { contractTypes } from '../utils/format'
 import StatePanel from '../components/StatePanel.vue'
 import ContractChat from '../components/ContractChat.vue'
+import type { CitationTarget } from '../utils/chatCitations'
 const router = useRouter(),
   { loading, error, execute } = useAsyncState(),
   contracts = ref<Contract[]>([]),
@@ -23,6 +24,13 @@ async function load() {
   })
 }
 onMounted(load)
+function locateCitation(target: CitationTarget) {
+  if (!selected.value) return
+  void router.push({
+    path: `/contracts/${selected.value}`,
+    query: { version: target.reviewVersion, clauseId: target.clauseId },
+  })
+}
 </script>
 <template>
   <div>
@@ -75,7 +83,8 @@ onMounted(load)
             v-if="selected"
             :key="selected"
             :contract-id="selected"
-            @locate="router.push(`/contracts/${selected}`)"
+            :review-version="contracts.find((c) => c.id === selected)?.review_version"
+            @locate="locateCitation"
           />
         </section>
       </div>

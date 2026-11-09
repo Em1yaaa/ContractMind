@@ -1,0 +1,29 @@
+{
+  "id": "purchase_risk",
+  "file": "purchase_risk.docx",
+  "contract_type": "PURCHASE",
+  "elements": {
+    "party_a": "澄川智造有限公司（合成主体）",
+    "party_b": "远岑技术有限公司（合成主体）",
+    "signing_date": "2026-09-01",
+    "amount": "100000",
+    "start_date": "2026-09-01",
+    "end_date": "2027-08-31"
+  },
+  "risks": [
+    "UNLIMITED_LIABILITY",
+    "EXCESSIVE_LIQUIDATED_DAMAGES",
+    "UNILATERAL_TERMINATION",
+    "LONG_PAYMENT_TERM",
+    "SUBJECTIVE_ACCEPTANCE",
+    "OVERBROAD_IP_OWNERSHIP",
+    "OVERBROAD_CONFIDENTIALITY",
+    "ASYMMETRIC_LIABILITY",
+    "UNILATERAL_MODIFICATION"
+  ],
+  "missing": [
+    "MISSING_LIABILITY_CAP",
+    "MISSING_DISPUTE_RESOLUTION",
+    "MISSING_FORCE_MAJEURE"
+  ]
+}

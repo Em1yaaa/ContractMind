@@ -1,0 +1,52 @@
+{
+  "contract_id": "CTRL-009",
+  "risks": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款周期过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第二条 具体约定 完成验收并交齐发票后，买方可在240个自然日内付款。",
+      "evidence": "完成验收并交齐发票后，买方可在240个自然日内付款。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "账期长达240个自然日，远超常规商业账期，且起算条件为验收并交齐发票，可能导致资金长期被占用。",
+      "potential_impact": "卖方资金周转压力增大，回款周期过长增加坏账风险。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款周期至合理期限，例如验收后30日内付款，或双方协商确定更合理的账期。",
+      "suggested_clause": "完成验收并交齐发票后，买方可在30个自然日内付款。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis"
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款周期过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第二条 具体约定 完成验收并交齐发票后，买方可在240个自然日内付款。",
+      "evidence": "完成验收并交齐发票后，买方可在240个自然日内付款。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "账期长达240个自然日，远超常规商业账期，且起算条件为验收并交齐发票，可能导致资金长期被占用。",
+      "potential_impact": "卖方资金周转压力增大，回款周期过长增加坏账风险。",
+      "matched_rule": "LONG_PAYMENT_TERM",
+      "suggestion": "建议缩短付款周期至合理期限，例如验收后30日内付款，或双方协商确定更合理的账期。",
+      "suggested_clause": "完成验收并交齐发票后，买方可在30个自然日内付款。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "calls": [
+    {
+      "task": "risk_analysis",
+      "error": null
+    }
+  ],
+  "duration_seconds": 98.103
+}

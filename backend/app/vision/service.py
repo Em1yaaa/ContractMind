@@ -55,11 +55,29 @@ class VisualInspectionService:
         return findings, list(dict.fromkeys(warnings))
 
     @staticmethod
-    def status() -> dict:
+    def _opencv_available() -> bool:
+        return all(hasattr(cv2, name) for name in ("imdecode", "cvtColor", "findContours"))
+
+    @classmethod
+    def status(cls) -> dict:
         config = get_settings()
+        cv_status = "READY" if cls._opencv_available() else "NOT_INSTALLED"
+        vlm_status = (
+            "READY"
+            if config.vision_provider != "none" and config.llm_supports_vision
+            else "DISABLED"
+        )
+        overall_status = "READY" if cv_status == "READY" else "NOT_INSTALLED"
+        if cv_status == "READY" and vlm_status == "READY":
+            detail = "OpenCV 候选检测与 VLM 增强复核已就绪；结果仅用于辅助检查"
+        elif cv_status == "READY":
+            detail = "OpenCV 候选检测已就绪；VLM 增强复核未启用"
+        else:
+            detail = "OpenCV 候选检测不可用；VLM 增强复核未启用"
         return {
-            "status": "DISABLED" if config.vision_provider == "none" else "READY",
+            "status": overall_status,
             "provider": config.vision_provider,
-            "cv": "READY",
-            "detail": "CV 候选检测可用；视觉模型可选，结果不鉴定真伪",
+            "cv": cv_status,
+            "vlm": vlm_status,
+            "detail": detail,
         }

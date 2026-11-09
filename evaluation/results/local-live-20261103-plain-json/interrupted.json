@@ -1,0 +1,5 @@
+{
+  "status": "INTERRUPTED",
+  "reason": "Risk batch exhausted 3200 completion tokens entirely on reasoning with zero final output. Retaining this run; conducting a separate non-thinking condition.",
+  "production_configuration_changed": false
+}

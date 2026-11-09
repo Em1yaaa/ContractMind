@@ -5,8 +5,9 @@ from sqlalchemy import select
 from app.core.config import get_settings
 from app.core.database import SessionLocal
 from app.core.security import hasher
-from app.llm.prompts import GUARD, PROMPTS, VERSION
+from app.llm.prompts import GUARD, PROMPTS, prompt_version
 from app.models import ContractType, PromptVersion, RiskRule, StandardClause, User
+from app.risk_engine.taxonomy import RISK_TYPE_ALIASES
 from app.scripts.seed_data import RULE_DATA, STANDARD_DATA, TYPES
 
 
@@ -29,7 +30,10 @@ def seed() -> dict:
             if not db.scalar(select(ContractType.id).where(ContractType.code == code)):
                 db.add(ContractType(code=code, name=name))
         for code, name, category, level, keywords, pattern, suggestion in RULE_DATA:
-            if not db.scalar(select(RiskRule.id).where(RiskRule.code == code)):
+            compatible_codes = [
+                legacy for legacy, canonical in RISK_TYPE_ALIASES.items() if canonical == code
+            ] + [code]
+            if not db.scalar(select(RiskRule.id).where(RiskRule.code.in_(compatible_codes))):
                 db.add(
                     RiskRule(
                         code=code,
@@ -62,14 +66,14 @@ def seed() -> dict:
         for name, content in PROMPTS.items():
             if not db.scalar(
                 select(PromptVersion.id).where(
-                    PromptVersion.prompt_name == name, PromptVersion.prompt_version == VERSION
+                    PromptVersion.prompt_name == name, PromptVersion.prompt_version == prompt_version(name)
                 )
             ):
                 full = GUARD + "\n" + content
                 db.add(
                     PromptVersion(
                         prompt_name=name,
-                        prompt_version=VERSION,
+                        prompt_version=prompt_version(name),
                         content=full,
                         content_hash=hashlib.sha256(full.encode()).hexdigest(),
                     )

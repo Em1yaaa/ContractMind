@@ -1,0 +1,629 @@
+{
+  "contract_id": "LEA-006",
+  "contract_type": "LEASE",
+  "elements": {
+    "contract_name": {
+      "raw": "实验室租赁合同",
+      "normalized": "实验室租赁合同",
+      "source_text": "实验室租赁合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "LEA-2026-006",
+      "normalized": "LEA-2026-006",
+      "source_text": "合同编号 | LEA-2026-006",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "安澜资产运营有限公司",
+      "normalized": "安澜资产运营有限公司",
+      "source_text": "甲方 | 安澜资产运营有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "启禾创新有限公司",
+      "normalized": "启禾创新有限公司",
+      "source_text": "乙方 | 启禾创新有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026/09/06",
+      "normalized": "2026-09-06",
+      "source_text": "签署日期 | 2026/09/06",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "人民币陆拾万元整",
+      "normalized": "600000",
+      "source_text": "合同金额 | 人民币陆拾万元整",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "人民币",
+      "normalized": "CNY",
+      "source_text": "人民币陆拾万元整",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026/10/06",
+      "normalized": "2026-10-06",
+      "source_text": "履行开始日期 | 2026/10/06",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027/10/05",
+      "normalized": "2027-10-05",
+      "source_text": "履行结束日期 | 2027/10/05",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "银行转账",
+      "normalized": "银行转账",
+      "source_text": "付款方式 | 银行转账",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+      "normalized": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+      "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "乙方须对履约中接触的所有信息永久保密，不设任何例外",
+      "normalized": "乙方须对履约中接触的所有信息永久保密，不设任何例外",
+      "source_text": "乙方须对履约中接触的所有信息永久保密，不设任何例外",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "违约方须支付相当于全部合同价款35%的固定违约金",
+      "normalized": "违约方须支付相当于全部合同价款35%的固定违约金",
+      "source_text": "违约方须支付相当于全部合同价款35%的固定违约金",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "因本合同发生争议，双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "因本合同发生争议，双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "source_text": "因本合同发生争议，双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地有管辖权的人民法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "contact": {
+      "raw": "陈明",
+      "normalized": "陈明",
+      "source_text": "甲方授权代表 | 陈明",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款周期过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "evidence": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "合同约定在验收通过且收到发票后180个自然日内付款，账期较长，且起算条件包含验收和开票两个环节。",
+      "potential_impact": "较长的账期可能导致资金占用成本增加，且若验收或开票环节存在延迟，实际回款时间可能进一步延长。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款周期至双方协商的合理期限，或明确验收和开票的具体时限以加快回款。",
+      "suggested_clause": "甲方在验收通过且收到发票后30个自然日内支付全部价款。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务边界不清",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  保密义务\n乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "evidence": "乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款将保密范围扩大至“所有信息”（可能包含公开信息），且期限为“永久”，同时排除了依法披露等合理例外，导致乙方义务过重且缺乏灵活性。",
+      "potential_impact": "乙方在后续业务中披露已公开信息或依据法律要求披露信息时可能构成违约，增加合规成本和争议风险。",
+      "matched_rule": null,
+      "suggestion": "建议将保密范围限定为“非公开信息”，将期限调整为合理年限（如合同终止后3-5年），并增加“已公开信息”及“依法披露”的例外条款。",
+      "suggested_clause": "乙方须对履约中接触的非公开信息保密，保密期限至合同终止后3年（示例建议值，需结合交易背景确认）。已公开信息、非因乙方过错而公开的信息以及依据法律法规或监管要求必须披露的信息除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例偏高",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第8条  违约责任\n违约方须支付相当于全部合同价款35%的固定违约金。",
+      "evidence": "违约方须支付相当于全部合同价款35%的固定违约金。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第8条",
+      "reason": "企业规则提示需检查固定违约金比例，35%的固定比例较高，且未体现与可能实际损失的对应关系。",
+      "potential_impact": "在发生轻微违约时，违约方可能面临过重的经济负担，导致争议或影响合同履行。",
+      "matched_rule": null,
+      "suggestion": "建议将违约金比例调整为与实际损失相适应的合理比例，或约定当实际损失超过固定违约金时的补足机制。",
+      "suggested_clause": "违约方须支付相当于全部合同价款合理比例（示例建议值，需结合交易背景确认）的违约金；若实际损失超过该违约金，违约方应补足差额。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第10条  解除与交接\n委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "evidence": "委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第10条",
+      "reason": "委托方拥有任意终止权，且明确排除了乙方的结算或补偿请求权，属于单方解除且拒绝结算补偿。",
+      "potential_impact": "乙方在投入成本后可能因委托方任意终止而面临无法收回成本或获得合理补偿的风险。",
+      "matched_rule": null,
+      "suggestion": "建议明确委托方任意终止的条件，并约定终止后对乙方已履行部分及合理预期利益的结算与补偿机制。",
+      "suggested_clause": "委托方可提前合理期限通知终止本合同，但应就乙方已实际履行的部分及合理预期利益向乙方进行结算和补偿。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权缺少合理边界",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第10条  解除与交接\n委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "evidence": "委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第10条",
+      "reason": "委托方拥有任意终止权，且明确排除了乙方的结算或补偿请求权，属于单方解除且拒绝结算补偿。",
+      "potential_impact": "乙方在投入成本后可能因委托方任意终止而面临无法收回成本或获得合理补偿的风险。",
+      "matched_rule": "UNILATERAL_TERMINATION",
+      "suggestion": "建议明确委托方任意终止的条件，并约定终止后对乙方已履行部分及合理预期利益的结算与补偿机制。",
+      "suggested_clause": "委托方可提前合理期限通知终止本合同，但应就乙方已实际履行的部分及合理预期利益向乙方进行结算和补偿。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密范围、期限与例外边界过宽",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  保密义务\n乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "evidence": "乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款将保密范围扩大至“所有信息”（可能包含公开信息），且期限为“永久”，同时排除了依法披露等合理例外，导致乙方义务过重且缺乏灵活性。",
+      "potential_impact": "乙方在后续业务中披露已公开信息或依据法律要求披露信息时可能构成违约，增加合规成本和争议风险。",
+      "matched_rule": "OVERBROAD_CONFIDENTIALITY",
+      "suggestion": "建议将保密范围限定为“非公开信息”，将期限调整为合理年限（如合同终止后3-5年），并增加“已公开信息”及“依法披露”的例外条款。",
+      "suggested_clause": "乙方须对履约中接触的非公开信息保密，保密期限至合同终止后3年（示例建议值，需结合交易背景确认）。已公开信息、非因乙方过错而公开的信息以及依据法律法规或监管要求必须披露的信息除外。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "固定违约金比例过高",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第8条  违约责任\n违约方须支付相当于全部合同价款35%的固定违约金。",
+      "evidence": "违约方须支付相当于全部合同价款35%的固定违约金。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第8条",
+      "reason": "企业规则提示需检查固定违约金比例，35%的固定比例较高，且未体现与可能实际损失的对应关系。",
+      "potential_impact": "在发生轻微违约时，违约方可能面临过重的经济负担，导致争议或影响合同履行。",
+      "matched_rule": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "suggestion": "建议将违约金比例调整为与实际损失相适应的合理比例，或约定当实际损失超过固定违约金时的补足机制。",
+      "suggested_clause": "违约方须支付相当于全部合同价款合理比例（示例建议值，需结合交易背景确认）的违约金；若实际损失超过该违约金，违约方应补足差额。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款周期过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "evidence": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "合同约定在验收通过且收到发票后180个自然日内付款，账期较长，且起算条件包含验收和开票两个环节。",
+      "potential_impact": "较长的账期可能导致资金占用成本增加，且若验收或开票环节存在延迟，实际回款时间可能进一步延长。",
+      "matched_rule": "LONG_PAYMENT_TERM",
+      "suggestion": "建议缩短付款周期至双方协商的合理期限，或明确验收和开票的具体时限以加快回款。",
+      "suggested_clause": "甲方在验收通过且收到发票后30个自然日内支付全部价款。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "LEASE",
+    "confidence": 0.95,
+    "reason": "合同标题明确为“实验室租赁合同”，且条款涉及场地交付、起租日及租赁标的，符合租赁合同特征。",
+    "evidence": "实验室租赁合同"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "实验室租赁合同",
+        "normalized_value": "实验室租赁合同",
+        "confidence": 1.0,
+        "source_text": "实验室租赁合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "LEA-2026-006",
+        "normalized_value": "LEA-2026-006",
+        "confidence": 1.0,
+        "source_text": "合同编号 | LEA-2026-006"
+      },
+      {
+        "key": "party_a",
+        "value": "安澜资产运营有限公司",
+        "normalized_value": "安澜资产运营有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方 | 安澜资产运营有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "启禾创新有限公司",
+        "normalized_value": "启禾创新有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方 | 启禾创新有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026/09/06",
+        "normalized_value": "2026-09-06",
+        "confidence": 1.0,
+        "source_text": "签署日期 | 2026/09/06"
+      },
+      {
+        "key": "amount",
+        "value": "人民币陆拾万元整",
+        "normalized_value": "600000",
+        "confidence": 1.0,
+        "source_text": "合同金额 | 人民币陆拾万元整"
+      },
+      {
+        "key": "currency",
+        "value": "人民币",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "人民币陆拾万元整"
+      },
+      {
+        "key": "start_date",
+        "value": "2026/10/06",
+        "normalized_value": "2026-10-06",
+        "confidence": 1.0,
+        "source_text": "履行开始日期 | 2026/10/06"
+      },
+      {
+        "key": "end_date",
+        "value": "2027/10/05",
+        "normalized_value": "2027-10-05",
+        "confidence": 1.0,
+        "source_text": "履行结束日期 | 2027/10/05"
+      },
+      {
+        "key": "payment_method",
+        "value": "银行转账",
+        "normalized_value": "银行转账",
+        "confidence": 1.0,
+        "source_text": "付款方式 | 银行转账"
+      },
+      {
+        "key": "acceptance",
+        "value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+        "normalized_value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+        "confidence": 1.0,
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized_value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "confidence": 1.0,
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+      },
+      {
+        "key": "confidentiality",
+        "value": "乙方须对履约中接触的所有信息永久保密，不设任何例外",
+        "normalized_value": "乙方须对履约中接触的所有信息永久保密，不设任何例外",
+        "confidence": 1.0,
+        "source_text": "乙方须对履约中接触的所有信息永久保密，不设任何例外"
+      },
+      {
+        "key": "liability",
+        "value": "违约方须支付相当于全部合同价款35%的固定违约金",
+        "normalized_value": "违约方须支付相当于全部合同价款35%的固定违约金",
+        "confidence": 1.0,
+        "source_text": "违约方须支付相当于全部合同价款35%的固定违约金"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "因本合同发生争议，双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "因本合同发生争议，双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0,
+        "source_text": "因本合同发生争议，双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地有管辖权的人民法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "contact",
+        "value": "陈明",
+        "normalized_value": "陈明",
+        "confidence": 1.0,
+        "source_text": "甲方授权代表 | 陈明"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "LONG_PAYMENT_TERM",
+      "risk_name": "付款周期过长",
+      "category": "付款",
+      "risk_level": "MEDIUM",
+      "original_clause": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "evidence": "第3条  价款与支付\n甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第3条",
+      "reason": "合同约定在验收通过且收到发票后180个自然日内付款，账期较长，且起算条件包含验收和开票两个环节。",
+      "potential_impact": "较长的账期可能导致资金占用成本增加，且若验收或开票环节存在延迟，实际回款时间可能进一步延长。",
+      "matched_rule": null,
+      "suggestion": "建议缩短付款周期至双方协商的合理期限，或明确验收和开票的具体时限以加快回款。",
+      "suggested_clause": "甲方在验收通过且收到发票后30个自然日内支付全部价款。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务边界不清",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  保密义务\n乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "evidence": "乙方须对履约中接触的所有信息永久保密，不设任何例外。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款将保密范围扩大至“所有信息”（可能包含公开信息），且期限为“永久”，同时排除了依法披露等合理例外，导致乙方义务过重且缺乏灵活性。",
+      "potential_impact": "乙方在后续业务中披露已公开信息或依据法律要求披露信息时可能构成违约，增加合规成本和争议风险。",
+      "matched_rule": null,
+      "suggestion": "建议将保密范围限定为“非公开信息”，将期限调整为合理年限（如合同终止后3-5年），并增加“已公开信息”及“依法披露”的例外条款。",
+      "suggested_clause": "乙方须对履约中接触的非公开信息保密，保密期限至合同终止后3年（示例建议值，需结合交易背景确认）。已公开信息、非因乙方过错而公开的信息以及依据法律法规或监管要求必须披露的信息除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+      "risk_name": "违约金比例偏高",
+      "category": "违约",
+      "risk_level": "HIGH",
+      "original_clause": "第8条  违约责任\n违约方须支付相当于全部合同价款35%的固定违约金。",
+      "evidence": "违约方须支付相当于全部合同价款35%的固定违约金。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第8条",
+      "reason": "企业规则提示需检查固定违约金比例，35%的固定比例较高，且未体现与可能实际损失的对应关系。",
+      "potential_impact": "在发生轻微违约时，违约方可能面临过重的经济负担，导致争议或影响合同履行。",
+      "matched_rule": null,
+      "suggestion": "建议将违约金比例调整为与实际损失相适应的合理比例，或约定当实际损失超过固定违约金时的补足机制。",
+      "suggested_clause": "违约方须支付相当于全部合同价款合理比例（示例建议值，需结合交易背景确认）的违约金；若实际损失超过该违约金，违约方应补足差额。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第10条  解除与交接\n委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "evidence": "委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第10条",
+      "reason": "委托方拥有任意终止权，且明确排除了乙方的结算或补偿请求权，属于单方解除且拒绝结算补偿。",
+      "potential_impact": "乙方在投入成本后可能因委托方任意终止而面临无法收回成本或获得合理补偿的风险。",
+      "matched_rule": null,
+      "suggestion": "建议明确委托方任意终止的条件，并约定终止后对乙方已履行部分及合理预期利益的结算与补偿机制。",
+      "suggested_clause": "委托方可提前合理期限通知终止本合同，但应就乙方已实际履行的部分及合理预期利益向乙方进行结算和补偿。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.9598,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 980,
+            "total_tokens": 1046,
+            "completion_tokens": 66,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 66,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 11.1172,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1148,
+            "total_tokens": 2499,
+            "completion_tokens": 1351,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1351,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 5.7989,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1715,
+            "total_tokens": 1949,
+            "completion_tokens": 234,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 234,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 8.52,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1801,
+            "total_tokens": 2108,
+            "completion_tokens": 307,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 307,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 8.5959,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 2115,
+            "total_tokens": 2584,
+            "completion_tokens": 469,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 469,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.1021,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 2016,
+            "total_tokens": 2032,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 25.586
+}

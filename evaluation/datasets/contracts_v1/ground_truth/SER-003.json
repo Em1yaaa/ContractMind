@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "contract_id": "SER-003",
+  "document": "SER-003.docx",
+  "contract_type": "SERVICE",
+  "risk_tier": "MEDIUM",
+  "elements": {
+    "contract_name": {
+      "raw": "设备维护服务外包合同",
+      "normalized": "设备维护服务外包合同"
+    },
+    "contract_number": {
+      "raw": "SER-2026-003",
+      "normalized": "SER-2026-003"
+    },
+    "party_a": {
+      "raw": "星屿实业有限公司",
+      "normalized": "星屿实业有限公司"
+    },
+    "party_b": {
+      "raw": "衡越企业服务有限公司",
+      "normalized": "衡越企业服务有限公司"
+    },
+    "amount": {
+      "raw": "CNY 180000元",
+      "normalized": 180000,
+      "currency": "CNY"
+    },
+    "signing_date": {
+      "raw": "2026/09/03",
+      "normalized": "2026-09-03"
+    },
+    "start_date": {
+      "raw": "2026/10/03",
+      "normalized": "2026-10-03"
+    },
+    "end_date": {
+      "raw": "2027/10/02",
+      "normalized": "2027-10-02"
+    },
+    "payment_method": {
+      "raw": "银行转账",
+      "normalized": "银行转账"
+    },
+    "payment_cycle": {
+      "raw": "甲方在验收通过且收到发票后180个自然日内支付全部价款。"
+    }
+  },
+  "risks": [
+    {
+      "canonical_type": "LONG_PAYMENT_TERM",
+      "level": "MEDIUM",
+      "evidence": "甲方在验收通过且收到发票后180个自然日内支付全部价款。",
+      "clause": "第3条"
+    },
+    {
+      "canonical_type": "SUBJECTIVE_ACCEPTANCE",
+      "level": "MEDIUM",
+      "evidence": "甲方可自行决定交付成果是否达到验收要求，乙方不得提出异议。",
+      "clause": "第4条"
+    }
+  ],
+  "missing_clauses": [],
+  "standard_clause_expectations": {
+    "合同主体": "PARTIAL_MATCH",
+    "违约责任": "MATCH",
+    "责任上限": "MATCH",
+    "争议解决": "MATCH",
+    "不可抗力": "MATCH",
+    "保密义务": "MATCH",
+    "合同变更": "MATCH",
+    "解除与交接": "MATCH",
+    "通知送达": "MATCH",
+    "签署生效": "MATCH",
+    "知识产权": "MATCH",
+    "数据安全": "MATCH"
+  },
+  "annotation_note": "人工可控合成标注；上线前须由独立法务复核。"
+}

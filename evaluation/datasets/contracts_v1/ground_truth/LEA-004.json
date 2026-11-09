@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "contract_id": "LEA-004",
+  "document": "LEA-004.docx",
+  "contract_type": "LEASE",
+  "risk_tier": "MEDIUM",
+  "elements": {
+    "contract_name": {
+      "raw": "商铺租赁协议",
+      "normalized": "商铺租赁协议"
+    },
+    "contract_number": {
+      "raw": "LEA-2026-004",
+      "normalized": "LEA-2026-004"
+    },
+    "party_a": {
+      "raw": "安澜资产运营有限公司",
+      "normalized": "安澜资产运营有限公司"
+    },
+    "party_b": {
+      "raw": "启禾创新有限公司",
+      "normalized": "启禾创新有限公司"
+    },
+    "amount": {
+      "raw": "人民币25万元",
+      "normalized": 250000,
+      "currency": "CNY"
+    },
+    "signing_date": {
+      "raw": "2026年09月04日",
+      "normalized": "2026-09-04"
+    },
+    "start_date": {
+      "raw": "2026年10月04日",
+      "normalized": "2026-10-04"
+    },
+    "end_date": {
+      "raw": "2027年10月03日",
+      "normalized": "2027-10-03"
+    },
+    "payment_method": {
+      "raw": "对公账户电汇",
+      "normalized": "对公账户电汇"
+    },
+    "payment_cycle": {
+      "raw": "付款方在验收合格并收到合法有效发票后20日内，以对公账户电汇方式支付相应款项。"
+    }
+  },
+  "risks": [
+    {
+      "canonical_type": "UNILATERAL_TERMINATION",
+      "level": "HIGH",
+      "evidence": "委托方可任意终止本合同，乙方不得请求结算或补偿。",
+      "clause": "第10条"
+    },
+    {
+      "canonical_type": "UNILATERAL_MODIFICATION",
+      "level": "HIGH",
+      "evidence": "提供方可自行调整管理要求及费用标准，另一方必须接受。",
+      "clause": "第11条"
+    }
+  ],
+  "missing_clauses": [
+    {
+      "code": "MISSING_FORCE_MAJEURE",
+      "missing_type": "KEY_REQUIRED_MISSING"
+    }
+  ],
+  "standard_clause_expectations": {
+    "合同主体": "MATCH",
+    "违约责任": "MATCH",
+    "责任上限": "MATCH",
+    "争议解决": "MATCH",
+    "不可抗力": "MISSING",
+    "保密义务": "MATCH",
+    "合同变更": "DEVIATION",
+    "解除与交接": "DEVIATION",
+    "通知送达": "MATCH",
+    "签署生效": "MATCH"
+  },
+  "annotation_note": "人工可控合成标注；上线前须由独立法务复核。"
+}

@@ -1,7 +1,11 @@
-param([int]$FrontendPort = 0)
+param(
+    [int]$FrontendPort = 0,
+    [int]$BackendPort = 0
+)
 . (Join-Path $PSScriptRoot 'common.ps1')
 $appConfig = Get-AppConfig
 if ($FrontendPort -eq 0) { $FrontendPort = $appConfig.frontend_port }
+if ($BackendPort -eq 0) { $BackendPort = $appConfig.port }
 $logDir = Join-Path $ProjectRoot 'logs'
 $stateDir = Join-Path $ProjectRoot 'storage/temp'
 New-Item -ItemType Directory -Force -Path $logDir, $stateDir | Out-Null
@@ -39,6 +43,6 @@ function Start-AppService([string]$Name, [string]$Script, [int]$Port, [string]$U
     Write-Host "$Name ready: $Url"
 }
 
-Start-AppService 'backend' 'start_backend.ps1' $appConfig.port "http://127.0.0.1:$($appConfig.port)/api/v1/health"
-Start-AppService 'frontend' 'start_frontend.ps1' $FrontendPort "http://127.0.0.1:$FrontendPort" "-Port $FrontendPort"
-Write-Host "Frontend: http://127.0.0.1:$FrontendPort  Swagger: http://127.0.0.1:$($appConfig.port)/docs"
+Start-AppService 'backend' 'start_backend.ps1' $BackendPort "http://127.0.0.1:$BackendPort/api/v1/health" "-Port $BackendPort"
+Start-AppService 'frontend' 'start_frontend.ps1' $FrontendPort "http://127.0.0.1:$FrontendPort" "-Port $FrontendPort -BackendPort $BackendPort"
+Write-Host "Frontend: http://127.0.0.1:$FrontendPort  Swagger: http://127.0.0.1:$BackendPort/docs"

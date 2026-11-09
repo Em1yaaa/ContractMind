@@ -1,0 +1,24 @@
+{
+  "change": "AI chat original-text citation clarity",
+  "pytest_passed": 185,
+  "playwright_passed": 25,
+  "playwright_failed": 0,
+  "type_check": "passed",
+  "build": "passed",
+  "real_model_calls": 0,
+  "new_qcc_calls": 0,
+  "coverage": [
+    "descriptive labels and page numbers",
+    "exact historical-version navigation",
+    "embedded data reuse",
+    "recoverable source errors",
+    "unknown and duplicate identifiers",
+    "keyboard and responsive layout",
+    "missing or mismatched versions"
+  ],
+  "screenshots": [
+    "ui-chat-citations-preview.png",
+    "ui-chat-citation-location.png",
+    "ui-chat-citations-narrow.png"
+  ]
+}

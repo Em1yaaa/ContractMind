@@ -1,0 +1,52 @@
+{
+  "contract_id": "CTRL-014",
+  "risks": [
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "背景知识产权无偿转让",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 供应商在承接本项目前已经拥有的工具和技术专利，也须无偿转至买方名下。",
+      "evidence": "供应商在承接本项目前已经拥有的工具和技术专利，也须无偿转至买方名下。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "条款要求将乙方在承接本项目前已经拥有的工具和技术专利无偿转让给买方，转让范围超出了本次履约产生的新增成果，涵盖了乙方的背景知识产权。",
+      "potential_impact": "乙方可能丧失对其既有核心技术和通用工具的所有权，影响其后续业务开展，且因无偿转让导致乙方利益受损。",
+      "matched_rule": null,
+      "suggestion": "建议明确转让范围仅限于为履行本合同而专门开发的新增成果，乙方在承接本项目前已拥有的背景知识产权（包括工具和技术专利）仍归乙方所有，买方仅获得在本项目范围内的使用权。",
+      "suggested_clause": "双方同意，乙方在承接本项目前已经拥有的工具和技术专利（背景知识产权）仍归乙方所有，买方仅获得在本项目范围内的非独占、不可转让的使用权。乙方为履行本合同而专门开发的新增成果归买方所有。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis"
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "背景知识产权无偿转让",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 供应商在承接本项目前已经拥有的工具和技术专利，也须无偿转至买方名下。",
+      "evidence": "供应商在承接本项目前已经拥有的工具和技术专利，也须无偿转至买方名下。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "条款要求将乙方在承接本项目前已经拥有的工具和技术专利无偿转让给买方，转让范围超出了本次履约产生的新增成果，涵盖了乙方的背景知识产权。",
+      "potential_impact": "乙方可能丧失对其既有核心技术和通用工具的所有权，影响其后续业务开展，且因无偿转让导致乙方利益受损。",
+      "matched_rule": null,
+      "suggestion": "建议明确转让范围仅限于为履行本合同而专门开发的新增成果，乙方在承接本项目前已拥有的背景知识产权（包括工具和技术专利）仍归乙方所有，买方仅获得在本项目范围内的使用权。",
+      "suggested_clause": "双方同意，乙方在承接本项目前已经拥有的工具和技术专利（背景知识产权）仍归乙方所有，买方仅获得在本项目范围内的非独占、不可转让的使用权。乙方为履行本合同而专门开发的新增成果归买方所有。",
+      "confidence": 0.95,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [],
+  "calls": [
+    {
+      "task": "risk_analysis",
+      "error": null
+    }
+  ],
+  "duration_seconds": 6.434
+}

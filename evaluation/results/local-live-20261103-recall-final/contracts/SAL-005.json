@@ -1,0 +1,610 @@
+{
+  "contract_id": "SAL-005",
+  "contract_type": "SALES",
+  "elements": {
+    "contract_name": {
+      "raw": "仪器销售合同",
+      "normalized": "仪器销售合同",
+      "source_text": "仪器销售合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "SAL-2026-005",
+      "normalized": "SAL-2026-005",
+      "source_text": "合同编号：SAL-2026-005",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "青岚科技股份有限公司",
+      "normalized": "青岚科技股份有限公司",
+      "source_text": "甲方：青岚科技股份有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "浦岳商贸有限公司",
+      "normalized": "浦岳商贸有限公司",
+      "source_text": "乙方：浦岳商贸有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026-09-05",
+      "normalized": "2026-09-05",
+      "source_text": "签署日期：2026-09-05",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "480,000",
+      "normalized": "480000",
+      "source_text": "合同金额：￥480,000元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "元",
+      "normalized": "CNY",
+      "source_text": "合同金额：￥480,000元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026-10-05",
+      "normalized": "2026-10-05",
+      "source_text": "履行开始日期：2026-10-05",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027-10-04",
+      "normalized": "2027-10-04",
+      "source_text": "履行结束日期：2027-10-04",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "分期银行转账",
+      "normalized": "分期银行转账",
+      "source_text": "付款方式：分期银行转账",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "normalized": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "normalized": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "服务方承担全部损害赔偿，责任金额不受任何限制",
+      "normalized": "服务方承担全部损害赔偿，责任金额不受任何限制",
+      "source_text": "服务方承担全部损害赔偿，责任金额不受任何限制",
+      "confidence": 1.0
+    },
+    "contact": {
+      "raw": "陈明",
+      "normalized": "陈明",
+      "source_text": "甲方授权代表：陈明",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n服务方承担全部损害赔偿，责任金额不受任何限制。",
+      "evidence": "服务方承担全部损害赔偿，责任金额不受任何限制。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款明确约定责任金额不受任何限制，属于无上限责任，未设置合理的赔偿上限。",
+      "potential_impact": "服务方在发生重大违约时可能面临超出预期的巨额赔偿，增加财务风险。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "服务方承担全部损害赔偿，但责任金额以合同总金额的100%为限（示例建议值，需结合交易背景确认），且不包括间接损失、预期利润损失及惩罚性赔偿。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方修改权",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "evidence": "甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方修改合同内容的权利，且明确排除乙方的异议权，属于典型的单方修改风险。",
+      "potential_impact": "甲方可能在不通知或未经乙方同意的情况下变更合同核心条款（如价格、交付标准），导致乙方履约成本增加或权益受损。",
+      "matched_rule": null,
+      "suggestion": "建议修改为合同变更须经双方书面协商一致，或明确限定单方修改的范围及通知期限。",
+      "suggested_clause": "本合同的任何变更或修改，须经双方协商一致并签署书面补充协议方可生效。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第11条  解除与交接\n提供方可依自身需要单方解除，另一方应立即停止使用并退出。",
+      "evidence": "提供方可依自身需要单方解除，另一方应立即停止使用并退出。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第11条",
+      "reason": "条款规定提供方可依自身需要单方解除合同，未约定具体的解除事由（如根本违约），也未提及对另一方已履行部分的结算或补偿，属于任意解除风险。",
+      "potential_impact": "提供方可随时终止合作，另一方可能面临已投入成本无法收回或业务中断的风险，且缺乏明确的退出结算机制。",
+      "matched_rule": null,
+      "suggestion": "建议明确单方解除的具体事由（如严重违约），并约定解除后的结算、补偿及交接流程。",
+      "suggested_clause": "提供方可在提前30日书面通知后单方解除本合同，但应结清截至解除日已产生的费用，并对另一方因提前终止造成的直接损失给予合理补偿。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "RIGHTS_OBLIGATIONS_IMBALANCE",
+      "risk_name": "单方变更权导致权利义务失衡",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "evidence": "甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方修改权且排除乙方异议权，缺乏变更合理性、通知期限或协商机制等保护约定。",
+      "potential_impact": "甲方可能通过单方修改实质性改变价格、交付或责任条款，导致乙方履约成本增加或权益受损。",
+      "matched_rule": null,
+      "suggestion": "建议将单方修改权改为双方协商一致，或限定修改范围并规定书面通知及异议期。",
+      "suggested_clause": "合同变更须经双方协商一致并签署书面补充协议；若甲方需单方调整非实质性条款，应提前15日书面通知乙方，乙方有权在5个工作日内提出异议，双方应友好协商解决。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_recheck",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权缺少合理边界",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第11条  解除与交接\n提供方可依自身需要单方解除，另一方应立即停止使用并退出。",
+      "evidence": "提供方可依自身需要单方解除，另一方应立即停止使用并退出。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第11条",
+      "reason": "条款规定提供方可依自身需要单方解除合同，未约定具体的解除事由（如根本违约），也未提及对另一方已履行部分的结算或补偿，属于任意解除风险。",
+      "potential_impact": "提供方可随时终止合作，另一方可能面临已投入成本无法收回或业务中断的风险，且缺乏明确的退出结算机制。",
+      "matched_rule": "UNILATERAL_TERMINATION",
+      "suggestion": "建议明确单方解除的具体事由（如严重违约），并约定解除后的结算、补偿及交接流程。",
+      "suggested_clause": "提供方可在提前30日书面通知后单方解除本合同，但应结清截至解除日已产生的费用，并对另一方因提前终止造成的直接损失给予合理补偿。",
+      "confidence": 0.93,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n服务方承担全部损害赔偿，责任金额不受任何限制。",
+      "evidence": "服务方承担全部损害赔偿，责任金额不受任何限制。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款明确约定责任金额不受任何限制，属于无上限责任，未设置合理的赔偿上限。",
+      "potential_impact": "服务方在发生重大违约时可能面临超出预期的巨额赔偿，增加财务风险。",
+      "matched_rule": "UNLIMITED_LIABILITY",
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "服务方承担全部损害赔偿，但责任金额以合同总金额的100%为限（示例建议值，需结合交易背景确认），且不包括间接损失、预期利润损失及惩罚性赔偿。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方修改权且相对方无异议权",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "evidence": "甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方修改合同内容的权利，且明确排除乙方的异议权，属于典型的单方修改风险。",
+      "potential_impact": "甲方可能在不通知或未经乙方同意的情况下变更合同核心条款（如价格、交付标准），导致乙方履约成本增加或权益受损。",
+      "matched_rule": "UNILATERAL_MODIFICATION",
+      "suggestion": "建议修改为合同变更须经双方书面协商一致，或明确限定单方修改的范围及通知期限。",
+      "suggested_clause": "本合同的任何变更或修改，须经双方协商一致并签署书面补充协议方可生效。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "SALES",
+    "confidence": 0.98,
+    "reason": "合同标题明确为“仪器销售合同”，且第一条规定甲方向乙方销售产品，符合销售合同特征。",
+    "evidence": "仪器销售合同"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "仪器销售合同",
+        "normalized_value": "仪器销售合同",
+        "confidence": 1.0,
+        "source_text": "仪器销售合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "SAL-2026-005",
+        "normalized_value": "SAL-2026-005",
+        "confidence": 1.0,
+        "source_text": "合同编号：SAL-2026-005"
+      },
+      {
+        "key": "party_a",
+        "value": "青岚科技股份有限公司",
+        "normalized_value": "青岚科技股份有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方：青岚科技股份有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "浦岳商贸有限公司",
+        "normalized_value": "浦岳商贸有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方：浦岳商贸有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026-09-05",
+        "normalized_value": "2026-09-05",
+        "confidence": 1.0,
+        "source_text": "签署日期：2026-09-05"
+      },
+      {
+        "key": "amount",
+        "value": "480,000",
+        "normalized_value": "480000",
+        "confidence": 1.0,
+        "source_text": "合同金额：￥480,000元"
+      },
+      {
+        "key": "currency",
+        "value": "元",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额：￥480,000元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026-10-05",
+        "normalized_value": "2026-10-05",
+        "confidence": 1.0,
+        "source_text": "履行开始日期：2026-10-05"
+      },
+      {
+        "key": "end_date",
+        "value": "2027-10-04",
+        "normalized_value": "2027-10-04",
+        "confidence": 1.0,
+        "source_text": "履行结束日期：2027-10-04"
+      },
+      {
+        "key": "payment_method",
+        "value": "分期银行转账",
+        "normalized_value": "分期银行转账",
+        "confidence": 1.0,
+        "source_text": "付款方式：分期银行转账"
+      },
+      {
+        "key": "acceptance",
+        "value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "normalized_value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "confidence": 1.0,
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized_value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "confidence": 1.0,
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+      },
+      {
+        "key": "confidentiality",
+        "value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "normalized_value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "confidence": 1.0,
+        "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外"
+      },
+      {
+        "key": "liability",
+        "value": "服务方承担全部损害赔偿，责任金额不受任何限制",
+        "normalized_value": "服务方承担全部损害赔偿，责任金额不受任何限制",
+        "confidence": 1.0,
+        "source_text": "服务方承担全部损害赔偿，责任金额不受任何限制"
+      },
+      {
+        "key": "contact",
+        "value": "陈明",
+        "normalized_value": "陈明",
+        "confidence": 1.0,
+        "source_text": "甲方授权代表：陈明"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第6条  违约责任\n服务方承担全部损害赔偿，责任金额不受任何限制。",
+      "evidence": "服务方承担全部损害赔偿，责任金额不受任何限制。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款明确约定责任金额不受任何限制，属于无上限责任，未设置合理的赔偿上限。",
+      "potential_impact": "服务方在发生重大违约时可能面临超出预期的巨额赔偿，增加财务风险。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "服务方承担全部损害赔偿，但责任金额以合同总金额的100%为限（示例建议值，需结合交易背景确认），且不包括间接损失、预期利润损失及惩罚性赔偿。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_MODIFICATION",
+      "risk_name": "单方修改权",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "evidence": "甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方修改合同内容的权利，且明确排除乙方的异议权，属于典型的单方修改风险。",
+      "potential_impact": "甲方可能在不通知或未经乙方同意的情况下变更合同核心条款（如价格、交付标准），导致乙方履约成本增加或权益受损。",
+      "matched_rule": null,
+      "suggestion": "建议修改为合同变更须经双方书面协商一致，或明确限定单方修改的范围及通知期限。",
+      "suggested_clause": "本合同的任何变更或修改，须经双方协商一致并签署书面补充协议方可生效。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "UNILATERAL_TERMINATION",
+      "risk_name": "单方解除权",
+      "category": "解除",
+      "risk_level": "HIGH",
+      "original_clause": "第11条  解除与交接\n提供方可依自身需要单方解除，另一方应立即停止使用并退出。",
+      "evidence": "提供方可依自身需要单方解除，另一方应立即停止使用并退出。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第11条",
+      "reason": "条款规定提供方可依自身需要单方解除合同，未约定具体的解除事由（如根本违约），也未提及对另一方已履行部分的结算或补偿，属于任意解除风险。",
+      "potential_impact": "提供方可随时终止合作，另一方可能面临已投入成本无法收回或业务中断的风险，且缺乏明确的退出结算机制。",
+      "matched_rule": null,
+      "suggestion": "建议明确单方解除的具体事由（如严重违约），并约定解除后的结算、补偿及交接流程。",
+      "suggested_clause": "提供方可在提前30日书面通知后单方解除本合同，但应结清截至解除日已产生的费用，并对另一方因提前终止造成的直接损失给予合理补偿。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "RIGHTS_OBLIGATIONS_IMBALANCE",
+      "risk_name": "单方变更权导致权利义务失衡",
+      "category": "权利义务",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  合同变更\n甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "evidence": "甲方可以单方修改本合同内容，乙方无权提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款赋予甲方单方修改权且排除乙方异议权，缺乏变更合理性、通知期限或协商机制等保护约定。",
+      "potential_impact": "甲方可能通过单方修改实质性改变价格、交付或责任条款，导致乙方履约成本增加或权益受损。",
+      "matched_rule": null,
+      "suggestion": "建议将单方修改权改为双方协商一致，或限定修改范围并规定书面通知及异议期。",
+      "suggested_clause": "合同变更须经双方协商一致并签署书面补充协议；若甲方需单方调整非实质性条款，应提前15日书面通知乙方，乙方有权在5个工作日内提出异议，双方应友好协商解决。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_recheck",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.1619,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 947,
+            "total_tokens": 1013,
+            "completion_tokens": 66,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 66,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 10.4176,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1115,
+            "total_tokens": 2293,
+            "completion_tokens": 1178,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1178,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.6542,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1915,
+            "total_tokens": 1931,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 7.2036,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 2111,
+            "total_tokens": 2338,
+            "completion_tokens": 227,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 227,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 10.5735,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1774,
+            "total_tokens": 2233,
+            "completion_tokens": 459,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 459,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.3327,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1542,
+            "total_tokens": 1558,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_recheck",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 5.3632,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 871,
+            "total_tokens": 1113,
+            "completion_tokens": 242,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 242,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 30.088
+}

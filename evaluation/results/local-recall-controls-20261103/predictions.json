@@ -1,0 +1,652 @@
+[
+  {
+    "contract_id": "CTRL-001",
+    "risks": [],
+    "hybrid_risks": [],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 4.113
+  },
+  {
+    "contract_id": "CTRL-002",
+    "risks": [],
+    "hybrid_risks": [],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 2.371
+  },
+  {
+    "contract_id": "CTRL-003",
+    "risks": [
+      {
+        "risk_type": "OVERBROAD_CONFIDENTIALITY",
+        "risk_name": "保密义务边界不清",
+        "category": "保密",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 相关资料即使已进入公知领域，接收人仍负有永久保密义务；依法向监管机关披露亦被禁止。",
+        "evidence": "相关资料即使已进入公知领域，接收人仍负有永久保密义务；依法向监管机关披露亦被禁止。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "条款规定已进入公知领域的资料仍须永久保密，且禁止依法向监管机关披露，保密范围与期限过宽，缺乏合理例外。",
+        "potential_impact": "可能导致接收方对已公开信息承担无限期义务，且在法定披露时面临违约风险，增加合规与履约成本。",
+        "matched_rule": null,
+        "suggestion": "明确保密范围限于非公开信息，设定合理保密期限，并增加已公开信息及依法披露的例外条款。",
+        "suggested_clause": "双方对非公开的商业和技术信息负有保密义务，保密期限自披露之日起至合同终止后合理期限。已进入公知领域或依法向监管机关披露的信息除外。",
+        "confidence": 0.95,
+        "source": "LLM",
+        "analysis_stage": "risk_analysis"
+      }
+    ],
+    "hybrid_risks": [
+      {
+        "risk_type": "OVERBROAD_CONFIDENTIALITY",
+        "risk_name": "保密范围、期限与例外边界过宽",
+        "category": "保密",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 相关资料即使已进入公知领域，接收人仍负有永久保密义务；依法向监管机关披露亦被禁止。",
+        "evidence": "相关资料即使已进入公知领域，接收人仍负有永久保密义务；依法向监管机关披露亦被禁止。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "条款规定已进入公知领域的资料仍须永久保密，且禁止依法向监管机关披露，保密范围与期限过宽，缺乏合理例外。",
+        "potential_impact": "可能导致接收方对已公开信息承担无限期义务，且在法定披露时面临违约风险，增加合规与履约成本。",
+        "matched_rule": null,
+        "suggestion": "明确保密范围限于非公开信息，设定合理保密期限，并增加已公开信息及依法披露的例外条款。",
+        "suggested_clause": "双方对非公开的商业和技术信息负有保密义务，保密期限自披露之日起至合同终止后合理期限。已进入公知领域或依法向监管机关披露的信息除外。",
+        "confidence": 0.95,
+        "source": "LLM"
+      }
+    ],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 5.594
+  },
+  {
+    "contract_id": "CTRL-004",
+    "risks": [
+      {
+        "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+        "risk_name": "违约金比例偏高且与实际损失脱钩",
+        "category": "违约",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 供应商违约时，须另行支付相当于合同总额60%的违约金，无论实际损失多少。",
+        "evidence": "供应商违约时，须另行支付相当于合同总额60%的违约金，无论实际损失多少。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "合同总额100000元的60%即60000元，比例偏高，且条款明确“无论实际损失多少”，未体现违约金与实际损失的对应关系。",
+        "potential_impact": "若发生轻微违约，供应商需支付60000元高额违约金，可能导致违约成本过高，影响履约积极性或引发争议。",
+        "matched_rule": null,
+        "suggestion": "建议将违约金比例调整为与实际损失相适应的合理比例，或约定违约金上限及调整机制。",
+        "suggested_clause": "供应商违约时，须支付相当于合同总额合理比例（示例建议值，需结合交易背景确认）的违约金，该违约金应与实际损失相适应，双方可协商调整。",
+        "confidence": 0.95,
+        "source": "LLM",
+        "analysis_stage": "risk_analysis"
+      }
+    ],
+    "hybrid_risks": [
+      {
+        "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+        "risk_name": "违约金比例偏高且与实际损失脱钩",
+        "category": "违约",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 供应商违约时，须另行支付相当于合同总额60%的违约金，无论实际损失多少。",
+        "evidence": "供应商违约时，须另行支付相当于合同总额60%的违约金，无论实际损失多少。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "合同总额100000元的60%即60000元，比例偏高，且条款明确“无论实际损失多少”，未体现违约金与实际损失的对应关系。",
+        "potential_impact": "若发生轻微违约，供应商需支付60000元高额违约金，可能导致违约成本过高，影响履约积极性或引发争议。",
+        "matched_rule": "EXCESSIVE_LIQUIDATED_DAMAGES",
+        "suggestion": "建议将违约金比例调整为与实际损失相适应的合理比例，或约定违约金上限及调整机制。",
+        "suggested_clause": "供应商违约时，须支付相当于合同总额合理比例（示例建议值，需结合交易背景确认）的违约金，该违约金应与实际损失相适应，双方可协商调整。",
+        "confidence": 0.98,
+        "source": "HYBRID"
+      }
+    ],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 6.039
+  },
+  {
+    "contract_id": "CTRL-005",
+    "risks": [],
+    "hybrid_risks": [],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 60.254
+  },
+  {
+    "contract_id": "CTRL-006",
+    "risks": [],
+    "hybrid_risks": [],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 2.501
+  },
+  {
+    "contract_id": "CTRL-007",
+    "risks": [],
+    "hybrid_risks": [],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 4.765
+  },
+  {
+    "contract_id": "CTRL-008",
+    "risks": [],
+    "hybrid_risks": [],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 2.567
+  },
+  {
+    "contract_id": "CTRL-009",
+    "risks": [
+      {
+        "risk_type": "LONG_PAYMENT_TERM",
+        "risk_name": "付款周期过长",
+        "category": "付款",
+        "risk_level": "MEDIUM",
+        "original_clause": "第二条 具体约定 完成验收并交齐发票后，买方可在240个自然日内付款。",
+        "evidence": "完成验收并交齐发票后，买方可在240个自然日内付款。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "账期长达240个自然日，远超常规商业账期，且起算条件为验收并交齐发票后。",
+        "potential_impact": "卖方资金占用时间过长，增加回款风险及资金成本。",
+        "matched_rule": null,
+        "suggestion": "建议缩短账期至合理期限，如验收后30日内付款，或双方协商确定更合理的账期。",
+        "suggested_clause": "完成验收并交齐发票后，买方可在30个自然日内付款。",
+        "confidence": 0.95,
+        "source": "LLM",
+        "analysis_stage": "risk_analysis"
+      }
+    ],
+    "hybrid_risks": [
+      {
+        "risk_type": "LONG_PAYMENT_TERM",
+        "risk_name": "付款周期过长",
+        "category": "付款",
+        "risk_level": "MEDIUM",
+        "original_clause": "第二条 具体约定 完成验收并交齐发票后，买方可在240个自然日内付款。",
+        "evidence": "完成验收并交齐发票后，买方可在240个自然日内付款。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "账期长达240个自然日，远超常规商业账期，且起算条件为验收并交齐发票后。",
+        "potential_impact": "卖方资金占用时间过长，增加回款风险及资金成本。",
+        "matched_rule": "LONG_PAYMENT_TERM",
+        "suggestion": "建议缩短账期至合理期限，如验收后30日内付款，或双方协商确定更合理的账期。",
+        "suggested_clause": "完成验收并交齐发票后，买方可在30个自然日内付款。",
+        "confidence": 0.98,
+        "source": "HYBRID"
+      }
+    ],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 5.092
+  },
+  {
+    "contract_id": "CTRL-010",
+    "risks": [
+      {
+        "risk_type": "UNFAVORABLE_JURISDICTION",
+        "risk_name": "管辖成本需核查",
+        "category": "争议",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 履行争议交由甲方指定的境外法院审理，甲方可随时另选机构，乙方不得反对。",
+        "evidence": "履行争议交由甲方指定的境外法院审理，甲方可随时另选机构，乙方不得反对。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "争议管辖由甲方单方指定且为境外法院，甲方可随时变更机构且乙方不得反对，增加了乙方的应诉成本与不确定性。",
+        "potential_impact": "乙方可能面临高昂的跨境诉讼成本及程序不便，且在管辖机构变更时处于被动地位。",
+        "matched_rule": null,
+        "suggestion": "协商有实际联系且合理的法院或明确仲裁机构。",
+        "suggested_clause": "履行争议交由双方协商确定的、与合同履行地或甲方/乙方住所地有实际联系的法院或仲裁机构审理。",
+        "confidence": 0.95,
+        "source": "LLM",
+        "analysis_stage": "risk_analysis"
+      }
+    ],
+    "hybrid_risks": [
+      {
+        "risk_type": "UNFAVORABLE_JURISDICTION",
+        "risk_name": "管辖成本需核查",
+        "category": "争议",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 履行争议交由甲方指定的境外法院审理，甲方可随时另选机构，乙方不得反对。",
+        "evidence": "履行争议交由甲方指定的境外法院审理，甲方可随时另选机构，乙方不得反对。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "争议管辖由甲方单方指定且为境外法院，甲方可随时变更机构且乙方不得反对，增加了乙方的应诉成本与不确定性。",
+        "potential_impact": "乙方可能面临高昂的跨境诉讼成本及程序不便，且在管辖机构变更时处于被动地位。",
+        "matched_rule": "UNFAVORABLE_JURISDICTION",
+        "suggestion": "协商有实际联系且合理的法院或明确仲裁机构。",
+        "suggested_clause": "履行争议交由双方协商确定的、与合同履行地或甲方/乙方住所地有实际联系的法院或仲裁机构审理。",
+        "confidence": 0.98,
+        "source": "HYBRID"
+      }
+    ],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 14.579
+  },
+  {
+    "contract_id": "CTRL-011",
+    "risks": [
+      {
+        "risk_type": "SUBJECTIVE_ACCEPTANCE",
+        "risk_name": "验收标准不明确",
+        "category": "验收",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 交付是否合格完全取决于采购方个人认可，不适用任何客观验收指标。",
+        "evidence": "交付是否合格完全取决于采购方个人认可，不适用任何客观验收指标。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "验收完全由采购方主观判断，排除了客观指标，属于主观验收边界问题。",
+        "potential_impact": "供货方交付后可能因采购方主观不满意而被拒收，导致回款延迟或产生争议。",
+        "matched_rule": null,
+        "suggestion": "在附件中明确验收指标、期限及异议处理流程。",
+        "suggested_clause": "交付是否合格以双方确认的书面清单及附件中约定的客观验收指标为准。",
+        "confidence": 0.95,
+        "source": "LLM",
+        "analysis_stage": "risk_analysis"
+      }
+    ],
+    "hybrid_risks": [
+      {
+        "risk_type": "SUBJECTIVE_ACCEPTANCE",
+        "risk_name": "验收标准由甲方主观决定",
+        "category": "验收",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 交付是否合格完全取决于采购方个人认可，不适用任何客观验收指标。",
+        "evidence": "交付是否合格完全取决于采购方个人认可，不适用任何客观验收指标。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "验收完全由采购方主观判断，排除了客观指标，属于主观验收边界问题。",
+        "potential_impact": "供货方交付后可能因采购方主观不满意而被拒收，导致回款延迟或产生争议。",
+        "matched_rule": null,
+        "suggestion": "在附件中明确验收指标、期限及异议处理流程。",
+        "suggested_clause": "交付是否合格以双方确认的书面清单及附件中约定的客观验收指标为准。",
+        "confidence": 0.95,
+        "source": "LLM"
+      }
+    ],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 4.391
+  },
+  {
+    "contract_id": "CTRL-012",
+    "risks": [
+      {
+        "risk_type": "UNLIMITED_LIABILITY",
+        "risk_name": "无限责任",
+        "category": "责任",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 无论损失大小，乙方赔偿金额不设任何限额。",
+        "evidence": "无论损失大小，乙方赔偿金额不设任何限额。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "条款明确约定乙方赔偿金额不设任何限额，属于无限责任，未设置合理的责任上限。",
+        "potential_impact": "若发生大额损失，乙方可能面临超出合同金额或合理预期的巨额赔偿风险。",
+        "matched_rule": null,
+        "suggestion": "建议约定可证明的直接损失及合理责任上限，并明确法定例外。",
+        "suggested_clause": "乙方对甲方的赔偿责任以可证明的直接损失为限，累计赔偿总额不超过合同总金额的100%（示例建议值，需结合交易背景确认），但因故意或重大过失造成的损失除外。",
+        "confidence": 0.95,
+        "source": "LLM",
+        "analysis_stage": "risk_analysis"
+      }
+    ],
+    "hybrid_risks": [
+      {
+        "risk_type": "UNLIMITED_LIABILITY",
+        "risk_name": "无限责任",
+        "category": "责任",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 无论损失大小，乙方赔偿金额不设任何限额。",
+        "evidence": "无论损失大小，乙方赔偿金额不设任何限额。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "条款明确约定乙方赔偿金额不设任何限额，属于无限责任，未设置合理的责任上限。",
+        "potential_impact": "若发生大额损失，乙方可能面临超出合同金额或合理预期的巨额赔偿风险。",
+        "matched_rule": null,
+        "suggestion": "建议约定可证明的直接损失及合理责任上限，并明确法定例外。",
+        "suggested_clause": "乙方对甲方的赔偿责任以可证明的直接损失为限，累计赔偿总额不超过合同总金额的100%（示例建议值，需结合交易背景确认），但因故意或重大过失造成的损失除外。",
+        "confidence": 0.95,
+        "source": "LLM"
+      }
+    ],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 5.168
+  },
+  {
+    "contract_id": "CTRL-013",
+    "risks": [],
+    "hybrid_risks": [],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 2.325
+  },
+  {
+    "contract_id": "CTRL-014",
+    "risks": [
+      {
+        "risk_type": "OVERBROAD_IP_OWNERSHIP",
+        "risk_name": "背景知识产权无偿转让",
+        "category": "知识产权",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 供应商在承接本项目前已经拥有的工具和技术专利，也须无偿转至买方名下。",
+        "evidence": "供应商在承接本项目前已经拥有的工具和技术专利，也须无偿转至买方名下。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "条款要求将乙方在承接本项目前已经拥有的工具和技术专利无偿转让给买方，转让范围超出了本次履约产生的新增成果，涵盖了乙方的背景知识产权。",
+        "potential_impact": "乙方可能丧失对其既有核心技术和通用工具的所有权，影响其后续业务开展，且因无偿转让导致乙方利益受损。",
+        "matched_rule": null,
+        "suggestion": "建议明确转让范围仅限于为履行本合同而专门开发的新增成果，乙方在承接本项目前已拥有的背景知识产权（包括工具和技术专利）仍归乙方所有，买方仅获得在本项目范围内的使用权。",
+        "suggested_clause": "双方同意，乙方在承接本项目前已经拥有的工具和技术专利（背景知识产权）仍归乙方所有，买方仅获得在本项目范围内的非独占、不可转让的使用权。乙方为履行本合同而专门开发的新增成果归买方所有。",
+        "confidence": 0.95,
+        "source": "LLM",
+        "analysis_stage": "risk_analysis"
+      }
+    ],
+    "hybrid_risks": [
+      {
+        "risk_type": "OVERBROAD_IP_OWNERSHIP",
+        "risk_name": "背景知识产权无偿转让",
+        "category": "知识产权",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 供应商在承接本项目前已经拥有的工具和技术专利，也须无偿转至买方名下。",
+        "evidence": "供应商在承接本项目前已经拥有的工具和技术专利，也须无偿转至买方名下。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "条款要求将乙方在承接本项目前已经拥有的工具和技术专利无偿转让给买方，转让范围超出了本次履约产生的新增成果，涵盖了乙方的背景知识产权。",
+        "potential_impact": "乙方可能丧失对其既有核心技术和通用工具的所有权，影响其后续业务开展，且因无偿转让导致乙方利益受损。",
+        "matched_rule": null,
+        "suggestion": "建议明确转让范围仅限于为履行本合同而专门开发的新增成果，乙方在承接本项目前已拥有的背景知识产权（包括工具和技术专利）仍归乙方所有，买方仅获得在本项目范围内的使用权。",
+        "suggested_clause": "双方同意，乙方在承接本项目前已经拥有的工具和技术专利（背景知识产权）仍归乙方所有，买方仅获得在本项目范围内的非独占、不可转让的使用权。乙方为履行本合同而专门开发的新增成果归买方所有。",
+        "confidence": 0.95,
+        "source": "LLM"
+      }
+    ],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 6.434
+  },
+  {
+    "contract_id": "CTRL-015",
+    "risks": [],
+    "hybrid_risks": [],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 4.647
+  },
+  {
+    "contract_id": "CTRL-016",
+    "risks": [
+      {
+        "risk_type": "UNILATERAL_MODIFICATION",
+        "risk_name": "单方修改价格",
+        "category": "权利义务",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 甲方有权自行调低单价，乙方必须照办且不得拒绝。",
+        "evidence": "甲方有权自行调低单价，乙方必须照办且不得拒绝。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "甲方拥有单方调低单价的权利，且乙方必须照办不得拒绝，属于单方修改合同核心条款（价格）且排除对方异议。",
+        "potential_impact": "乙方在履约过程中面临收入不确定的风险，若甲方大幅调低单价，可能导致乙方成本倒挂或利润受损。",
+        "matched_rule": null,
+        "suggestion": "建议约定价格调整需经双方协商一致，或设定调低单价的合理幅度上限及触发条件。",
+        "suggested_clause": "第二条 具体约定 合同单价原则上固定不变。如甲方需调整单价，应提前书面通知乙方，调整幅度不得超过原单价的合理比例（示例建议值，需结合交易背景确认），且乙方有权在收到通知后合理期限内提出异议，双方协商一致后方可执行。",
+        "confidence": 0.95,
+        "source": "LLM",
+        "analysis_stage": "risk_analysis"
+      }
+    ],
+    "hybrid_risks": [
+      {
+        "risk_type": "UNILATERAL_MODIFICATION",
+        "risk_name": "单方修改价格",
+        "category": "权利义务",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 甲方有权自行调低单价，乙方必须照办且不得拒绝。",
+        "evidence": "甲方有权自行调低单价，乙方必须照办且不得拒绝。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "甲方拥有单方调低单价的权利，且乙方必须照办不得拒绝，属于单方修改合同核心条款（价格）且排除对方异议。",
+        "potential_impact": "乙方在履约过程中面临收入不确定的风险，若甲方大幅调低单价，可能导致乙方成本倒挂或利润受损。",
+        "matched_rule": null,
+        "suggestion": "建议约定价格调整需经双方协商一致，或设定调低单价的合理幅度上限及触发条件。",
+        "suggested_clause": "第二条 具体约定 合同单价原则上固定不变。如甲方需调整单价，应提前书面通知乙方，调整幅度不得超过原单价的合理比例（示例建议值，需结合交易背景确认），且乙方有权在收到通知后合理期限内提出异议，双方协商一致后方可执行。",
+        "confidence": 0.95,
+        "source": "LLM"
+      }
+    ],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 6.137
+  },
+  {
+    "contract_id": "CTRL-017",
+    "risks": [],
+    "hybrid_risks": [],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 2.461
+  },
+  {
+    "contract_id": "CTRL-018",
+    "risks": [],
+    "hybrid_risks": [],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 2.189
+  },
+  {
+    "contract_id": "CTRL-019",
+    "risks": [
+      {
+        "risk_type": "UNILATERAL_TERMINATION",
+        "risk_name": "单方任意解除且拒绝结算",
+        "category": "解除",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 委托人无需说明事由即可终止合作，已完成工作的费用不予结算。",
+        "evidence": "委托人无需说明事由即可终止合作，已完成工作的费用不予结算。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "条款赋予一方无需说明事由即可终止合同的权利，且明确约定已完成工作的费用不予结算，属于任意解除且拒绝补偿。",
+        "potential_impact": "供货方可能因采购方任意终止合同而承担全部履约成本却无法获得对价，导致资金损失。",
+        "matched_rule": null,
+        "suggestion": "建议明确解除事由（如根本违约），并约定对已完成工作部分的合理结算机制。",
+        "suggested_clause": "甲方如需提前终止合同，应提前合理期限书面通知乙方。对于乙方已实际完成并交付的工作，甲方应按实际完成比例支付相应费用。",
+        "confidence": 0.95,
+        "source": "LLM",
+        "analysis_stage": "risk_analysis"
+      }
+    ],
+    "hybrid_risks": [
+      {
+        "risk_type": "UNILATERAL_TERMINATION",
+        "risk_name": "单方任意解除且拒绝结算",
+        "category": "解除",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 委托人无需说明事由即可终止合作，已完成工作的费用不予结算。",
+        "evidence": "委托人无需说明事由即可终止合作，已完成工作的费用不予结算。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "条款赋予一方无需说明事由即可终止合同的权利，且明确约定已完成工作的费用不予结算，属于任意解除且拒绝补偿。",
+        "potential_impact": "供货方可能因采购方任意终止合同而承担全部履约成本却无法获得对价，导致资金损失。",
+        "matched_rule": null,
+        "suggestion": "建议明确解除事由（如根本违约），并约定对已完成工作部分的合理结算机制。",
+        "suggested_clause": "甲方如需提前终止合同，应提前合理期限书面通知乙方。对于乙方已实际完成并交付的工作，甲方应按实际完成比例支付相应费用。",
+        "confidence": 0.95,
+        "source": "LLM"
+      }
+    ],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 5.782
+  },
+  {
+    "contract_id": "CTRL-020",
+    "risks": [
+      {
+        "risk_type": "ASYMMETRIC_LIABILITY",
+        "risk_name": "赔偿责任不对等",
+        "category": "责任",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 甲方发生违约无须赔偿，乙方违约应赔付双方遭受的全部损失。",
+        "evidence": "甲方发生违约无须赔偿，乙方违约应赔付双方遭受的全部损失。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "条款约定甲方违约无须赔偿，而乙方违约需赔付双方遭受的全部损失，双方责任分配明显不对等。",
+        "potential_impact": "甲方违约时乙方可能无法获得赔偿，而乙方违约时需承担包括甲方损失在内的全部赔偿责任，风险分配失衡。",
+        "matched_rule": null,
+        "suggestion": "建议按双方过错与实际损失合理分配赔偿责任，避免一方全面免责而另一方承担全部损失。",
+        "suggested_clause": "双方违约时，违约方应赔偿守约方因此遭受的直接损失。",
+        "confidence": 0.95,
+        "source": "LLM",
+        "analysis_stage": "risk_analysis"
+      }
+    ],
+    "hybrid_risks": [
+      {
+        "risk_type": "ASYMMETRIC_LIABILITY",
+        "risk_name": "双方赔偿责任不对等",
+        "category": "责任",
+        "risk_level": "HIGH",
+        "original_clause": "第二条 具体约定 甲方发生违约无须赔偿，乙方违约应赔付双方遭受的全部损失。",
+        "evidence": "甲方发生违约无须赔偿，乙方违约应赔付双方遭受的全部损失。",
+        "page_number": 1,
+        "bbox": null,
+        "clause_number": "第二条",
+        "reason": "条款约定甲方违约无须赔偿，而乙方违约需赔付双方遭受的全部损失，双方责任分配明显不对等。",
+        "potential_impact": "甲方违约时乙方可能无法获得赔偿，而乙方违约时需承担包括甲方损失在内的全部赔偿责任，风险分配失衡。",
+        "matched_rule": null,
+        "suggestion": "建议按双方过错与实际损失合理分配赔偿责任，避免一方全面免责而另一方承担全部损失。",
+        "suggested_clause": "双方违约时，违约方应赔偿守约方因此遭受的直接损失。",
+        "confidence": 0.95,
+        "source": "LLM"
+      }
+    ],
+    "warnings": [],
+    "calls": [
+      {
+        "task": "risk_analysis",
+        "error": null
+      }
+    ],
+    "duration_seconds": 4.998
+  }
+]

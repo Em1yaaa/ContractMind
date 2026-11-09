@@ -1,0 +1,112 @@
+{
+  "contract_id": "PUR-001",
+  "review_task_id": 12,
+  "provider": "qwen",
+  "model": "qwen3.8-max",
+  "started_at": "2026-09-12T09:33:00.293881+00:00",
+  "completed_at": "2026-09-12T09:34:13.753046+00:00",
+  "duration_seconds": 73.0,
+  "degraded_stages": [
+    "CLAUSE_COMPARISON",
+    "VISUAL_ANALYSIS"
+  ],
+  "llm_errors": [
+    "LLM_ERROR"
+  ],
+  "prediction": {
+    "contract_type": "PURCHASE",
+    "elements": {
+      "contract_name": {
+        "raw": "生产物料采购合同",
+        "normalized": "生产物料采购合同"
+      },
+      "contract_number": {
+        "raw": "PUR-2026-001",
+        "normalized": "PUR-2026-001"
+      },
+      "party_a": {
+        "raw": "澄川智造有限公司",
+        "normalized": "澄川智造有限公司"
+      },
+      "party_b": {
+        "raw": "远岑供应链有限公司",
+        "normalized": "远岑供应链有限公司"
+      },
+      "signing_date": {
+        "raw": "2026年9月1日",
+        "normalized": "2026-09-01"
+      },
+      "amount": {
+        "raw": "100,000元",
+        "normalized": "100000"
+      },
+      "currency": {
+        "raw": "人民币",
+        "normalized": "CNY"
+      },
+      "start_date": {
+        "raw": "2026年10月1日",
+        "normalized": "2026-10-01"
+      },
+      "end_date": {
+        "raw": "2027年9月30日",
+        "normalized": "2027-09-30"
+      },
+      "payment_method": {
+        "raw": "对公账户电汇",
+        "normalized": "对公账户电汇"
+      },
+      "payment_cycle": {
+        "raw": "验收合格并收到合法有效发票后20日内",
+        "normalized": "验收合格并收到合法有效发票后20日内"
+      },
+      "acceptance": {
+        "raw": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "normalized": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议"
+      },
+      "intellectual_property": {
+        "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+      },
+      "confidentiality": {
+        "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务",
+        "normalized": "双方仅对明确标识的非公开商业信息承担三年保密义务"
+      },
+      "liability": {
+        "raw": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "normalized": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失"
+      },
+      "dispute_resolution": {
+        "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      "jurisdiction": {
+        "raw": "合同履行地有管辖权的人民法院",
+        "normalized": "合同履行地有管辖权的人民法院"
+      },
+      "contact": {
+        "raw": "陈明",
+        "normalized": "陈明"
+      }
+    },
+    "risks": [],
+    "missing_clauses": [],
+    "standard_clause_expectations": {
+      "合同主体": "MATCH",
+      "付款约定": "PARTIAL_MATCH",
+      "验收程序": "PARTIAL_MATCH",
+      "违约责任": "PARTIAL_MATCH",
+      "责任上限": "PARTIAL_MATCH",
+      "争议解决": "MATCH",
+      "不可抗力": "MATCH",
+      "保密义务": "PARTIAL_MATCH",
+      "合同变更": "MATCH",
+      "解除与交接": "PARTIAL_MATCH",
+      "通知送达": "MATCH",
+      "签署生效": "PARTIAL_MATCH"
+    }
+  },
+  "status": "SUCCESS",
+  "contract_id_numeric": 6,
+  "error": null
+}

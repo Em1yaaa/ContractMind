@@ -1,8 +1,19 @@
+from io import BytesIO
+
+import pymupdf
+from PIL import Image
 from sqlalchemy import func, select
 
 from app.core.config import get_settings
+from app.llm.prompts import VERSION
 from app.models import Contract, Feedback, ReviewTask, RiskFinding
 from tests.helpers import docx_bytes, review, upload_docx
+
+
+def image_bytes(color: tuple[int, int, int], extension: str) -> bytes:
+    stream = BytesIO()
+    Image.new("RGB", (120, 180), color).save(stream, format="PNG" if extension == "png" else "JPEG")
+    return stream.getvalue()
 
 
 def test_upload_security_and_limit(authorized, db, monkeypatch):
@@ -46,6 +57,52 @@ def test_upload_security_and_limit(authorized, db, monkeypatch):
     assert response.status_code == 413
 
 
+def test_ordered_image_upload_builds_pdf_in_confirmed_order(authorized, db):
+    response = authorized.post(
+        "/api/v1/contracts/upload",
+        files=[
+            ("files", ("page-10.jpg", image_bytes((235, 30, 30), "jpg"), "image/jpeg")),
+            ("files", ("page-2.png", image_bytes((25, 55, 230), "png"), "image/png")),
+        ],
+    )
+    assert response.status_code == 201, response.text
+    contract = db.get(Contract, response.json()["id"])
+    assert contract.file_type == "pdf"
+    assert contract.original_filename == "page-10 等 2 张图片.pdf"
+
+    path = get_settings().storage_root / "contracts" / contract.stored_filename
+    with pymupdf.open(path) as document:
+        assert len(document) == 2
+        first = document[0].get_pixmap().pixel(60, 90)
+        second = document[1].get_pixmap().pixel(60, 90)
+    assert first[0] > 200 and first[1] < 70 and first[2] < 70
+    assert second[0] < 70 and second[1] < 90 and second[2] > 190
+
+
+def test_image_batch_rejects_documents_and_enforces_page_limit(authorized, monkeypatch):
+    response = authorized.post(
+        "/api/v1/contracts/upload",
+        files=[
+            ("files", ("page-1.png", image_bytes((255, 255, 255), "png"), "image/png")),
+            ("files", ("contract.pdf", b"%PDF-1.4", "application/pdf")),
+        ],
+    )
+    assert response.status_code == 400
+
+    monkeypatch.setattr(get_settings(), "max_image_upload_count", 2)
+    response = authorized.post(
+        "/api/v1/contracts/upload",
+        files=[
+            (
+                "files",
+                (f"page-{index}.jpg", image_bytes((index * 20, 40, 60), "jpg"), "image/jpeg"),
+            )
+            for index in range(1, 4)
+        ],
+    )
+    assert response.status_code == 400
+
+
 def test_complete_review_feedback_chat_and_reports(authorized, db):
     contract = upload_docx(authorized)
     result = review(authorized, contract["id"])
@@ -66,7 +123,7 @@ def test_complete_review_feedback_chat_and_reports(authorized, db):
         assert response.status_code == 200
     assert db.scalar(select(func.count()).select_from(Feedback)) == 1
     export = authorized.get("/api/v1/feedback/export/json").json()
-    assert export[0]["risk"]["prompt_version"] == "v1" and "llm_call" in export[0]
+    assert export[0]["risk"]["prompt_version"] == VERSION and "llm_call" in export[0]
     session = authorized.post(f"/api/v1/contracts/{contract['id']}/chat/sessions").json()
     response = authorized.post(
         f"/api/v1/chat/sessions/{session['id']}/messages", json={"content": "把违约责任上限改为合同金额的20%"}

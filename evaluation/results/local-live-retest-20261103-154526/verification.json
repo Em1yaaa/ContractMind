@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "contracts": 36,
+  "controls": 20,
+  "all_inference_fresh": true,
+  "mock_fallback_attempts": 0,
+  "source_hashes_verified": true,
+  "same_dataset_as_previous": true,
+  "all_main_attempts_provider_local": true,
+  "model_id": "Qwen3.8-27B-NVFP4",
+  "prompt_version": "v5-risk-recall",
+  "failed_main_tasks": 0,
+  "failed_control_tasks": 0,
+  "control_run": "local-controls-retest-20261103-154526"
+}

@@ -3,7 +3,7 @@
 1. 当前工作区直接作为项目根目录，英文产品名 SmartContractReview；保留 `参考资料/A24.docx`。
 2. 主体使用同步 SQLAlchemy + FastAPI 线程池/本地任务执行器，不强制 Redis。单后端进程；任务中断时保留部分结果并标为失败，允许重审。
 3. 默认 Mock + SQLite 开发配置，不自动尝试生产数据库密码。正式 MySQL 使用相同模型与 Alembic；独立验证结果记录在完成报告。
-4. 默认 PaddleOCR，未安装时明确降级到随基础依赖安装的 RapidOCR ONNX CPU 引擎；不会以伪造 OCR 文本替代图像识别。
+4. 默认使用随基础依赖安装并已验证的 RapidOCR ONNX CPU 引擎；PaddleOCR 保留为可选增强，不会以伪造 OCR 文本替代图像识别。
 5. DOCX 保留段落和表格阅读顺序，逻辑页不冒充 Word 打印页码。PDF 用 PyMuPDF 渲染，所有框都换算到页面像素坐标。
 6. 规则阈值是企业演示政策，不代表法律规定；标准条款是合成模板，需企业法务修订。视觉模块只报告候选和不确定性。
 7. Qwen 和本地模型必须显式配置型号。没有 API Key 时用 Mock 开发、测试，不产生真实 API 消费。

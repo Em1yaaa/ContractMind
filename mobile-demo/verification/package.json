@@ -1,0 +1,16 @@
+{
+  "bundled_web_assets_match_source": true,
+  "no_environment_files_bundled": true,
+  "all_four_images_byte_identical_to_user_samples": true,
+  "image_order_in_data": "a1 → a2 → a3 → a4",
+  "native_libraries": [],
+  "package": "cn.contractmind.mobile.demo",
+  "min_sdk": 26,
+  "target_sdk": 35,
+  "permissions": [
+    "android.permission.INTERNET"
+  ],
+  "size_bytes": 2220326,
+  "sha256": "1e03f71161378781359542a573d70caf0b30977743f3340ded5b996f0194a54e",
+  "physical_device_tested": false
+}

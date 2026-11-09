@@ -1,0 +1,6351 @@
+{
+  "started_at": "2026-11-03T08:47:41.245861+08:00",
+  "provider": "local",
+  "model": "Qwen3.8-27B-NVFP4",
+  "prompt_version": "v4-quality-final",
+  "plain_json": true,
+  "original_llm_supports_json": true,
+  "json_transport_mode": "response_format omitted; production JSON prompt + Pydantic validation",
+  "mock_fallback": false,
+  "dataset_sha256": "ec7845a908664a6fa8e729629fcae3e2ce3ac11894a7738910b812419cae12d4",
+  "rules_sha256": "c9faef8a1ee302ff7712811a65449b97e42d264b6dc475ec8b683298f3f15c06",
+  "prompt_sha256": {
+    "contract_classification": "cebabea6def47b90446fb8f48e02fa287cde27a2f7be4e3134fd0e886674ee40",
+    "element_extraction": "f3bc90db0d35ab8c68bf9893e60d3dd8d35cdb22149f4f940af1fb4d273edb6a",
+    "risk_analysis": "844e2a57f03dd8a2eb6b80e7c4c1a10f2bd736a65916ac8082c2d15249bce59b"
+  },
+  "generation_settings": {
+    "llm_provider": "local",
+    "llm_supports_json": false,
+    "llm_supports_vision": false,
+    "llm_context_length": 32768,
+    "llm_timeout": 180.0,
+    "llm_max_retries": 0,
+    "llm_temperature": 0.1,
+    "llm_max_tokens": 4096,
+    "llm_classification_max_tokens": 1000,
+    "llm_element_max_tokens": 2000,
+    "llm_risk_max_tokens": 2200,
+    "llm_comparison_max_tokens": 900,
+    "llm_summary_max_tokens": 1400,
+    "llm_chat_max_tokens": 1800,
+    "llm_visual_max_tokens": 800,
+    "llm_classification_enable_thinking": false,
+    "llm_element_enable_thinking": false,
+    "llm_risk_enable_thinking": true,
+    "llm_comparison_enable_thinking": false,
+    "llm_summary_enable_thinking": false,
+    "llm_chat_enable_thinking": true,
+    "llm_visual_enable_thinking": false,
+    "llm_risk_thinking_budget": 1000,
+    "llm_chat_thinking_budget": 1200,
+    "llm_risk_max_completion_tokens": 3200,
+    "llm_chat_max_completion_tokens": 3000,
+    "llm_chunk_size": 6000,
+    "llm_chunk_overlap": 300,
+    "llm_risk_batch_max_clauses": 4,
+    "llm_risk_batch_max_chars": 4500,
+    "llm_risk_max_concurrency": 2,
+    "llm_comparison_max_concurrency": 3
+  },
+  "local_supports_thinking": true,
+  "scope": "fresh inference, synthetic text-only task benchmark; model and hybrid reported separately",
+  "completed_contracts": 1,
+  "total_contracts": 36,
+  "metrics": {
+    "classification": {
+      "correct": 1,
+      "total": 36,
+      "accuracy": 0.027777777777777776,
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-002",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-003",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-004",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-005",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-006",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-001",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-002",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-003",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-004",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-005",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-006",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-001",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-002",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-003",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-004",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-005",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-006",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-001",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-002",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-003",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-004",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-005",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-006",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-001",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-002",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-003",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-004",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-005",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-006",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "expected": "NDA",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "expected": "NDA",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "expected": "EMPLOYMENT",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "expected": "EMPLOYMENT",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        }
+      ]
+    },
+    "elements": {
+      "normalized_micro": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 238,
+        "support": 245,
+        "precision": 1.0,
+        "recall": 0.02857142857142857,
+        "f1": 0.05555555555555555
+      },
+      "per_field": {
+        "party_a": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 35,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.027777777777777776,
+          "f1": 0.05405405405405406
+        },
+        "party_b": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 35,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.027777777777777776,
+          "f1": 0.05405405405405406
+        },
+        "signing_date": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 35,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.027777777777777776,
+          "f1": 0.05405405405405406
+        },
+        "amount": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 33,
+          "support": 34,
+          "precision": 1.0,
+          "recall": 0.029411764705882353,
+          "f1": 0.05714285714285714
+        },
+        "start_date": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 35,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.027777777777777776,
+          "f1": 0.05405405405405406
+        },
+        "end_date": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 35,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.027777777777777776,
+          "f1": 0.05405405405405406
+        },
+        "dispute_resolution": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 30,
+          "support": 31,
+          "precision": 1.0,
+          "recall": 0.03225806451612903,
+          "f1": 0.0625
+        }
+      },
+      "errors": [
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "party_b",
+          "value": "测试员工甲(合成人物)",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "party_b",
+          "value": "测试员工甲(合成人物)",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "amount",
+          "value": "68000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "party_b",
+          "value": "和序测试服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "amount",
+          "value": "68000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "party_b",
+          "value": "和序测试服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "party_b",
+          "value": "和序测试服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "party_b",
+          "value": "和序测试服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        }
+      ]
+    },
+    "risks": {
+      "micro": {
+        "support": 58,
+        "tp": 0,
+        "fp": 0,
+        "fn": 58,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "macro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "label_count": 10
+      },
+      "per_type": [
+        {
+          "risk_type": "ASYMMETRIC_LIABILITY",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+          "support": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "LONG_PAYMENT_TERM",
+          "support": 10,
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "OVERBROAD_CONFIDENTIALITY",
+          "support": 9,
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "OVERBROAD_IP_OWNERSHIP",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "SUBJECTIVE_ACCEPTANCE",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNFAVORABLE_JURISDICTION",
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNILATERAL_MODIFICATION",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNILATERAL_TERMINATION",
+          "support": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNLIMITED_LIABILITY",
+          "support": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-006",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-005",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ]
+    }
+  },
+  "hybrid_metrics": {
+    "classification": {
+      "correct": 1,
+      "total": 36,
+      "accuracy": 0.027777777777777776,
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-002",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-003",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-004",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-005",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-006",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-001",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-002",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-003",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-004",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-005",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-006",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-001",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-002",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-003",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-004",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-005",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-006",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-001",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-002",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-003",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-004",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-005",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-006",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-001",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-002",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-003",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-004",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-005",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-006",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "expected": "NDA",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "expected": "NDA",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "expected": "EMPLOYMENT",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "expected": "EMPLOYMENT",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        }
+      ]
+    },
+    "elements": {
+      "normalized_micro": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 238,
+        "support": 245,
+        "precision": 1.0,
+        "recall": 0.02857142857142857,
+        "f1": 0.05555555555555555
+      },
+      "per_field": {
+        "party_a": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 35,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.027777777777777776,
+          "f1": 0.05405405405405406
+        },
+        "party_b": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 35,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.027777777777777776,
+          "f1": 0.05405405405405406
+        },
+        "signing_date": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 35,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.027777777777777776,
+          "f1": 0.05405405405405406
+        },
+        "amount": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 33,
+          "support": 34,
+          "precision": 1.0,
+          "recall": 0.029411764705882353,
+          "f1": 0.05714285714285714
+        },
+        "start_date": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 35,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.027777777777777776,
+          "f1": 0.05405405405405406
+        },
+        "end_date": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 35,
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.027777777777777776,
+          "f1": 0.05405405405405406
+        },
+        "dispute_resolution": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 30,
+          "support": 31,
+          "precision": 1.0,
+          "recall": 0.03225806451612903,
+          "f1": 0.0625
+        }
+      },
+      "errors": [
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "party_b",
+          "value": "测试员工甲(合成人物)",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "party_b",
+          "value": "测试员工甲(合成人物)",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "amount",
+          "value": "68000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "party_b",
+          "value": "和序测试服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "amount",
+          "value": "68000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "party_b",
+          "value": "和序测试服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "party_b",
+          "value": "和序测试服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "end_date",
+          "value": "2027-10-31",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "party_a",
+          "value": "清岚测试科技有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "party_b",
+          "value": "和序测试服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "signing_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "field": "start_date",
+          "value": "2026-11-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        }
+      ]
+    },
+    "risks": {
+      "micro": {
+        "support": 58,
+        "tp": 0,
+        "fp": 0,
+        "fn": 58,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "macro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "label_count": 10
+      },
+      "per_type": [
+        {
+          "risk_type": "ASYMMETRIC_LIABILITY",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+          "support": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "LONG_PAYMENT_TERM",
+          "support": 10,
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "OVERBROAD_CONFIDENTIALITY",
+          "support": 9,
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "OVERBROAD_IP_OWNERSHIP",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "SUBJECTIVE_ACCEPTANCE",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNFAVORABLE_JURISDICTION",
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNILATERAL_MODIFICATION",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNILATERAL_TERMINATION",
+          "support": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNLIMITED_LIABILITY",
+          "support": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-006",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-005",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "NDA-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "NDA-LIVE-002",
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "EMP-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "EMP-LIVE-002",
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "JUR-LIVE-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "JUR-LIVE-002",
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ]
+    }
+  },
+  "original_30_metrics": {
+    "classification": {
+      "correct": 1,
+      "total": 30,
+      "accuracy": 0.03333333333333333,
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "expected": "PURCHASE",
+          "predicted": "PURCHASE",
+          "correct": true
+        },
+        {
+          "contract_id": "PUR-002",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-003",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-004",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-005",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "PUR-006",
+          "expected": "PURCHASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-001",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-002",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-003",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-004",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-005",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SAL-006",
+          "expected": "SALES",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-001",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-002",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-003",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-004",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-005",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "SER-006",
+          "expected": "SERVICE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-001",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-002",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-003",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-004",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-005",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "TEC-006",
+          "expected": "TECHNOLOGY",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-001",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-002",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-003",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-004",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-005",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        },
+        {
+          "contract_id": "LEA-006",
+          "expected": "LEASE",
+          "predicted": null,
+          "correct": false
+        }
+      ]
+    },
+    "elements": {
+      "normalized_micro": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 198,
+        "support": 205,
+        "precision": 1.0,
+        "recall": 0.03414634146341464,
+        "f1": 0.0660377358490566
+      },
+      "per_field": {
+        "party_a": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 29,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.03333333333333333,
+          "f1": 0.06451612903225806
+        },
+        "party_b": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 29,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.03333333333333333,
+          "f1": 0.06451612903225806
+        },
+        "signing_date": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 29,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.03333333333333333,
+          "f1": 0.06451612903225806
+        },
+        "amount": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 29,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.03333333333333333,
+          "f1": 0.06451612903225806
+        },
+        "start_date": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 29,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.03333333333333333,
+          "f1": 0.06451612903225806
+        },
+        "end_date": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 29,
+          "support": 30,
+          "precision": 1.0,
+          "recall": 0.03333333333333333,
+          "f1": 0.06451612903225806
+        },
+        "dispute_resolution": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 24,
+          "support": 25,
+          "precision": 1.0,
+          "recall": 0.04,
+          "f1": 0.07692307692307693
+        }
+      },
+      "errors": [
+        {
+          "contract_id": "LEA-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "party_a",
+          "value": "安澜资产运营有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "party_b",
+          "value": "启禾创新有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "LEA-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_a",
+          "value": "澄川智造有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "party_b",
+          "value": "远岑供应链有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "PUR-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "party_a",
+          "value": "青岚科技股份有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "party_b",
+          "value": "浦岳商贸有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SAL-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "party_a",
+          "value": "星屿实业有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "party_b",
+          "value": "衡越企业服务有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "SER-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "amount",
+          "value": "100000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "end_date",
+          "value": "2027-09-30",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "signing_date",
+          "value": "2026-09-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-001",
+          "field": "start_date",
+          "value": "2026-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "amount",
+          "value": "120000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "end_date",
+          "value": "2027-10-01",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "signing_date",
+          "value": "2026-09-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-002",
+          "field": "start_date",
+          "value": "2026-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "amount",
+          "value": "180000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "end_date",
+          "value": "2027-10-02",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "signing_date",
+          "value": "2026-09-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-003",
+          "field": "start_date",
+          "value": "2026-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "amount",
+          "value": "250000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "end_date",
+          "value": "2027-10-03",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "signing_date",
+          "value": "2026-09-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-004",
+          "field": "start_date",
+          "value": "2026-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "amount",
+          "value": "480000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "end_date",
+          "value": "2027-10-04",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "signing_date",
+          "value": "2026-09-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-005",
+          "field": "start_date",
+          "value": "2026-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "amount",
+          "value": "600000 CNY",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "dispute_resolution",
+          "value": "LITIGATION",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "end_date",
+          "value": "2027-10-05",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "party_a",
+          "value": "云策数字技术有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "party_b",
+          "value": "砺新软件研究有限公司",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "signing_date",
+          "value": "2026-09-06",
+          "kind": "FN"
+        },
+        {
+          "contract_id": "TEC-006",
+          "field": "start_date",
+          "value": "2026-10-06",
+          "kind": "FN"
+        }
+      ]
+    },
+    "risks": {
+      "micro": {
+        "support": 55,
+        "tp": 0,
+        "fp": 0,
+        "fn": 55,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "macro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "label_count": 9
+      },
+      "per_type": [
+        {
+          "risk_type": "ASYMMETRIC_LIABILITY",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+          "support": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "LONG_PAYMENT_TERM",
+          "support": 10,
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "OVERBROAD_CONFIDENTIALITY",
+          "support": 8,
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "OVERBROAD_IP_OWNERSHIP",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "SUBJECTIVE_ACCEPTANCE",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNILATERAL_MODIFICATION",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNILATERAL_TERMINATION",
+          "support": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "risk_type": "UNLIMITED_LIABILITY",
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "per_contract": [
+        {
+          "contract_id": "PUR-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "PUR-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SAL-006",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "SER-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-005",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "TEC-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-001",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-002",
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-003",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-004",
+          "support": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-005",
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "contract_id": "LEA-006",
+          "support": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ]
+    }
+  },
+  "failed_calls": 1,
+  "attempt_count": 6,
+  "task_call_count": 6,
+  "elapsed_contract_seconds": 93.569,
+  "complete": false,
+  "updated_at": "2026-11-03T08:49:15.279888+08:00"
+}

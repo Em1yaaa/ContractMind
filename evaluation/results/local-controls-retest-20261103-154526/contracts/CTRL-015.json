@@ -1,0 +1,13 @@
+{
+  "contract_id": "CTRL-015",
+  "risks": [],
+  "hybrid_risks": [],
+  "warnings": [],
+  "calls": [
+    {
+      "task": "risk_analysis",
+      "error": null
+    }
+  ],
+  "duration_seconds": 3.294
+}

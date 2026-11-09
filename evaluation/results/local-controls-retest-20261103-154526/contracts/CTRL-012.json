@@ -1,0 +1,52 @@
+{
+  "contract_id": "CTRL-012",
+  "risks": [
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 无论损失大小，乙方赔偿金额不设任何限额。",
+      "evidence": "无论损失大小，乙方赔偿金额不设任何限额。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "条款明确约定乙方赔偿金额不设任何限额，属于无限责任，未设置合理的责任上限。",
+      "potential_impact": "若发生大额损失，乙方可能面临超出合同金额或合理预期的赔偿风险。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "乙方的赔偿责任以可证明的直接损失为限，累计赔偿总额不超过合同总金额的100%（示例建议值，需结合交易背景确认），但因故意或重大过失造成的损失除外。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis"
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNLIMITED_LIABILITY",
+      "risk_name": "无限责任",
+      "category": "责任",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 无论损失大小，乙方赔偿金额不设任何限额。",
+      "evidence": "无论损失大小，乙方赔偿金额不设任何限额。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "条款明确约定乙方赔偿金额不设任何限额，属于无限责任，未设置合理的责任上限。",
+      "potential_impact": "若发生大额损失，乙方可能面临超出合同金额或合理预期的赔偿风险。",
+      "matched_rule": null,
+      "suggestion": "约定可证明的直接损失及合理责任上限，并明确法定例外。",
+      "suggested_clause": "乙方的赔偿责任以可证明的直接损失为限，累计赔偿总额不超过合同总金额的100%（示例建议值，需结合交易背景确认），但因故意或重大过失造成的损失除外。",
+      "confidence": 0.95,
+      "source": "LLM"
+    }
+  ],
+  "warnings": [],
+  "calls": [
+    {
+      "task": "risk_analysis",
+      "error": null
+    }
+  ],
+  "duration_seconds": 4.426
+}

@@ -1,0 +1,580 @@
+{
+  "contract_id": 1,
+  "review_version": 1,
+  "parties": [
+    {
+      "id": "party-bad9159d1a3a",
+      "name": "企查查科技股份有限公司",
+      "roles": [
+        "甲方"
+      ],
+      "origins": [
+        "合同原文"
+      ],
+      "evidence": [
+        {
+          "quote": "甲方：企查查科技股份有限公司",
+          "page_number": 1,
+          "clause_number": "",
+          "bbox": null
+        }
+      ],
+      "record_id": "qcc-bad9159d1a3a75be5976",
+      "match_status": "NAME_MATCH",
+      "risk_assessment": {
+        "level": "REVIEW",
+        "label": "有记录·待核验",
+        "factors": [
+          {
+            "name": "失信信息",
+            "count": 0
+          },
+          {
+            "name": "被执行人",
+            "count": 0
+          },
+          {
+            "name": "限制高消费",
+            "count": 0
+          },
+          {
+            "name": "终本案件",
+            "count": 0
+          },
+          {
+            "name": "裁判文书",
+            "count": 81
+          },
+          {
+            "name": "立案信息",
+            "count": 150
+          },
+          {
+            "name": "开庭公告",
+            "count": 152
+          },
+          {
+            "name": "法院公告",
+            "count": 1
+          },
+          {
+            "name": "送达公告",
+            "count": 0
+          },
+          {
+            "name": "破产重整",
+            "count": 0
+          },
+          {
+            "name": "股权冻结",
+            "count": 0
+          },
+          {
+            "name": "司法拍卖",
+            "count": 0
+          },
+          {
+            "name": "询价评估",
+            "count": 0
+          },
+          {
+            "name": "诉前调解",
+            "count": 31
+          },
+          {
+            "name": "限制出境",
+            "count": 0
+          },
+          {
+            "name": "行政处罚",
+            "count": 1
+          },
+          {
+            "name": "经营异常",
+            "count": 0
+          },
+          {
+            "name": "严重违法",
+            "count": 0
+          },
+          {
+            "name": "环保处罚",
+            "count": 0
+          },
+          {
+            "name": "税务非正常户",
+            "count": 0
+          },
+          {
+            "name": "欠税公告",
+            "count": 0
+          },
+          {
+            "name": "税收违法",
+            "count": 0
+          },
+          {
+            "name": "惩戒名单",
+            "count": 0
+          },
+          {
+            "name": "违约事项",
+            "count": 0
+          },
+          {
+            "name": "担保信息",
+            "count": 0
+          },
+          {
+            "name": "股权出质",
+            "count": 0
+          },
+          {
+            "name": "股权质押",
+            "count": 0
+          },
+          {
+            "name": "动产抵押",
+            "count": 0
+          },
+          {
+            "name": "土地抵押",
+            "count": 0
+          },
+          {
+            "name": "简易注销",
+            "count": 0
+          },
+          {
+            "name": "注销备案",
+            "count": 0
+          },
+          {
+            "name": "清算信息",
+            "count": 0
+          },
+          {
+            "name": "劳动仲裁",
+            "count": 0
+          },
+          {
+            "name": "公示催告",
+            "count": 0
+          },
+          {
+            "name": "财产悬赏公告",
+            "count": 0
+          }
+        ],
+        "evidence": [],
+        "failures": [],
+        "checked_at": "2026-11-06T07:08:52.347492+00:00",
+        "method_version": "enterprise-review-priority-v1",
+        "scope": "企业当前结构化风险信息辅助筛查；未覆盖新闻舆情或完整尽调，不是信用评级，不作自动准入决定。",
+        "rule": "登记状态为注销/吊销，或当前失信/严重违法明细可验证时标红；仅有计数、诉讼或关联关系不直接标红。"
+      }
+    }
+  ],
+  "companies": [
+    {
+      "source_title": "企查查 · 工商登记",
+      "source_url": "https://www.qcc.com/web/search?key=%E4%BC%81%E6%9F%A5%E6%9F%A5%E7%A7%91%E6%8A%80%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+      "as_of": "2026-11-06",
+      "source_kind": "qcc",
+      "source_tool": "get_company_registration_info",
+      "id": "qcc-bad9159d1a3a75be5976",
+      "name": "企查查科技股份有限公司",
+      "entity_type": "ORGANIZATION",
+      "credit_code": "91320594088140947F",
+      "registration_status": "在业",
+      "legal_representative": "陈德强",
+      "registered_address": "中国（江苏）自由贸易试验区苏州片区苏州工业园区汇智街8号",
+      "registered_capital": "36225万元",
+      "established_on": "2014-03-12",
+      "risk_assessment": {
+        "level": "REVIEW",
+        "label": "有记录·待核验",
+        "factors": [
+          {
+            "name": "失信信息",
+            "count": 0
+          },
+          {
+            "name": "被执行人",
+            "count": 0
+          },
+          {
+            "name": "限制高消费",
+            "count": 0
+          },
+          {
+            "name": "终本案件",
+            "count": 0
+          },
+          {
+            "name": "裁判文书",
+            "count": 81
+          },
+          {
+            "name": "立案信息",
+            "count": 150
+          },
+          {
+            "name": "开庭公告",
+            "count": 152
+          },
+          {
+            "name": "法院公告",
+            "count": 1
+          },
+          {
+            "name": "送达公告",
+            "count": 0
+          },
+          {
+            "name": "破产重整",
+            "count": 0
+          },
+          {
+            "name": "股权冻结",
+            "count": 0
+          },
+          {
+            "name": "司法拍卖",
+            "count": 0
+          },
+          {
+            "name": "询价评估",
+            "count": 0
+          },
+          {
+            "name": "诉前调解",
+            "count": 31
+          },
+          {
+            "name": "限制出境",
+            "count": 0
+          },
+          {
+            "name": "行政处罚",
+            "count": 1
+          },
+          {
+            "name": "经营异常",
+            "count": 0
+          },
+          {
+            "name": "严重违法",
+            "count": 0
+          },
+          {
+            "name": "环保处罚",
+            "count": 0
+          },
+          {
+            "name": "税务非正常户",
+            "count": 0
+          },
+          {
+            "name": "欠税公告",
+            "count": 0
+          },
+          {
+            "name": "税收违法",
+            "count": 0
+          },
+          {
+            "name": "惩戒名单",
+            "count": 0
+          },
+          {
+            "name": "违约事项",
+            "count": 0
+          },
+          {
+            "name": "担保信息",
+            "count": 0
+          },
+          {
+            "name": "股权出质",
+            "count": 0
+          },
+          {
+            "name": "股权质押",
+            "count": 0
+          },
+          {
+            "name": "动产抵押",
+            "count": 0
+          },
+          {
+            "name": "土地抵押",
+            "count": 0
+          },
+          {
+            "name": "简易注销",
+            "count": 0
+          },
+          {
+            "name": "注销备案",
+            "count": 0
+          },
+          {
+            "name": "清算信息",
+            "count": 0
+          },
+          {
+            "name": "劳动仲裁",
+            "count": 0
+          },
+          {
+            "name": "公示催告",
+            "count": 0
+          },
+          {
+            "name": "财产悬赏公告",
+            "count": 0
+          }
+        ],
+        "evidence": [],
+        "failures": [],
+        "checked_at": "2026-11-06T07:08:52.347492+00:00",
+        "method_version": "enterprise-review-priority-v1",
+        "scope": "企业当前结构化风险信息辅助筛查；未覆盖新闻舆情或完整尽调，不是信用评级，不作自动准入决定。",
+        "rule": "登记状态为注销/吊销，或当前失信/严重违法明细可验证时标红；仅有计数、诉讼或关联关系不直接标红。"
+      }
+    }
+  ],
+  "relationships": [],
+  "findings": [],
+  "entity_graph": {
+    "nodes": [
+      {
+        "id": "contract",
+        "label": "企查查接口验收（隔离测试）",
+        "kind": "contract",
+        "status": "当前版本"
+      },
+      {
+        "id": "party-bad9159d1a3a",
+        "label": "企查查科技股份有限公司",
+        "kind": "party",
+        "status": "待核验主体",
+        "risk_level": "REVIEW"
+      }
+    ],
+    "edges": [
+      {
+        "source": "contract",
+        "target": "party-bad9159d1a3a",
+        "label": "识别候选",
+        "kind": "EVIDENCE"
+      }
+    ]
+  },
+  "clause_graph": {
+    "nodes": [],
+    "edges": []
+  },
+  "warnings": [],
+  "audit": {
+    "imported_by": 1,
+    "imported_at": "2026-11-06T07:08:52.353135+00:00",
+    "revision": "4f1b63d69e7845fd9e160f008700b76b",
+    "lookups": [
+      {
+        "company_id": "qcc-bad9159d1a3a75be5976",
+        "company_name": "企查查科技股份有限公司",
+        "fetched_at": "2026-11-06T07:08:49.223867+00:00",
+        "tools": [
+          {
+            "name": "工商登记",
+            "status": "SUCCESS",
+            "count": 1
+          },
+          {
+            "name": "风险概况",
+            "status": "SUCCESS",
+            "count": 35
+          }
+        ],
+        "partial": false,
+        "include_relations_done": false,
+        "risk_verified": false,
+        "risk_assessment": {
+          "level": "REVIEW",
+          "label": "有记录·待核验",
+          "factors": [
+            {
+              "name": "失信信息",
+              "count": 0
+            },
+            {
+              "name": "被执行人",
+              "count": 0
+            },
+            {
+              "name": "限制高消费",
+              "count": 0
+            },
+            {
+              "name": "终本案件",
+              "count": 0
+            },
+            {
+              "name": "裁判文书",
+              "count": 81
+            },
+            {
+              "name": "立案信息",
+              "count": 150
+            },
+            {
+              "name": "开庭公告",
+              "count": 152
+            },
+            {
+              "name": "法院公告",
+              "count": 1
+            },
+            {
+              "name": "送达公告",
+              "count": 0
+            },
+            {
+              "name": "破产重整",
+              "count": 0
+            },
+            {
+              "name": "股权冻结",
+              "count": 0
+            },
+            {
+              "name": "司法拍卖",
+              "count": 0
+            },
+            {
+              "name": "询价评估",
+              "count": 0
+            },
+            {
+              "name": "诉前调解",
+              "count": 31
+            },
+            {
+              "name": "限制出境",
+              "count": 0
+            },
+            {
+              "name": "行政处罚",
+              "count": 1
+            },
+            {
+              "name": "经营异常",
+              "count": 0
+            },
+            {
+              "name": "严重违法",
+              "count": 0
+            },
+            {
+              "name": "环保处罚",
+              "count": 0
+            },
+            {
+              "name": "税务非正常户",
+              "count": 0
+            },
+            {
+              "name": "欠税公告",
+              "count": 0
+            },
+            {
+              "name": "税收违法",
+              "count": 0
+            },
+            {
+              "name": "惩戒名单",
+              "count": 0
+            },
+            {
+              "name": "违约事项",
+              "count": 0
+            },
+            {
+              "name": "担保信息",
+              "count": 0
+            },
+            {
+              "name": "股权出质",
+              "count": 0
+            },
+            {
+              "name": "股权质押",
+              "count": 0
+            },
+            {
+              "name": "动产抵押",
+              "count": 0
+            },
+            {
+              "name": "土地抵押",
+              "count": 0
+            },
+            {
+              "name": "简易注销",
+              "count": 0
+            },
+            {
+              "name": "注销备案",
+              "count": 0
+            },
+            {
+              "name": "清算信息",
+              "count": 0
+            },
+            {
+              "name": "劳动仲裁",
+              "count": 0
+            },
+            {
+              "name": "公示催告",
+              "count": 0
+            },
+            {
+              "name": "财产悬赏公告",
+              "count": 0
+            }
+          ],
+          "evidence": [],
+          "failures": [],
+          "checked_at": "2026-11-06T07:08:52.347492+00:00",
+          "method_version": "enterprise-review-priority-v1",
+          "scope": "企业当前结构化风险信息辅助筛查；未覆盖新闻舆情或完整尽调，不是信用评级，不作自动准入决定。",
+          "rule": "登记状态为注销/吊销，或当前失信/严重违法明细可验证时标红；仅有计数、诉讼或关联关系不直接标红。"
+        },
+        "coverage": "基础核验2项（登记、风险概况）；关联资料按需额外4项；重点风险明细按需最多2项。每类最多30条，不自动翻页或递归查询。",
+        "party_id": "party-bad9159d1a3a",
+        "credit_code": "",
+        "queried_by": 1
+      }
+    ]
+  },
+  "provider": "local_evidence",
+  "external_lookup": "CONFIGURED",
+  "coverage": {
+    "company_records": 1,
+    "matched_records": 1,
+    "max_hops": 2,
+    "analyzed_clauses": 0,
+    "truncated": false
+  },
+  "method_reference": "https://www.sac.net.cn/flfg/zlgz/202307/t20230703_60669.html",
+  "limitations": [
+    "借鉴同一客户识别与关联关系管理方法，不代表证券业务合规认证。",
+    "企业关系来自企查查查询快照或标注来源的导入资料；受权限、数据时效和返回条数限制，不保证完整。",
+    "直接持股不等同于母子公司或实际控制；分支机构与子公司分别展示，不自行计算穿透持股。",
+    "名称匹配与印章关联均为候选，须结合信用代码核验；不鉴定签章真伪。",
+    "跨条款结果为确定性规则筛查线索，不是法律定论，不计入现有风险评分。"
+  ]
+}

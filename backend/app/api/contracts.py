@@ -5,25 +5,42 @@ from fastapi import APIRouter, File, Query, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, Response
 from sqlalchemy import func, select
 
-from app.api.dependencies import DB, CurrentUser
+from app.api.dependencies import DB, CurrentUser, ModelSettings
 from app.core.config import get_settings
 from app.core.errors import AppError
+from app.llm.factory import LLMFactory
 from app.models import Contract, ContractPage, ReviewTask, RiskFinding, VisualFinding
 from app.report.service import ReportService
 from app.repositories.contracts import RESULT_MODELS, contract_result, get_contract, serialize, version_rows
 from app.services.tasks import create_review_task
-from app.services.upload import save_upload
+from app.services.upload import save_ordered_image_uploads, save_upload
 
 router = APIRouter(tags=["合同与审核"])
 
 
 @router.post("/contracts/upload", status_code=201)
-async def upload(db: DB, user: CurrentUser, file: UploadFile = File(...)):
+async def upload(
+    db: DB,
+    user: CurrentUser,
+    file: UploadFile | None = File(None),
+    files: list[UploadFile] | None = File(None),
+):
+    batch = files or []
+    uploads = ([file] if file else []) + batch
     try:
-        contract = await save_upload(file, db, user)
+        if not uploads:
+            raise AppError("INVALID_FILE", "请选择合同文件")
+        if file and batch:
+            raise AppError("INVALID_FILE", "单份文档与多张图片不能同时上传")
+        contract = (
+            await save_ordered_image_uploads(batch, db, user)
+            if batch
+            else await save_upload(file, db, user)
+        )
         return serialize(contract, exclude={"stored_filename", "normalized_text"})
     finally:
-        await file.close()
+        for upload_file in uploads:
+            await upload_file.close()
 
 
 @router.get("/contracts")
@@ -95,7 +112,7 @@ def remove_contract(contract_id: int, db: DB, user: CurrentUser):
     original = (root / "contracts" / stored).resolve()
     if original.is_relative_to(root / "contracts"):
         original.unlink(missing_ok=True)
-    for kind in ("pages", "crops", "reports"):
+    for kind in ("pages", "crops", "reports", "relationships"):
         target = (root / kind / str(contract_id)).resolve()
         if target.is_relative_to(root / kind) and target.exists():
             shutil.rmtree(target)
@@ -104,7 +121,7 @@ def remove_contract(contract_id: int, db: DB, user: CurrentUser):
 
 @router.post("/contracts/{contract_id}/review", status_code=202)
 @router.post("/contracts/{contract_id}/re-review", status_code=202)
-def start_review(contract_id: int, request: Request, db: DB, user: CurrentUser):
+def start_review(contract_id: int, request: Request, db: DB, user: CurrentUser, config: ModelSettings):
     contract = get_contract(db, contract_id, user)
     if (
         db.scalar(
@@ -113,7 +130,7 @@ def start_review(contract_id: int, request: Request, db: DB, user: CurrentUser):
         or 0
     ) >= 20:
         raise AppError("QUEUE_FULL", "本地审核队列已满，请稍后重试", 429)
-    task = create_review_task(db, contract)
+    task = create_review_task(db, contract, LLMFactory.create(config))
     request.app.state.task_runner.submit(contract_id, task.id)
     return serialize(task)
 

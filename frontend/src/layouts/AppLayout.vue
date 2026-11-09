@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
   LayoutDashboard,
@@ -17,9 +17,12 @@ import {
   LogOut,
   ChevronRight,
   CircleHelp,
+  Cpu,
+  BriefcaseBusiness,
 } from 'lucide-vue-next'
 import { useAuthStore } from '../stores/auth'
 import { useSystemStore } from '../stores/system'
+import ModelSwitcher from '../components/ModelSwitcher.vue'
 const route = useRoute(),
   router = useRouter(),
   auth = useAuthStore(),
@@ -27,8 +30,10 @@ const route = useRoute(),
 const open = ref(false),
   search = ref(''),
   offline = ref(!navigator.onLine)
+const immersive = computed(() => route.name === 'compute-dashboard')
 const navigation = [
-  { path: '/', label: '智能总览', icon: LayoutDashboard },
+  { path: '/', label: '算力资源大屏', icon: Cpu },
+  { path: '/overview', label: '智能总览', icon: LayoutDashboard },
   { path: '/review', label: '合同智能审核', icon: ScanText },
   { path: '/contracts', label: '合同管理', icon: Files },
   { path: '/risk-rules', label: '风险规则库', icon: ShieldCheck },
@@ -70,7 +75,7 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <div class="app-shell">
+  <div class="app-shell" :class="{ 'compute-mode': immersive }">
     <a class="skip-link" href="#main-content">跳转到主内容</a>
     <button v-if="open" class="sidebar-scrim" aria-label="关闭导航" @click="open = false"></button>
     <aside class="sidebar" :class="{ open }">
@@ -131,8 +136,19 @@ onBeforeUnmount(() => {
           <span class="muted">工作空间</span>
           <ChevronRight :size="14" />
           <strong>{{ route.meta.title }}</strong>
+          <nav class="workspace-switch" aria-label="工作空间切换">
+            <router-link to="/" :class="{ active: immersive }" aria-label="算力大屏">
+              <Cpu :size="15" />
+              <span>算力大屏</span>
+            </router-link>
+            <router-link to="/overview" :class="{ active: !immersive }" aria-label="业务工作台">
+              <BriefcaseBusiness :size="15" />
+              <span>业务工作台</span>
+            </router-link>
+          </nav>
         </div>
         <div class="header-actions">
+          <ModelSwitcher compact />
           <form class="global-search" @submit.prevent="searchContracts">
             <Search :size="17" />
             <input v-model="search" aria-label="全局搜索合同" placeholder="搜索合同名称..." maxlength="100" />
@@ -170,10 +186,14 @@ onBeforeUnmount(() => {
       <div v-if="offline" class="offline-banner" role="status">
         当前网络离线。若本机服务仍运行，Mock 审核与本地 OCR 可继续使用。
       </div>
-      <main id="main-content" tabindex="-1" class="main-content">
-        <router-view v-slot="{ Component }"><component :is="Component" :key="route.path" /></router-view>
+      <main id="main-content" tabindex="-1" class="main-content" :class="{ 'compute-content': immersive }">
+        <router-view v-slot="{ Component }">
+          <transition name="workspace-route" mode="out-in">
+            <component :is="Component" :key="route.path" />
+          </transition>
+        </router-view>
       </main>
-      <footer class="app-footer">
+      <footer v-if="!immersive" class="app-footer">
         <span>SmartContractReview · 企业合同智能审核与风险预警系统</span>
         <span>所有审核结论均需专业法务确认</span>
       </footer>

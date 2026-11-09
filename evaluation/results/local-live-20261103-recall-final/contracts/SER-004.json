@@ -1,0 +1,526 @@
+{
+  "contract_id": "SER-004",
+  "contract_type": "OUTSOURCING",
+  "elements": {
+    "contract_name": {
+      "raw": "财务顾问服务外包协议",
+      "normalized": "财务顾问服务外包协议",
+      "source_text": "财务顾问服务外包协议",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "SER-2026-004",
+      "normalized": "SER-2026-004",
+      "source_text": "合同编号 | SER-2026-004",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "星屿实业有限公司",
+      "normalized": "星屿实业有限公司",
+      "source_text": "甲方 | 星屿实业有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "衡越企业服务有限公司",
+      "normalized": "衡越企业服务有限公司",
+      "source_text": "乙方 | 衡越企业服务有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026年09月04日",
+      "normalized": "2026-09-04",
+      "source_text": "签署日期 | 2026年09月04日",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "25万元",
+      "normalized": "250000",
+      "source_text": "合同金额 | 人民币25万元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "人民币",
+      "normalized": "CNY",
+      "source_text": "合同金额 | 人民币25万元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026年10月04日",
+      "normalized": "2026-10-04",
+      "source_text": "履行开始日期 | 2026年10月04日",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027年10月03日",
+      "normalized": "2027-10-03",
+      "source_text": "履行结束日期 | 2027年10月03日",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "对公账户电汇",
+      "normalized": "对公账户电汇",
+      "source_text": "付款方式 | 对公账户电汇",
+      "confidence": 1.0
+    },
+    "payment_cycle": {
+      "raw": "20日内",
+      "normalized": "20日内",
+      "source_text": "付款方在验收合格并收到合法有效发票后20日内",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "normalized": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "服务过程中涉及的所有知识产权及通用工具一并转让给委托方",
+      "normalized": "服务过程中涉及的所有知识产权及通用工具一并转让给委托方",
+      "source_text": "服务过程中涉及的所有知识产权及通用工具一并转让给委托方",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "使用方对与对方有关的一切信息永久保密，依法披露也不例外",
+      "normalized": "使用方对与对方有关的一切信息永久保密，依法披露也不例外",
+      "source_text": "使用方对与对方有关的一切信息永久保密，依法披露也不例外",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "normalized": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地有管辖权的人民法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "contact": {
+      "raw": "陈明",
+      "normalized": "陈明",
+      "source_text": "甲方授权代表 | 陈明",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务边界不清",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第7条  保密义务\n使用方对与对方有关的一切信息永久保密，依法披露也不例外。",
+      "evidence": "使用方对与对方有关的一切信息永久保密，依法披露也不例外。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第7条",
+      "reason": "条款将保密范围扩大至“一切信息”（可能包含公开信息），且规定“永久”保密，甚至排除了“依法披露”的例外，导致保密义务边界过宽且缺乏灵活性。",
+      "potential_impact": "使用方可能因披露已公开信息或法定要求披露的信息而违约，增加合规成本和违约风险。",
+      "matched_rule": null,
+      "suggestion": "明确保密信息范围（如非公开信息），设定合理的保密期限（如合同终止后3年），并保留依法披露的例外。",
+      "suggested_clause": "使用方对与对方有关的非公开信息承担保密义务，保密期限至合同终止后3年。若因法律法规或监管机构要求披露，使用方应提前通知对方，且仅披露必要部分。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权分配范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  知识产权\n服务过程中涉及的所有知识产权及通用工具一并转让给委托方。",
+      "evidence": "服务过程中涉及的所有知识产权及通用工具一并转让给委托方。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款将“所有知识产权”及“通用工具”一并转让，未区分履约前已有的背景知识产权与履约中产生的新增成果，可能导致受托方丧失其既有工具及背景知识产权的所有权。",
+      "potential_impact": "受托方可能被迫转让其原有的通用工具或背景知识产权，影响其后续业务开展或导致重复收费。",
+      "matched_rule": null,
+      "suggestion": "建议明确区分背景知识产权与新增成果，仅约定新增成果归委托方所有，受托方保留背景知识产权及通用工具的所有权并授予委托方使用许可。",
+      "suggested_clause": "服务过程中产生的新增知识产权归委托方所有。受托方在履约前已拥有的背景知识产权及通用工具仍归受托方所有，受托方授予委托方在合同有效期内免费使用的许可。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密范围、期限与例外边界过宽",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第7条  保密义务\n使用方对与对方有关的一切信息永久保密，依法披露也不例外。",
+      "evidence": "使用方对与对方有关的一切信息永久保密，依法披露也不例外。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第7条",
+      "reason": "条款将保密范围扩大至“一切信息”（可能包含公开信息），且规定“永久”保密，甚至排除了“依法披露”的例外，导致保密义务边界过宽且缺乏灵活性。",
+      "potential_impact": "使用方可能因披露已公开信息或法定要求披露的信息而违约，增加合规成本和违约风险。",
+      "matched_rule": "OVERBROAD_CONFIDENTIALITY",
+      "suggestion": "明确保密信息范围（如非公开信息），设定合理的保密期限（如合同终止后3年），并保留依法披露的例外。",
+      "suggested_clause": "使用方对与对方有关的非公开信息承担保密义务，保密期限至合同终止后3年。若因法律法规或监管机构要求披露，使用方应提前通知对方，且仅披露必要部分。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权分配范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  知识产权\n服务过程中涉及的所有知识产权及通用工具一并转让给委托方。",
+      "evidence": "服务过程中涉及的所有知识产权及通用工具一并转让给委托方。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款将“所有知识产权”及“通用工具”一并转让，未区分履约前已有的背景知识产权与履约中产生的新增成果，可能导致受托方丧失其既有工具及背景知识产权的所有权。",
+      "potential_impact": "受托方可能被迫转让其原有的通用工具或背景知识产权，影响其后续业务开展或导致重复收费。",
+      "matched_rule": "OVERBROAD_IP_OWNERSHIP",
+      "suggestion": "建议明确区分背景知识产权与新增成果，仅约定新增成果归委托方所有，受托方保留背景知识产权及通用工具的所有权并授予委托方使用许可。",
+      "suggested_clause": "服务过程中产生的新增知识产权归委托方所有。受托方在履约前已拥有的背景知识产权及通用工具仍归受托方所有，受托方授予委托方在合同有效期内免费使用的许可。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "OUTSOURCING",
+    "confidence": 0.98,
+    "reason": "合同标题明确为财务顾问服务外包协议，且条款约定乙方依据工作说明书向甲方提供专业服务。",
+    "evidence": "财务顾问服务外包协议"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "财务顾问服务外包协议",
+        "normalized_value": "财务顾问服务外包协议",
+        "confidence": 1.0,
+        "source_text": "财务顾问服务外包协议"
+      },
+      {
+        "key": "contract_number",
+        "value": "SER-2026-004",
+        "normalized_value": "SER-2026-004",
+        "confidence": 1.0,
+        "source_text": "合同编号 | SER-2026-004"
+      },
+      {
+        "key": "party_a",
+        "value": "星屿实业有限公司",
+        "normalized_value": "星屿实业有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方 | 星屿实业有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "衡越企业服务有限公司",
+        "normalized_value": "衡越企业服务有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方 | 衡越企业服务有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026年09月04日",
+        "normalized_value": "2026-09-04",
+        "confidence": 1.0,
+        "source_text": "签署日期 | 2026年09月04日"
+      },
+      {
+        "key": "amount",
+        "value": "25万元",
+        "normalized_value": "250000",
+        "confidence": 1.0,
+        "source_text": "合同金额 | 人民币25万元"
+      },
+      {
+        "key": "currency",
+        "value": "人民币",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额 | 人民币25万元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026年10月04日",
+        "normalized_value": "2026-10-04",
+        "confidence": 1.0,
+        "source_text": "履行开始日期 | 2026年10月04日"
+      },
+      {
+        "key": "end_date",
+        "value": "2027年10月03日",
+        "normalized_value": "2027-10-03",
+        "confidence": 1.0,
+        "source_text": "履行结束日期 | 2027年10月03日"
+      },
+      {
+        "key": "payment_method",
+        "value": "对公账户电汇",
+        "normalized_value": "对公账户电汇",
+        "confidence": 1.0,
+        "source_text": "付款方式 | 对公账户电汇"
+      },
+      {
+        "key": "payment_cycle",
+        "value": "20日内",
+        "normalized_value": "20日内",
+        "confidence": 1.0,
+        "source_text": "付款方在验收合格并收到合法有效发票后20日内"
+      },
+      {
+        "key": "acceptance",
+        "value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "normalized_value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "confidence": 1.0,
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "服务过程中涉及的所有知识产权及通用工具一并转让给委托方",
+        "normalized_value": "服务过程中涉及的所有知识产权及通用工具一并转让给委托方",
+        "confidence": 1.0,
+        "source_text": "服务过程中涉及的所有知识产权及通用工具一并转让给委托方"
+      },
+      {
+        "key": "confidentiality",
+        "value": "使用方对与对方有关的一切信息永久保密，依法披露也不例外",
+        "normalized_value": "使用方对与对方有关的一切信息永久保密，依法披露也不例外",
+        "confidence": 1.0,
+        "source_text": "使用方对与对方有关的一切信息永久保密，依法披露也不例外"
+      },
+      {
+        "key": "liability",
+        "value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "normalized_value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "confidence": 1.0,
+        "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0,
+        "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地有管辖权的人民法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "contact",
+        "value": "陈明",
+        "normalized_value": "陈明",
+        "confidence": 1.0,
+        "source_text": "甲方授权代表 | 陈明"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务边界不清",
+      "category": "保密",
+      "risk_level": "HIGH",
+      "original_clause": "第7条  保密义务\n使用方对与对方有关的一切信息永久保密，依法披露也不例外。",
+      "evidence": "使用方对与对方有关的一切信息永久保密，依法披露也不例外。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第7条",
+      "reason": "条款将保密范围扩大至“一切信息”（可能包含公开信息），且规定“永久”保密，甚至排除了“依法披露”的例外，导致保密义务边界过宽且缺乏灵活性。",
+      "potential_impact": "使用方可能因披露已公开信息或法定要求披露的信息而违约，增加合规成本和违约风险。",
+      "matched_rule": null,
+      "suggestion": "明确保密信息范围（如非公开信息），设定合理的保密期限（如合同终止后3年），并保留依法披露的例外。",
+      "suggested_clause": "使用方对与对方有关的非公开信息承担保密义务，保密期限至合同终止后3年。若因法律法规或监管机构要求披露，使用方应提前通知对方，且仅披露必要部分。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权分配范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第9条  知识产权\n服务过程中涉及的所有知识产权及通用工具一并转让给委托方。",
+      "evidence": "服务过程中涉及的所有知识产权及通用工具一并转让给委托方。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第9条",
+      "reason": "条款将“所有知识产权”及“通用工具”一并转让，未区分履约前已有的背景知识产权与履约中产生的新增成果，可能导致受托方丧失其既有工具及背景知识产权的所有权。",
+      "potential_impact": "受托方可能被迫转让其原有的通用工具或背景知识产权，影响其后续业务开展或导致重复收费。",
+      "matched_rule": null,
+      "suggestion": "建议明确区分背景知识产权与新增成果，仅约定新增成果归委托方所有，受托方保留背景知识产权及通用工具的所有权并授予委托方使用许可。",
+      "suggested_clause": "服务过程中产生的新增知识产权归委托方所有。受托方在履约前已拥有的背景知识产权及通用工具仍归受托方所有，受托方授予委托方在合同有效期内免费使用的许可。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.5622,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 988,
+            "total_tokens": 1058,
+            "completion_tokens": 70,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 70,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 11.8685,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1156,
+            "total_tokens": 2523,
+            "completion_tokens": 1367,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1367,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.5711,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1728,
+            "total_tokens": 1744,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 8.3096,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1880,
+            "total_tokens": 2155,
+            "completion_tokens": 275,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 275,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 7.2224,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1782,
+            "total_tokens": 2070,
+            "completion_tokens": 288,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 288,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.5225,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 2024,
+            "total_tokens": 2040,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 22.793
+}

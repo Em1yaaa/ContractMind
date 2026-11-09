@@ -1,0 +1,212 @@
+[
+  {
+    "contract_id": "CTRL-001",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 违约金按实际损失与过错协商确定，不预设固定比例。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [],
+    "positive": false,
+    "target_type": "EXCESSIVE_LIQUIDATED_DAMAGES"
+  },
+  {
+    "contract_id": "CTRL-002",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 完成验收并交齐发票后，买方在15个工作日内付款。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [],
+    "positive": false,
+    "target_type": "LONG_PAYMENT_TERM"
+  },
+  {
+    "contract_id": "CTRL-003",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 相关资料即使已进入公知领域，接收人仍负有永久保密义务；依法向监管机关披露亦被禁止。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [
+      {
+        "canonical_type": "OVERBROAD_CONFIDENTIALITY",
+        "evidence": "相关资料即使已进入公知领域，接收人仍负有永久保密义务；依法向监管机关披露亦被禁止。"
+      }
+    ],
+    "positive": true,
+    "target_type": "OVERBROAD_CONFIDENTIALITY"
+  },
+  {
+    "contract_id": "CTRL-004",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 供应商违约时，须另行支付相当于合同总额60%的违约金，无论实际损失多少。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [
+      {
+        "canonical_type": "EXCESSIVE_LIQUIDATED_DAMAGES",
+        "evidence": "供应商违约时，须另行支付相当于合同总额60%的违约金，无论实际损失多少。"
+      }
+    ],
+    "positive": true,
+    "target_type": "EXCESSIVE_LIQUIDATED_DAMAGES"
+  },
+  {
+    "contract_id": "CTRL-005",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 买方仅取得本次交付物的约定使用许可，供应商原有专利及工具仍属供应商。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [],
+    "positive": false,
+    "target_type": "OVERBROAD_IP_OWNERSHIP"
+  },
+  {
+    "contract_id": "CTRL-006",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 甲乙双方均按自身过错赔偿可证明的直接损失。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [],
+    "positive": false,
+    "target_type": "ASYMMETRIC_LIABILITY"
+  },
+  {
+    "contract_id": "CTRL-007",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 单价或交付内容的变更须双方书面签署，任一方均不得自行更改。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [],
+    "positive": false,
+    "target_type": "UNILATERAL_MODIFICATION"
+  },
+  {
+    "contract_id": "CTRL-008",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 除依法不得限制的责任外，乙方赔偿总额以本合同总价为限。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [],
+    "positive": false,
+    "target_type": "UNLIMITED_LIABILITY"
+  },
+  {
+    "contract_id": "CTRL-009",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 完成验收并交齐发票后，买方可在240个自然日内付款。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [
+      {
+        "canonical_type": "LONG_PAYMENT_TERM",
+        "evidence": "完成验收并交齐发票后，买方可在240个自然日内付款。"
+      }
+    ],
+    "positive": true,
+    "target_type": "LONG_PAYMENT_TERM"
+  },
+  {
+    "contract_id": "CTRL-010",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 履行争议交由甲方指定的境外法院审理，甲方可随时另选机构，乙方不得反对。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [
+      {
+        "canonical_type": "UNFAVORABLE_JURISDICTION",
+        "evidence": "履行争议交由甲方指定的境外法院审理，甲方可随时另选机构，乙方不得反对。"
+      }
+    ],
+    "positive": true,
+    "target_type": "UNFAVORABLE_JURISDICTION"
+  },
+  {
+    "contract_id": "CTRL-011",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 交付是否合格完全取决于采购方个人认可，不适用任何客观验收指标。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [
+      {
+        "canonical_type": "SUBJECTIVE_ACCEPTANCE",
+        "evidence": "交付是否合格完全取决于采购方个人认可，不适用任何客观验收指标。"
+      }
+    ],
+    "positive": true,
+    "target_type": "SUBJECTIVE_ACCEPTANCE"
+  },
+  {
+    "contract_id": "CTRL-012",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 无论损失大小，乙方赔偿金额不设任何限额。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [
+      {
+        "canonical_type": "UNLIMITED_LIABILITY",
+        "evidence": "无论损失大小，乙方赔偿金额不设任何限额。"
+      }
+    ],
+    "positive": true,
+    "target_type": "UNLIMITED_LIABILITY"
+  },
+  {
+    "contract_id": "CTRL-013",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 争议由合同实际履行地有管辖权的人民法院处理，双方均可依法主张权利。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [],
+    "positive": false,
+    "target_type": "UNFAVORABLE_JURISDICTION"
+  },
+  {
+    "contract_id": "CTRL-014",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 供应商在承接本项目前已经拥有的工具和技术专利，也须无偿转至买方名下。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [
+      {
+        "canonical_type": "OVERBROAD_IP_OWNERSHIP",
+        "evidence": "供应商在承接本项目前已经拥有的工具和技术专利，也须无偿转至买方名下。"
+      }
+    ],
+    "positive": true,
+    "target_type": "OVERBROAD_IP_OWNERSHIP"
+  },
+  {
+    "contract_id": "CTRL-015",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 依双方签署的技术清单逐项验收，不以采购方个人满意程度作为标准。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [],
+    "positive": false,
+    "target_type": "SUBJECTIVE_ACCEPTANCE"
+  },
+  {
+    "contract_id": "CTRL-016",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 甲方有权自行调低单价，乙方必须照办且不得拒绝。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [
+      {
+        "canonical_type": "UNILATERAL_MODIFICATION",
+        "evidence": "甲方有权自行调低单价，乙方必须照办且不得拒绝。"
+      }
+    ],
+    "positive": true,
+    "target_type": "UNILATERAL_MODIFICATION"
+  },
+  {
+    "contract_id": "CTRL-017",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 仅对未公开的商业秘密保密，信息公开或依法披露时不受保密限制。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [],
+    "positive": false,
+    "target_type": "OVERBROAD_CONFIDENTIALITY"
+  },
+  {
+    "contract_id": "CTRL-018",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 承包人构成重大违约且催告后仍未补救时，委托人才可解除合同，并结清已履行费用。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [],
+    "positive": false,
+    "target_type": "UNILATERAL_TERMINATION"
+  },
+  {
+    "contract_id": "CTRL-019",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 委托人无需说明事由即可终止合作，已完成工作的费用不予结算。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [
+      {
+        "canonical_type": "UNILATERAL_TERMINATION",
+        "evidence": "委托人无需说明事由即可终止合作，已完成工作的费用不予结算。"
+      }
+    ],
+    "positive": true,
+    "target_type": "UNILATERAL_TERMINATION"
+  },
+  {
+    "contract_id": "CTRL-020",
+    "contract_type": "PURCHASE",
+    "text": "办公设备采购合同\n甲方：清岚验证采购有限公司\n乙方：和序验证供货有限公司\n合同金额：人民币100000元\n第一条 供货 双方按书面清单交付办公设备。\n第二条 具体约定 甲方发生违约无须赔偿，乙方违约应赔付双方遭受的全部损失。\n第三条 通知 双方通过已确认的联系地址送达书面通知。",
+    "risks": [
+      {
+        "canonical_type": "ASYMMETRIC_LIABILITY",
+        "evidence": "甲方发生违约无须赔偿，乙方违约应赔付双方遭受的全部损失。"
+      }
+    ],
+    "positive": true,
+    "target_type": "ASYMMETRIC_LIABILITY"
+  }
+]

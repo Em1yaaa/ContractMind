@@ -1,0 +1,5 @@
+{
+  "status": "INTERRUPTED",
+  "reason": "Configured response_format=json_object returned empty classification templates or HTTP 500; generation succeeded for classification without response_format. Preserving failed run, using a separate compatibility run.",
+  "production_configuration_changed": false
+}

@@ -21,6 +21,13 @@ export interface ReviewTask {
   error_message: string | null
   started_at: string | null
   finished_at: string | null
+  result_snapshot: {
+    stage_results?: Record<
+      string,
+      { status: 'SUCCESS' | 'DEGRADED' | 'FAILED'; message: string; duration_seconds: number }
+    >
+    [key: string]: unknown
+  }
 }
 export interface Contract {
   id: number
@@ -133,6 +140,8 @@ export interface MissingClause {
   risk_level: Level
   reason: string
   recommended_clause: string
+  missing_type: 'KEY_REQUIRED_MISSING' | 'STANDARD_ITEM_MISSING'
+  missing_code: string
 }
 export interface Summary {
   overall_assessment?: string
@@ -145,6 +154,9 @@ export interface ScorePoint {
   points: number
   level?: Level
   confidence?: number
+  risk_type?: string
+  missing_type?: 'KEY_REQUIRED_MISSING' | 'STANDARD_ITEM_MISSING'
+  clause_number?: string
 }
 export interface ScoreBreakdown {
   grade?: string
@@ -152,6 +164,14 @@ export interface ScoreBreakdown {
   missing_clauses?: ScorePoint[]
   visual?: ScorePoint[]
   raw_total?: number
+  base_score?: number
+  high_count?: number
+  medium_count?: number
+  low_count?: number
+  clause_cap?: number
+  clause_caps_applied?: { clause_number: string; before: number; after: number }[]
+  risk_score_after_clause_caps?: number
+  final_score?: number
   cap?: number
   formula_version?: string
 }
@@ -169,6 +189,7 @@ export interface ContractDetail extends Contract {
   classification: { confidence?: number; reason?: string; evidence?: string }
 }
 export interface FocusTarget {
+  clauseId?: number
   page?: number | null
   bbox?: BBox | null
   evidence?: string
@@ -211,6 +232,18 @@ export interface Feedback {
   updated_at: string
   risk: Risk
 }
+export type ModelProvider = 'qwen' | 'local' | 'mock'
+export interface ModelProfiles {
+  default_provider: ModelProvider
+  server_session_id?: string
+  profiles: {
+    id: ModelProvider
+    label: string
+    model: string
+    configured: boolean
+    capabilities: { context_length: number; supports_thinking: boolean; supports_vision: boolean }
+  }[]
+}
 export interface SystemStatus {
   backend: { status: string }
   database: { status: string; engine: string }
@@ -228,7 +261,7 @@ export interface SystemStatus {
     }
   }
   ocr: { status: string; configured: string; active: string | null; fallback: boolean; detail: string }
-  vision: { status: string; provider: string; cv: string; detail: string }
+  vision: { status: string; provider: string; cv: string; vlm?: string; detail: string }
   settings: {
     provider: string
     model: string
@@ -236,9 +269,12 @@ export interface SystemStatus {
     api_key_configured: boolean
     mock_fallback: boolean
     max_upload_size_mb: number
+    max_image_upload_count: number
+    max_image_batch_size_mb: number
     chunk_size: number
     chunk_overlap: number
     vision_provider: string
+    timezone: string
   }
 }
 export interface Statistics {
@@ -267,7 +303,10 @@ export interface Evaluation {
   metrics: {
     classification_accuracy: number
     elements: { precision: number; recall: number; f1: number }
+    elements_exact?: { precision: number; recall: number; f1: number }
+    elements_normalized?: { precision: number; recall: number; f1: number }
     risks: { precision: number; recall: number; f1: number }
+    missing?: { precision: number; recall: number; f1: number }
   }
 }
 export interface RiskRule {

@@ -2,20 +2,20 @@
 
 **基于大模型的企业合同智能审核与风险预警系统**，面向 A24 比赛的完整 Windows 本机应用。产品界面名为 ContractMind。Vue 3 工作台连接真实 FastAPI 后端，支持 MySQL 8；无需模型密钥即可在 Mock 模式完成合同审核和真实扫描件 OCR。
 
-上传 DOCX / PDF / 图片 → 解析与 OCR → 签章候选定位 → 分类与要素 → 风险与标准比对 → 确定性评分 → 对话修订 → HTML / PDF 报告 → 人工反馈与评测。
+上传 DOCX / PDF / 单图或有序多图 → 解析与 OCR → 签章候选定位 → 分类与要素 → 风险与标准比对 → 确定性评分 → 对话修订 → HTML / PDF 报告 → 人工反馈与评测。
 
 > 当前机器演示地址：[工作台](http://127.0.0.1:5173)、[Swagger](http://127.0.0.1:8000/docs)。当前 `.env` 与模板均使用后端8000、前端5173。安装脚本不会覆盖已有 `.env`。
 
 ## 能力与验证范围
 
-- Word 段落和表格顺序解析，电子 / 扫描 / 混合 PDF 按页处理；真实 OCR 输出文字、置信度和坐标。
+- Word 段落和表格顺序解析，电子 / 扫描 / 混合 PDF 按页处理；多张合同照片支持自然排序、人工调序并按确认顺序合成 PDF；真实 OCR 输出文字、置信度和坐标。
 - 左原文、右审核结果，点击风险/要素/视觉候选定位；19 项要素、19 条初始规则、17 条企业标准、缺失提示和评分明细。
 - OpenCV 红章候选、签署区域与空白辅助检查；不鉴定印章真伪，不把笔画直接断言为有效签名。
 - Qwen / Local / Mock 统一 Provider，结构化输出校验、有限重试、明确降级、Prompt 版本与调用记录。
 - JWT 登录、管理员/审核员权限、历史审核版本、持久化任务进度、上下文对话、可复制修订建议、反馈 JSON/JSONL 导出。
 - 完整 Vue 页面、真实 Dashboard 数据、系统连接测试、合成评测入口、Windows 脚本和可选 Docker。
 
-已实际验证 Windows 上的 SQLite 全链路、独立 MySQL 8.0.26 迁移与审核、RapidOCR、42 项 pytest、4 项浏览器端到端测试以及 TypeScript / Vite 构建。详见 [完成报告](docs/COMPLETION_REPORT.md)。Qwen、本地推理服务、PaddleOCR 和视觉大模型适配已实现，未在本机连接真实服务验证。
+已实际验证 Windows 上的 SQLite 全链路、独立 MySQL 8.0.26 迁移与审核、RapidOCR、93 项 pytest、5 项浏览器端到端测试以及 TypeScript / Vite 构建。当前项目已连接 Qwen 兼容接口；自动回归固定使用 Mock，不产生真实模型费用。本地推理服务、PaddleOCR 和视觉大模型仍需在对应部署环境验证。详见 [完成报告](docs/COMPLETION_REPORT.md)。
 
 ## 架构与技术栈
 
@@ -68,6 +68,15 @@ powershell -ExecutionPolicy Bypass -File scripts/start_all.ps1
 
 停止脚本创建的服务：`powershell -ExecutionPolicy Bypass -File scripts/stop_all.ps1`。它校验 PID、启动时间和脚本路径，不会按端口杀其他项目。单独调试可在两个终端运行 `scripts/start_backend.ps1` 和 `scripts/start_frontend.ps1`。
 
+本机与校内服务器共用同一份代码，但使用完全独立的环境、端口、数据库和文件存储：
+
+| 环境 | 前端 | 后端 | 配置文件 | Python环境 |
+| --- | --- | --- | --- | --- |
+| 本机开发/比赛 | 5173 | 8000 | `.env` | `.venv` |
+| 校内服务器 | 5174 | 8001 | `.env.server` | `.venv-server` |
+
+本机完整说明见 [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md)。校内 Windows Server 2016部署见 [SERVER_DEPLOYMENT.md](SERVER_DEPLOYMENT.md)。服务器脚本不会操作已有5173、8000、7687端口或其他项目进程。
+
 默认账号由 `.env` 的 `DEMO_ADMIN_USERNAME` / `DEMO_ADMIN_PASSWORD` 创建。模板演示值为 **admin / Demo@2026!**，数据库仅保存 Argon2 哈希。seed 不覆盖已有用户密码。正式部署应在首次初始化前改掉演示密码，设置 `APP_ENV=production` 和至少 32 字符的随机 `JWT_SECRET_KEY`；`.env` 已忽略提交。
 
 ## MySQL 配置（正式数据库）
@@ -87,6 +96,37 @@ DATABASE_URL=mysql+pymysql://scr:YOUR_STRONG_PASSWORD@127.0.0.1:3306/smart_contr
 ```
 
 然后停止后端、运行 `powershell -ExecutionPolicy Bypass -File scripts/init_db.ps1`，再启动。SQLite 数据不会自动复制到 MySQL；切换后是独立数据库，需重新上传 Demo。SQLite 开发配置为 `DATABASE_URL=sqlite:///./storage/dev.db`，**不会在 MySQL 连接失败时悄悄切库**。
+
+也可以使用 `DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASSWORD`分字段配置。存在任一 `DB_*`连接字段时，系统要求字段完整并通过 SQLAlchemy `URL.create()`组装连接地址，避免特殊字符密码破坏 URL。
+
+本机数据库复制到服务器使用一次性快照：
+
+```powershell
+# 本机导出
+powershell -ExecutionPolicy Bypass -File scripts/database/export-local-db.ps1
+# 服务器导入
+powershell -ExecutionPolicy Bypass -File scripts/database/import-server-db.ps1 `
+  -SqlFile .\database\smart_contract_review.sql
+```
+
+两边数据库导入后各自独立，不连接、不实时同步。数据库不包含上传文件；需要服务器访问本机历史原件时，只能在确认脱敏后另行复制对应 `storage`子目录。
+
+## 校内服务器部署包
+
+推荐在本机双击 `一键生成校园网部署包.cmd`，生成包含数据库快照、预构建前端及离线运行环境的 ZIP。复制并解压到服务器后，双击 `一键部署到校园网服务器.cmd`；部署器会自动补齐缺失环境、配置独立 MySQL、启动服务并执行健康检查。
+
+在本机生成不含 `.env`、虚拟环境、`node_modules`、日志和上传文件的 ZIP：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/build-server-package.ps1
+# 已先导出数据库且确认允许放入部署包时：
+powershell -ExecutionPolicy Bypass -File scripts/build-server-package.ps1 -IncludeDatabaseDump
+# 目标服务器不能访问外网时，同时打包官方安装程序和 Python wheels：
+powershell -ExecutionPolicy Bypass -File scripts/build-server-package.ps1 `
+  -IncludeDatabaseDump -BundleOfflineRuntime
+```
+
+输出为 `dist-deploy/ContractMind-Server.zip`。服务器解压、配置、数据库导入、防火墙、启动和健康检查的顺序见 [SERVER_DEPLOYMENT.md](SERVER_DEPLOYMENT.md)。
 
 ## 三种模型模式
 
@@ -118,9 +158,13 @@ LOCAL_LLM_API_KEY=
 
 本地服务需要兼容 `POST /v1/chat/completions`；空 Key 允许，模型 ID 必填。修改 `.env` 后重启后端，进入系统设置测试。若服务不支持 JSON mode，设 `LLM_SUPPORTS_JSON=false`，仍执行结构校验。只有明确设置 `LLM_ALLOW_MOCK_FALLBACK=true` 才会在失败后切 Mock，页面/报告保留提示。[完整模型接口与故障说明](docs/LLM_PROVIDER.md)。
 
+模型任务采用独立输出预算：分类 1000、要素 2000、风险批次 2200、条款比对 900、总结 1400、聊天 1800 token，全局 `LLM_MAX_TOKENS` 仍作为上限和回退。风险审核按最多 4 个条款/4500 字符分批、最大并发 2；标准条款比对最大并发 3。任一批失败会把阶段标为 `DEGRADED`，继续保留成功批次、规则结果和证据。
+
+Qwen 采用逐任务思考策略：分类、要素、条款比对、总结和视觉关闭 Thinking；风险分析保留 Thinking，思考预算 1000 token，思考与答案合计最多 3200 token。合同助手单独可配置，默认思考预算 1200、总输出 3000。Qwen 请求使用 `max_completion_tokens`，Local 继续使用 `max_tokens`，Mock 不接收这些远程模型参数。
+
 ## OCR 与视觉
 
-模板 `OCR_PROVIDER=paddle`，`OCR_FALLBACK_PROVIDER=rapid`。基础安装包含已经验证可运行的 RapidOCR ONNX CPU 引擎及模型文件；Paddle 未安装时页面明确提示回退，不会用固定文字冒充 OCR。也可直接设 `OCR_PROVIDER=rapid`。启用 Paddle：在 `.venv` 内 `pip install -r backend/requirements-ocr.txt`，首次模型下载需网络，推荐比赛前在系统设置点击 OCR 测试。[OCR 文档](docs/OCR.md)。
+当前 Windows 演示配置使用 `OCR_PROVIDER=rapid`、`OCR_FALLBACK_PROVIDER=none`。基础安装包含已经验证可运行的 RapidOCR ONNX CPU 引擎及模型文件，因此它作为正式主引擎显示“已就绪”，不会被误报为降级。PaddleOCR 保留为未来可选增强：在 `.venv` 内安装 `backend/requirements-ocr.txt` 后，经真实扫描件对比验证再切换。[OCR 文档](docs/OCR.md)。
 
 默认视觉 AI 为 `none`，CV 候选检测仍工作。启用 Qwen 视觉需 `VISION_PROVIDER=qwen`、`QWEN_VISION_MODEL` 与 Key；本地视觉用 `VISION_PROVIDER=local`、`LOCAL_VISION_MODEL`；同时确认 `LLM_SUPPORTS_VISION=true`。候选可能误检；签名无法确认时为 `UNCERTAIN`，明显空白为 `MISSING`。主体匹配保守为 `UNVERIFIED`。DOCX 当前仅正文和表格，不分析其中图片。[视觉边界](docs/VISION_INSPECTION.md)。
 
@@ -141,7 +185,7 @@ pytest 使用独立临时数据库，并阻断真实模型 HTTP；不会删除�
 
 演示顺序：登录 → 智能总览 → 合同智能审核 → “扫描采购合同·签署异常” → 看 OCR 框和印章/签名候选 → 点击风险定位 → 标准条款比对 → 问“把违约责任上限改为合同金额的20%” → 下载 PDF → 标记反馈。详见 [5–8 分钟演示脚本](docs/DEMO_SCRIPT.md)。
 
-`evaluation/evaluation_result.json` 是实际计算的 10 份合成样本回归结果，不是业务准确率证明。A24 真实指标尚待独立专家标注测试集验证。
+`evaluation/evaluation_result.json` 是早期 10 份合成样本回归结果。`evaluation/datasets/contracts_v1` 新增了 30 份分层电子 DOCX 和离线评测运行器，但尚未执行真实 Qwen 全量评测。两者都不是业务准确率证明，A24 真实指标仍需独立专家标注测试集验证。详见 [评测设计](docs/EVALUATION.md)。
 
 ## Docker（可选）
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, Download, RefreshCw, ShieldCheck, ArrowRight, FileCheck2, Info } from 'lucide-vue-next'
 import { ElMessage } from 'element-plus'
@@ -17,6 +17,13 @@ import ContractChat from '../components/ContractChat.vue'
 import ContractViewer from '../components/ContractViewer.vue'
 import ReviewProgress from '../components/ReviewProgress.vue'
 import DashboardChart from '../components/DashboardChart.vue'
+import type { CitationTarget } from '../utils/chatCitations'
+const RelationshipAnalysis = defineAsyncComponent(() => import('../components/RelationshipAnalysis.vue'))
+const showRelationships = ref(false)
+function locateRelationship(target: FocusTarget) {
+  focus.value = target
+  showRelationships.value = false
+}
 const route = useRoute(),
   router = useRouter(),
   id = Number(route.params.id),
@@ -29,11 +36,18 @@ const route = useRoute(),
   reviewing = ref(false),
   exporting = ref(false),
   history = ref<ReviewTask[]>([]),
-  version = ref<number | undefined>(),
+  version = ref<number | undefined>(
+    Number.isSafeInteger(Number(route.query.version)) && Number(route.query.version) > 0
+      ? Number(route.query.version)
+      : undefined,
+  ),
   showWarnings = ref(false)
 let timeout: ReturnType<typeof setTimeout> | undefined,
   stopped = false
 const active = computed(() => detail.value?.task && ['PENDING', 'RUNNING'].includes(detail.value.task.status))
+const hasStageDetails = computed(() =>
+  Boolean(Object.keys(detail.value?.task?.result_snapshot?.stage_results || {}).length),
+)
 const counts = computed(() => ({
   HIGH: detail.value?.risks.filter((r) => r.risk_level === 'HIGH').length || 0,
   MEDIUM: detail.value?.risks.filter((r) => r.risk_level === 'MEDIUM').length || 0,
@@ -100,6 +114,25 @@ function locateClause(number: string) {
     evidence: clause?.clause_text,
   }
 }
+async function locateChatCitation(target: CitationTarget) {
+  if (target.reviewVersion !== detail.value?.review_version) {
+    version.value = target.reviewVersion
+    await load()
+  }
+  if (detail.value?.review_version !== target.reviewVersion) return
+  const clause = detail.value.clauses.find((c) => c.id === target.clauseId)
+  if (!clause) {
+    ElMessage.warning('当前审核版本中未找到该引用条款，请核对原文。')
+    return
+  }
+  focus.value = {
+    clauseId: clause.id,
+    page: clause.page_start,
+    bbox: clause.bbox,
+    clause: clause.clause_number,
+    evidence: clause.clause_text,
+  }
+}
 function locateVisual(finding: VisualFinding) {
   focus.value = { page: finding.page_number, bbox: finding.bbox, visualId: finding.id }
   tab.value = 'visual'
@@ -137,7 +170,13 @@ async function exportReport(format: string) {
     exporting.value = false
   }
 }
-onMounted(() => load())
+onMounted(async () => {
+  await load()
+  const clauseId = Number(route.query.clauseId)
+  if (Number.isSafeInteger(clauseId) && clauseId > 0 && detail.value) {
+    await locateChatCitation({ clauseId, reviewVersion: version.value || detail.value.review_version })
+  }
+})
 onBeforeUnmount(() => {
   stopped = true
   clearTimeout(timeout)
@@ -213,7 +252,10 @@ onBeforeUnmount(() => {
             <li v-for="warning in detail.warnings" :key="warning">{{ warning }}</li>
           </ul>
         </div>
-        <div v-if="detail.task && (active || detail.task.status === 'FAILED')" class="panel progress-panel">
+        <div
+          v-if="detail.task && (active || detail.task.status === 'FAILED' || hasStageDetails)"
+          class="panel progress-panel"
+        >
           <ReviewProgress :task="detail.task" />
         </div>
         <div class="review-workspace">
@@ -326,6 +368,16 @@ onBeforeUnmount(() => {
                     </li>
                   </ul>
                 </section>
+                <section class="summary-section">
+                  <div class="section-heading">
+                    <h4>关联风险辅助分析</h4>
+                    <el-button type="primary" plain @click="showRelationships = true">
+                      查看关联证据
+                      <ArrowRight :size="14" />
+                    </el-button>
+                  </div>
+                  <p class="muted">核对企业关系与跨条款线索，按需查看图谱，不改变当前评分。</p>
+                </section>
                 <el-collapse class="score-details">
                   <el-collapse-item title="查看确定性评分明细" name="score">
                     <div
@@ -340,7 +392,12 @@ onBeforeUnmount(() => {
                       <span>{{ point.name }}</span>
                       <b>+{{ point.points }}</b>
                     </div>
-                    <p class="muted">原始合计 {{ detail.score_breakdown.raw_total || 0 }}，上限 100 分。</p>
+                    <p class="muted">
+                      去重基础风险分 {{ detail.score_breakdown.base_score ?? 0 }}；同条款最高
+                      {{ detail.score_breakdown.clause_cap ?? 20 }} 分；含缺失项和视觉复核项后为
+                      {{ detail.score_breakdown.raw_total ?? 0 }} 分，常规上限
+                      {{ detail.score_breakdown.cap ?? 95 }} 分。
+                    </p>
                   </el-collapse-item>
                   <el-collapse-item title="合同分类依据" name="classification">
                     <p>{{ detail.classification.reason }}</p>
@@ -374,12 +431,28 @@ onBeforeUnmount(() => {
               <ContractChat
                 v-else-if="tab === 'chat'"
                 :contract-id="id"
+                :review-version="detail.review_version"
+                :clauses="detail.clauses"
+                :logical-pages="detail.pages.some((p) => p.extraction_method === 'DOCX_LOGICAL')"
                 :initial-question="question"
-                @locate="locateClause"
+                @locate="locateChatCitation"
               />
             </div>
           </section>
         </div>
+        <el-drawer
+          v-model="showRelationships"
+          title="关联证据工作区"
+          size="min(1080px, 100vw)"
+          destroy-on-close
+        >
+          <RelationshipAnalysis
+            v-if="showRelationships"
+            :contract-id="id"
+            :version="detail.review_version"
+            @locate="locateRelationship"
+          />
+        </el-drawer>
       </template>
     </StatePanel>
   </div>

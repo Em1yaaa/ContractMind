@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from sqlalchemy import select
 from sqlalchemy.inspection import inspect
 from sqlalchemy.orm import Session
@@ -15,6 +17,10 @@ from app.models import (
     User,
     VisualFinding,
 )
+from app.risk_engine.evidence import trim_risk_context
+from app.risk_engine.taxonomy import canonical_risk_name, canonical_risk_type
+from app.services.missing import canonical_missing_code, missing_type_for_result
+from app.services.timezone import project_isoformat
 
 RESULT_MODELS = {
     "pages": ContractPage,
@@ -28,11 +34,23 @@ RESULT_MODELS = {
 
 
 def serialize(entity, *, exclude: set[str] | None = None) -> dict:
-    return {
+    result = {
         attr.key: getattr(entity, attr.key)
         for attr in inspect(entity).mapper.column_attrs
         if attr.key not in (exclude or set())
     }
+    result = {
+        key: project_isoformat(value) if isinstance(value, datetime) else value
+        for key, value in result.items()
+    }
+    if isinstance(entity, RiskFinding):
+        result["risk_type"] = canonical_risk_type(entity.risk_type, entity.risk_name)
+        result["risk_name"] = canonical_risk_name(entity.risk_type, entity.risk_name)
+        result["original_clause"] = trim_risk_context(entity.original_clause, entity.evidence)
+    elif isinstance(entity, MissingClause):
+        result["missing_type"] = missing_type_for_result(entity.name, entity.reason)
+        result["missing_code"] = canonical_missing_code(entity.name)
+    return result
 
 
 def get_contract(db: Session, contract_id: int, user: User | None = None) -> Contract:

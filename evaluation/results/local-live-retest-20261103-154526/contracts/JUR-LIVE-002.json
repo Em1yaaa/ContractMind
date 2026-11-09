@@ -1,0 +1,400 @@
+{
+  "contract_id": "JUR-LIVE-002",
+  "contract_type": "PURCHASE",
+  "elements": {
+    "contract_name": {
+      "raw": "办公设备采购合同",
+      "normalized": "办公设备采购合同",
+      "source_text": "办公设备采购合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "JUR-LIVE-002",
+      "normalized": "JUR-LIVE-002",
+      "source_text": "合同编号：JUR-LIVE-002",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "清岚测试科技有限公司",
+      "normalized": "清岚测试科技有限公司",
+      "source_text": "甲方：清岚测试科技有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "和序测试服务有限公司",
+      "normalized": "和序测试服务有限公司",
+      "source_text": "乙方：和序测试服务有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026年10月1日",
+      "normalized": "2026-10-01",
+      "source_text": "签署日期：2026年10月1日",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "68000",
+      "normalized": "68000",
+      "source_text": "合同金额：人民币68000元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "人民币",
+      "normalized": "CNY",
+      "source_text": "合同金额：人民币68000元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026年11月1日",
+      "normalized": "2026-11-01",
+      "source_text": "履行开始日期：2026年11月1日",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027年10月31日",
+      "normalized": "2027-10-31",
+      "source_text": "履行结束日期：2027年10月31日",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "依据附件指标验收",
+      "normalized": "依据附件指标验收",
+      "source_text": "双方按照书面规格交付并依据附件指标验收",
+      "confidence": 0.9
+    },
+    "confidentiality": {
+      "raw": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+      "normalized": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+      "source_text": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外",
+      "normalized": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外",
+      "source_text": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "提交甲方指定的境外法院处理",
+      "normalized": "提交甲方指定的境外法院处理",
+      "source_text": "本合同争议只能提交甲方指定的境外法院处理",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "甲方指定的境外法院",
+      "normalized": "甲方指定的境外法院",
+      "source_text": "本合同争议只能提交甲方指定的境外法院处理",
+      "confidence": 0.9
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "UNFAVORABLE_JURISDICTION",
+      "risk_name": "管辖成本需核查",
+      "category": "争议",
+      "risk_level": "HIGH",
+      "original_clause": "第七条 争议解决 本合同争议只能提交甲方指定的境外法院处理，具体法院可由甲方单方指定，乙方不得就管辖提出异议。",
+      "evidence": "本合同争议只能提交甲方指定的境外法院处理，具体法院可由甲方单方指定，乙方不得就管辖提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第七条",
+      "reason": "争议解决机构由甲方单方指定且为境外法院，排除了乙方的异议权，可能导致乙方维权成本增加且程序不便。",
+      "potential_impact": "乙方在发生争议时面临较高的诉讼成本、时间成本及执行难度。",
+      "matched_rule": null,
+      "suggestion": "协商有实际联系且合理的法院或明确仲裁机构。",
+      "suggested_clause": "本合同争议提交双方所在地或合同履行地有管辖权的法院处理，或提交双方共同认可的仲裁机构仲裁。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNFAVORABLE_JURISDICTION",
+      "risk_name": "管辖成本需核查",
+      "category": "争议",
+      "risk_level": "HIGH",
+      "original_clause": "第七条 争议解决 本合同争议只能提交甲方指定的境外法院处理，具体法院可由甲方单方指定，乙方不得就管辖提出异议。",
+      "evidence": "本合同争议只能提交甲方指定的境外法院处理，具体法院可由甲方单方指定，乙方不得就管辖提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第七条",
+      "reason": "争议解决机构由甲方单方指定且为境外法院，排除了乙方的异议权，可能导致乙方维权成本增加且程序不便。",
+      "potential_impact": "乙方在发生争议时面临较高的诉讼成本、时间成本及执行难度。",
+      "matched_rule": "UNFAVORABLE_JURISDICTION",
+      "suggestion": "协商有实际联系且合理的法院或明确仲裁机构。",
+      "suggested_clause": "本合同争议提交双方所在地或合同履行地有管辖权的法院处理，或提交双方共同认可的仲裁机构仲裁。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [
+    "discarded_ungrounded_element:term"
+  ],
+  "classification": {
+    "contract_type": "PURCHASE",
+    "confidence": 1.0,
+    "reason": "合同标题及第一条明确约定甲方向乙方采购办公设备，符合采购合同特征。",
+    "evidence": "甲方向乙方采购办公设备"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "办公设备采购合同",
+        "normalized_value": "办公设备采购合同",
+        "confidence": 1.0,
+        "source_text": "办公设备采购合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "JUR-LIVE-002",
+        "normalized_value": "JUR-LIVE-002",
+        "confidence": 1.0,
+        "source_text": "合同编号：JUR-LIVE-002"
+      },
+      {
+        "key": "party_a",
+        "value": "清岚测试科技有限公司",
+        "normalized_value": "清岚测试科技有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方：清岚测试科技有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "和序测试服务有限公司",
+        "normalized_value": "和序测试服务有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方：和序测试服务有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026年10月1日",
+        "normalized_value": "2026-10-01",
+        "confidence": 1.0,
+        "source_text": "签署日期：2026年10月1日"
+      },
+      {
+        "key": "amount",
+        "value": "68000",
+        "normalized_value": "68000",
+        "confidence": 1.0,
+        "source_text": "合同金额：人民币68000元"
+      },
+      {
+        "key": "currency",
+        "value": "人民币",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额：人民币68000元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026年11月1日",
+        "normalized_value": "2026-11-01",
+        "confidence": 1.0,
+        "source_text": "履行开始日期：2026年11月1日"
+      },
+      {
+        "key": "end_date",
+        "value": "2027年10月31日",
+        "normalized_value": "2027-10-31",
+        "confidence": 1.0,
+        "source_text": "履行结束日期：2027年10月31日"
+      },
+      {
+        "key": "term",
+        "value": "2026年11月1日至2027年10月31日",
+        "normalized_value": "2026-11-01 to 2027-10-31",
+        "confidence": 0.9,
+        "source_text": "履行开始日期：2026年11月1日\n履行结束日期：2027年10月31日"
+      },
+      {
+        "key": "acceptance",
+        "value": "依据附件指标验收",
+        "normalized_value": "依据附件指标验收",
+        "confidence": 0.9,
+        "source_text": "双方按照书面规格交付并依据附件指标验收"
+      },
+      {
+        "key": "confidentiality",
+        "value": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+        "normalized_value": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定",
+        "confidence": 1.0,
+        "source_text": "保密范围限于双方明确标识的非公开资料；已经公开、独立取得或依法披露的信息除外，期限由双方合理协商确定"
+      },
+      {
+        "key": "liability",
+        "value": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外",
+        "normalized_value": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外",
+        "confidence": 1.0,
+        "source_text": "双方按各自过错赔偿可证明的直接损失，普通违约的累计赔偿以本合同约定金额为限，法定例外除外"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "提交甲方指定的境外法院处理",
+        "normalized_value": "提交甲方指定的境外法院处理",
+        "confidence": 1.0,
+        "source_text": "本合同争议只能提交甲方指定的境外法院处理"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "甲方指定的境外法院",
+        "normalized_value": "甲方指定的境外法院",
+        "confidence": 0.9,
+        "source_text": "本合同争议只能提交甲方指定的境外法院处理"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "UNFAVORABLE_JURISDICTION",
+      "risk_name": "管辖成本需核查",
+      "category": "争议",
+      "risk_level": "HIGH",
+      "original_clause": "第七条 争议解决 本合同争议只能提交甲方指定的境外法院处理，具体法院可由甲方单方指定，乙方不得就管辖提出异议。",
+      "evidence": "本合同争议只能提交甲方指定的境外法院处理，具体法院可由甲方单方指定，乙方不得就管辖提出异议。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第七条",
+      "reason": "争议解决机构由甲方单方指定且为境外法院，排除了乙方的异议权，可能导致乙方维权成本增加且程序不便。",
+      "potential_impact": "乙方在发生争议时面临较高的诉讼成本、时间成本及执行难度。",
+      "matched_rule": null,
+      "suggestion": "协商有实际联系且合理的法院或明确仲裁机构。",
+      "suggested_clause": "本合同争议提交双方所在地或合同履行地有管辖权的法院处理，或提交双方共同认可的仲裁机构仲裁。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.4216,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 595,
+            "total_tokens": 656,
+            "completion_tokens": 61,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 61,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 9.8602,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 763,
+            "total_tokens": 1963,
+            "completion_tokens": 1200,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1200,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.2464,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1750,
+            "total_tokens": 1766,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 6.8946,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1982,
+            "total_tokens": 2208,
+            "completion_tokens": 226,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 226,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.3646,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1369,
+            "total_tokens": 1380,
+            "completion_tokens": 11,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 11,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 16.819
+}

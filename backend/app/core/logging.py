@@ -19,6 +19,18 @@ class JsonFormatter(logging.Formatter):
             "model",
             "duration",
             "token_usage",
+            "prompt_name",
+            "prompt_version",
+            "input_chars",
+            "max_tokens",
+            "max_completion_tokens",
+            "enable_thinking",
+            "thinking_budget",
+            "reasoning_tokens",
+            "final_output_tokens",
+            "batch_index",
+            "batch_count",
+            "retry_count",
             "error_code",
         ):
             if hasattr(record, key):

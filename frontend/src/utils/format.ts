@@ -30,7 +30,12 @@ export const comparisonNames: Record<string, string> = {
 export function dateTime(value: string | null | undefined) {
   if (!value) return '—'
   const date = new Date(value.endsWith('Z') || /[+-]\d\d:\d\d$/.test(value) ? value : value + 'Z')
-  return Number.isNaN(date.getTime()) ? value : date.toLocaleString('zh-CN', { hour12: false })
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleString('zh-CN', {
+        hour12: false,
+        timeZone: import.meta.env.VITE_APP_TIMEZONE || 'Asia/Shanghai',
+      })
 }
 export function sizeLabel(bytes: number) {
   return bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`

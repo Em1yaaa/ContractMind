@@ -1,3 +1,4 @@
+import re
 from io import BytesIO
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -12,8 +13,41 @@ from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from app.core.config import get_settings
+from app.services.timezone import display_datetime
 
 DISCLAIMER = "本系统生成内容仅用于辅助合同审核，不构成正式法律意见，最终审核结果应由专业法务人员确认。"
+PDF_GLYPH_FALLBACKS = str.maketrans(
+    {
+        "·": "/",
+        "—": "-",
+        "–": "-",
+        "→": "->",
+        "•": "-",
+        "…": "...",
+        "\u00a0": " ",
+    }
+)
+
+
+def pdf_safe_text(value: object) -> str:
+    """Use glyphs covered by ReportLab's built-in legal CID/ASCII fonts."""
+    return str(value or "未提供").translate(PDF_GLYPH_FALLBACKS)
+
+
+def pdf_paragraph_markup(value: object) -> str:
+    """Render Latin runs with Helvetica and Chinese runs with the CID font."""
+    lines = []
+    for line in pdf_safe_text(value).splitlines() or [""]:
+        parts = re.findall(r"[ -~]+|[^ -~]+", line)
+        lines.append(
+            "".join(
+                f'<font name="Helvetica">{escape(part)}</font>'
+                if re.fullmatch(r"[ -~]+", part)
+                else escape(part)
+                for part in parts
+            )
+        )
+    return "<br/>".join(lines)
 
 
 class ReportService:
@@ -22,9 +56,15 @@ class ReportService:
             loader=FileSystemLoader(Path(__file__).parent / "templates"),
             autoescape=select_autoescape(["html", "xml"]),
         )
-        return env.get_template("review.html").render(c=result, disclaimer=DISCLAIMER)
+        env.filters["project_datetime"] = display_datetime
+        return env.get_template("review.html").render(
+            c=result,
+            disclaimer=DISCLAIMER,
+            timezone_name=get_settings().app_timezone,
+        )
 
     def pdf(self, result: dict) -> bytes:
+        # STSong-Light is ReportLab's built-in Chinese CID font; no external font is bundled.
         pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
         styles = getSampleStyleSheet()
         body = ParagraphStyle(
@@ -57,7 +97,7 @@ class ReportService:
         story = []
 
         def para(text: object, style=body):
-            return Paragraph(escape(str(text or "未提供")).replace("\n", "<br/>"), style)
+            return Paragraph(pdf_paragraph_markup(text), style)
 
         story.extend(
             [
@@ -66,7 +106,10 @@ class ReportService:
                 para(
                     f"类型 {result['contract_type']} · 审核版本 {result['review_version']} · 风险评分 {result['risk_score']}/100"
                 ),
-                para(f"审核时间：{result.get('reviewed_at') or '处理中'}"),
+                para(
+                    f"审核时间：{display_datetime(result.get('reviewed_at'))} "
+                    f"({get_settings().app_timezone})"
+                ),
                 para(
                     f"模型：{(result.get('task') or {}).get('provider', '未知')} / {(result.get('task') or {}).get('model', '未知')}"
                 ),
@@ -115,9 +158,16 @@ class ReportService:
             )
         story.append(para("缺失条款", heading))
         for item in result.get("missing_clauses", []):
+            missing_label = (
+                "关键缺失条款"
+                if item.get("missing_type") == "KEY_REQUIRED_MISSING"
+                else "其他企业标准项缺失"
+            )
             story.extend(
                 [
-                    para(f"[{item['risk_level']}] {item['name']}：{item['reason']}"),
+                    para(
+                        f"[{item['risk_level']}] {missing_label} · {item['name']}：{item['reason']}"
+                    ),
                     para(item["recommended_clause"]),
                 ]
             )
@@ -163,9 +213,14 @@ class ReportService:
         )
 
         def footer(canvas, doc):
-            canvas.setFont("STSong-Light", 9)
             canvas.setFillColor(colors.HexColor("#53647A"))
-            canvas.drawString(20 * mm, 10 * mm, "SmartContractReview · 仅供辅助审核")
+            footer_x = 20 * mm
+            latin_footer = "SmartContractReview / "
+            canvas.setFont("Helvetica", 9)
+            canvas.drawString(footer_x, 10 * mm, latin_footer)
+            footer_x += pdfmetrics.stringWidth(latin_footer, "Helvetica", 9)
+            canvas.setFont("STSong-Light", 9)
+            canvas.drawString(footer_x, 10 * mm, "仅供辅助审核")
             canvas.drawRightString(190 * mm, 10 * mm, f"第 {doc.page} 页")
 
         document.build(story, onFirstPage=footer, onLaterPages=footer)

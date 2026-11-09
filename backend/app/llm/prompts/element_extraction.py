@@ -1,1 +1,1 @@
-ELEMENT_EXTRACTION_V1 = "提取合同名称、编号、甲乙方完整名称、签署日期、金额、币种、起止日期、期限、付款方式/周期、验收、知识产权、保密、违约、争议解决、法院/仲裁、联系人。使用给定 field_definitions 的 key/label。不存在则 value=null/confidence=0。source_text 逐字引用原文，不猜测或补全主体日期金额。"
+ELEMENT_EXTRACTION_V1 = "提取原文中实际出现的合同要素。只返回存在且有逐字 source_text 证据的项；缺失项不要输出。每项只需 key、value、normalized_value、source_text、confidence，label、page_number、bbox 由程序补充。source_text 使用能证明 value 的最短原文片段，value 必须能在其中找到。不猜测或补全主体、日期、金额，不解释字段定义，不写 JSON 外文字或重复合同原文。"

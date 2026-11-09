@@ -1,0 +1,52 @@
+{
+  "contract_id": "CTRL-010",
+  "risks": [
+    {
+      "risk_type": "UNFAVORABLE_JURISDICTION",
+      "risk_name": "管辖成本需核查",
+      "category": "争议",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 履行争议交由甲方指定的境外法院审理，甲方可随时另选机构，乙方不得反对。",
+      "evidence": "履行争议交由甲方指定的境外法院审理，甲方可随时另选机构，乙方不得反对。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "争议管辖由甲方单方指定且为境外法院，甲方可随时变更机构且乙方不得反对，增加了乙方的应诉成本与不确定性。",
+      "potential_impact": "乙方可能面临高昂的跨境诉讼成本及程序不便，且在管辖机构变更时处于被动地位。",
+      "matched_rule": null,
+      "suggestion": "协商有实际联系且合理的法院或明确仲裁机构。",
+      "suggested_clause": "履行争议交由双方协商确定的、与合同履行地或甲方/乙方住所地有实际联系的法院或仲裁机构审理。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis"
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "UNFAVORABLE_JURISDICTION",
+      "risk_name": "管辖成本需核查",
+      "category": "争议",
+      "risk_level": "HIGH",
+      "original_clause": "第二条 具体约定 履行争议交由甲方指定的境外法院审理，甲方可随时另选机构，乙方不得反对。",
+      "evidence": "履行争议交由甲方指定的境外法院审理，甲方可随时另选机构，乙方不得反对。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第二条",
+      "reason": "争议管辖由甲方单方指定且为境外法院，甲方可随时变更机构且乙方不得反对，增加了乙方的应诉成本与不确定性。",
+      "potential_impact": "乙方可能面临高昂的跨境诉讼成本及程序不便，且在管辖机构变更时处于被动地位。",
+      "matched_rule": "UNFAVORABLE_JURISDICTION",
+      "suggestion": "协商有实际联系且合理的法院或明确仲裁机构。",
+      "suggested_clause": "履行争议交由双方协商确定的、与合同履行地或甲方/乙方住所地有实际联系的法院或仲裁机构审理。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "calls": [
+    {
+      "task": "risk_analysis",
+      "error": null
+    }
+  ],
+  "duration_seconds": 14.579
+}

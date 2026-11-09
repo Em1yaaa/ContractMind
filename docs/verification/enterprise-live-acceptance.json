@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "tool_call_count": 2,
+  "tools": [
+    "get_company_registration_info",
+    "get_company_risk_scan"
+  ],
+  "http_status": 200,
+  "cache_reused": true,
+  "company": "企查查科技股份有限公司",
+  "risk_factor_count": 35,
+  "checked_at": "2026-11-06T07:08:52.347492+00:00",
+  "database": "isolated temporary SQLite",
+  "real_llm_calls": 0
+}

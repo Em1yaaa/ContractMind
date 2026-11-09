@@ -23,6 +23,8 @@ export const useAuthStore = defineStore('auth', () => {
     token.value = ''
     user.value = null
     localStorage.removeItem('scr_token')
+    sessionStorage.removeItem('scr_llm_provider')
+    sessionStorage.removeItem('scr_llm_session')
   }
   async function logout() {
     try {

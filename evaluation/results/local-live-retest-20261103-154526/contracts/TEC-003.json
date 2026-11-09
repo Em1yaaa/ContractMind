@@ -1,0 +1,513 @@
+{
+  "contract_id": "TEC-003",
+  "contract_type": "TECH_SERVICE",
+  "elements": {
+    "contract_name": {
+      "raw": "工艺改进技术合同",
+      "normalized": "工艺改进技术合同",
+      "source_text": "工艺改进技术合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "TEC-2026-003",
+      "normalized": "TEC-2026-003",
+      "source_text": "合同编号：TEC-2026-003",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "云策数字技术有限公司",
+      "normalized": "云策数字技术有限公司",
+      "source_text": "甲方：云策数字技术有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "砺新软件研究有限公司",
+      "normalized": "砺新软件研究有限公司",
+      "source_text": "乙方：砺新软件研究有限公司",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "180000",
+      "normalized": "180000",
+      "source_text": "合同金额：CNY 180000元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "CNY",
+      "normalized": "CNY",
+      "source_text": "合同金额：CNY 180000元",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026/09/03",
+      "normalized": "2026-09-03",
+      "source_text": "签署日期：2026/09/03",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026/10/03",
+      "normalized": "2026-10-03",
+      "source_text": "履行开始日期：2026/10/03",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027/10/02",
+      "normalized": "2027-10-02",
+      "source_text": "履行结束日期：2027/10/02",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "银行转账",
+      "normalized": "银行转账",
+      "source_text": "付款方式：银行转账",
+      "confidence": 1.0
+    },
+    "payment_cycle": {
+      "raw": "30日内",
+      "normalized": "30日内",
+      "source_text": "付款方在验收合格并收到合法有效发票后30日内",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "normalized": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有",
+      "normalized": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有",
+      "source_text": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息",
+      "normalized": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息",
+      "source_text": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "normalized": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地有管辖权的人民法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    }
+  },
+  "risks": [
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权归属范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第5条  知识产权\n乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "evidence": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第5条",
+      "reason": "条款将乙方履约前已有的背景知识产权一并无偿转让给甲方，超出了仅转让履约中新增成果的范围。",
+      "potential_impact": "乙方可能丧失对其既有核心技术、通用工具或背景知识产权的所有权，影响后续业务开展或产生额外授权成本。",
+      "matched_rule": null,
+      "suggestion": "建议区分背景知识产权与新增成果，明确仅转让为本项目专门开发的新增成果，背景知识产权保留所有权或仅授予使用许可。",
+      "suggested_clause": "乙方履约中为本项目专门开发形成的新增知识产权归甲方所有；乙方履约前已有的背景知识产权仍归乙方所有，甲方在合同期内享有免费使用许可。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务边界过宽",
+      "category": "保密",
+      "risk_level": "MEDIUM",
+      "original_clause": "第6条  保密义务\n接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "evidence": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款要求对“任何来源”且“包括已经公开”的信息承担“无限期”保密义务，范围过宽且缺乏合理期限限制。",
+      "potential_impact": "接收方需对已公开信息承担无限期保密义务，增加管理成本，且可能因无法证明信息未公开而产生违约风险。",
+      "matched_rule": null,
+      "suggestion": "建议明确保密信息范围为非公开信息，排除已公开信息，并设定合理的保密期限（如合同终止后3年）。",
+      "suggested_clause": "接收方对非公开的保密信息承担保密义务，保密期限至合同终止后3年；已公开的信息或依法律规定必须披露的信息除外。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "hybrid_risks": [
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权归属范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第5条  知识产权\n乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "evidence": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第5条",
+      "reason": "条款将乙方履约前已有的背景知识产权一并无偿转让给甲方，超出了仅转让履约中新增成果的范围。",
+      "potential_impact": "乙方可能丧失对其既有核心技术、通用工具或背景知识产权的所有权，影响后续业务开展或产生额外授权成本。",
+      "matched_rule": "OVERBROAD_IP_OWNERSHIP",
+      "suggestion": "建议区分背景知识产权与新增成果，明确仅转让为本项目专门开发的新增成果，背景知识产权保留所有权或仅授予使用许可。",
+      "suggested_clause": "乙方履约中为本项目专门开发形成的新增知识产权归甲方所有；乙方履约前已有的背景知识产权仍归乙方所有，甲方在合同期内享有免费使用许可。",
+      "confidence": 0.98,
+      "source": "HYBRID"
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务边界过宽",
+      "category": "保密",
+      "risk_level": "MEDIUM",
+      "original_clause": "第6条  保密义务\n接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "evidence": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款要求对“任何来源”且“包括已经公开”的信息承担“无限期”保密义务，范围过宽且缺乏合理期限限制。",
+      "potential_impact": "接收方需对已公开信息承担无限期保密义务，增加管理成本，且可能因无法证明信息未公开而产生违约风险。",
+      "matched_rule": "OVERBROAD_CONFIDENTIALITY",
+      "suggestion": "建议明确保密信息范围为非公开信息，排除已公开信息，并设定合理的保密期限（如合同终止后3年）。",
+      "suggested_clause": "接收方对非公开的保密信息承担保密义务，保密期限至合同终止后3年；已公开的信息或依法律规定必须披露的信息除外。",
+      "confidence": 0.93,
+      "source": "HYBRID"
+    }
+  ],
+  "warnings": [],
+  "classification": {
+    "contract_type": "TECH_SERVICE",
+    "confidence": 0.95,
+    "reason": "合同标题明确为“工艺改进技术合同”，且内容涉及技术方案、开发、测试及部署等技术服务交付。",
+    "evidence": "工艺改进技术合同"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "工艺改进技术合同",
+        "normalized_value": "工艺改进技术合同",
+        "confidence": 1.0,
+        "source_text": "工艺改进技术合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "TEC-2026-003",
+        "normalized_value": "TEC-2026-003",
+        "confidence": 1.0,
+        "source_text": "合同编号：TEC-2026-003"
+      },
+      {
+        "key": "party_a",
+        "value": "云策数字技术有限公司",
+        "normalized_value": "云策数字技术有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方：云策数字技术有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "砺新软件研究有限公司",
+        "normalized_value": "砺新软件研究有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方：砺新软件研究有限公司"
+      },
+      {
+        "key": "amount",
+        "value": "180000",
+        "normalized_value": "180000",
+        "confidence": 1.0,
+        "source_text": "合同金额：CNY 180000元"
+      },
+      {
+        "key": "currency",
+        "value": "CNY",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额：CNY 180000元"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026/09/03",
+        "normalized_value": "2026-09-03",
+        "confidence": 1.0,
+        "source_text": "签署日期：2026/09/03"
+      },
+      {
+        "key": "start_date",
+        "value": "2026/10/03",
+        "normalized_value": "2026-10-03",
+        "confidence": 1.0,
+        "source_text": "履行开始日期：2026/10/03"
+      },
+      {
+        "key": "end_date",
+        "value": "2027/10/02",
+        "normalized_value": "2027-10-02",
+        "confidence": 1.0,
+        "source_text": "履行结束日期：2027/10/02"
+      },
+      {
+        "key": "payment_method",
+        "value": "银行转账",
+        "normalized_value": "银行转账",
+        "confidence": 1.0,
+        "source_text": "付款方式：银行转账"
+      },
+      {
+        "key": "payment_cycle",
+        "value": "30日内",
+        "normalized_value": "30日内",
+        "confidence": 1.0,
+        "source_text": "付款方在验收合格并收到合法有效发票后30日内"
+      },
+      {
+        "key": "acceptance",
+        "value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "normalized_value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "confidence": 1.0,
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有",
+        "normalized_value": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有",
+        "confidence": 1.0,
+        "source_text": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有"
+      },
+      {
+        "key": "confidentiality",
+        "value": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息",
+        "normalized_value": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息",
+        "confidence": 1.0,
+        "source_text": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息"
+      },
+      {
+        "key": "liability",
+        "value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "normalized_value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "confidence": 1.0,
+        "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0,
+        "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地有管辖权的人民法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      }
+    ]
+  },
+  "risk_outputs": [
+    {
+      "risk_type": "OVERBROAD_IP_OWNERSHIP",
+      "risk_name": "知识产权归属范围过宽",
+      "category": "知识产权",
+      "risk_level": "HIGH",
+      "original_clause": "第5条  知识产权\n乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "evidence": "乙方履约前已有及履约中形成的全部知识产权均无偿归甲方所有。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第5条",
+      "reason": "条款将乙方履约前已有的背景知识产权一并无偿转让给甲方，超出了仅转让履约中新增成果的范围。",
+      "potential_impact": "乙方可能丧失对其既有核心技术、通用工具或背景知识产权的所有权，影响后续业务开展或产生额外授权成本。",
+      "matched_rule": null,
+      "suggestion": "建议区分背景知识产权与新增成果，明确仅转让为本项目专门开发的新增成果，背景知识产权保留所有权或仅授予使用许可。",
+      "suggested_clause": "乙方履约中为本项目专门开发形成的新增知识产权归甲方所有；乙方履约前已有的背景知识产权仍归乙方所有，甲方在合同期内享有免费使用许可。",
+      "confidence": 0.95,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    },
+    {
+      "risk_type": "OVERBROAD_CONFIDENTIALITY",
+      "risk_name": "保密义务边界过宽",
+      "category": "保密",
+      "risk_level": "MEDIUM",
+      "original_clause": "第6条  保密义务\n接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "evidence": "接收方对任何来源的信息承担无限期保密义务，包括已经公开的信息。",
+      "page_number": 1,
+      "bbox": null,
+      "clause_number": "第6条",
+      "reason": "条款要求对“任何来源”且“包括已经公开”的信息承担“无限期”保密义务，范围过宽且缺乏合理期限限制。",
+      "potential_impact": "接收方需对已公开信息承担无限期保密义务，增加管理成本，且可能因无法证明信息未公开而产生违约风险。",
+      "matched_rule": null,
+      "suggestion": "建议明确保密信息范围为非公开信息，排除已公开信息，并设定合理的保密期限（如合同终止后3年）。",
+      "suggested_clause": "接收方对非公开的保密信息承担保密义务，保密期限至合同终止后3年；已公开的信息或依法律规定必须披露的信息除外。",
+      "confidence": 0.9,
+      "source": "LLM",
+      "analysis_stage": "risk_analysis",
+      "evidence_grounded": true
+    }
+  ],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.7756,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 916,
+            "total_tokens": 985,
+            "completion_tokens": 69,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 69,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 10.6789,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1084,
+            "total_tokens": 2413,
+            "completion_tokens": 1329,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1329,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.0968,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1817,
+            "total_tokens": 1833,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 12.5941,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1799,
+            "total_tokens": 2312,
+            "completion_tokens": 513,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 513,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.2982,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1864,
+            "total_tokens": 1880,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 2.2897,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1834,
+            "total_tokens": 1850,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 23.352
+}

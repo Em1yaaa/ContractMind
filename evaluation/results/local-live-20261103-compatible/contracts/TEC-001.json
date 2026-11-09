@@ -1,0 +1,407 @@
+{
+  "contract_id": "TEC-001",
+  "contract_type": "TECH_SERVICE",
+  "elements": {
+    "contract_name": {
+      "raw": "技术开发合同",
+      "normalized": "技术开发合同",
+      "source_text": "技术开发合同",
+      "confidence": 1.0
+    },
+    "contract_number": {
+      "raw": "TEC-2026-001",
+      "normalized": "TEC-2026-001",
+      "source_text": "合同编号：TEC-2026-001",
+      "confidence": 1.0
+    },
+    "party_a": {
+      "raw": "云策数字技术有限公司",
+      "normalized": "云策数字技术有限公司",
+      "source_text": "甲方：云策数字技术有限公司",
+      "confidence": 1.0
+    },
+    "party_b": {
+      "raw": "砺新软件研究有限公司",
+      "normalized": "砺新软件研究有限公司",
+      "source_text": "乙方：砺新软件研究有限公司",
+      "confidence": 1.0
+    },
+    "signing_date": {
+      "raw": "2026年9月1日",
+      "normalized": "2026-09-01",
+      "source_text": "签署日期：2026年9月1日",
+      "confidence": 1.0
+    },
+    "amount": {
+      "raw": "100,000",
+      "normalized": "100000",
+      "source_text": "合同金额：人民币100,000元",
+      "confidence": 1.0
+    },
+    "currency": {
+      "raw": "人民币",
+      "normalized": "CNY",
+      "source_text": "合同金额：人民币100,000元",
+      "confidence": 1.0
+    },
+    "start_date": {
+      "raw": "2026年10月1日",
+      "normalized": "2026-10-01",
+      "source_text": "履行开始日期：2026年10月1日",
+      "confidence": 1.0
+    },
+    "end_date": {
+      "raw": "2027年9月30日",
+      "normalized": "2027-09-30",
+      "source_text": "履行结束日期：2027年9月30日",
+      "confidence": 1.0
+    },
+    "payment_method": {
+      "raw": "对公账户电汇",
+      "normalized": "对公账户电汇",
+      "source_text": "付款方式：对公账户电汇",
+      "confidence": 1.0
+    },
+    "payment_cycle": {
+      "raw": "20日内",
+      "normalized": "20日内",
+      "source_text": "付款方在验收合格并收到合法有效发票后20日内",
+      "confidence": 1.0
+    },
+    "acceptance": {
+      "raw": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+      "normalized": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+      "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+      "confidence": 1.0
+    },
+    "intellectual_property": {
+      "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+      "confidence": 1.0
+    },
+    "confidentiality": {
+      "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "normalized": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+      "confidence": 1.0
+    },
+    "liability": {
+      "raw": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "normalized": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+      "confidence": 1.0
+    },
+    "dispute_resolution": {
+      "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "normalized": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "jurisdiction": {
+      "raw": "合同履行地有管辖权的人民法院",
+      "normalized": "合同履行地有管辖权的人民法院",
+      "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+      "confidence": 1.0
+    },
+    "contact": {
+      "raw": "陈明",
+      "normalized": "陈明",
+      "source_text": "甲方授权代表：陈明",
+      "confidence": 1.0
+    }
+  },
+  "risks": [],
+  "hybrid_risks": [],
+  "warnings": [],
+  "classification": {
+    "contract_type": "TECH_SERVICE",
+    "confidence": 0.98,
+    "reason": "合同标题明确为技术开发合同，且内容涉及技术方案、开发、测试及源代码交付，符合技术服务特征。",
+    "evidence": "技术开发合同"
+  },
+  "element_outputs": {
+    "elements": [
+      {
+        "key": "contract_name",
+        "value": "技术开发合同",
+        "normalized_value": "技术开发合同",
+        "confidence": 1.0,
+        "source_text": "技术开发合同"
+      },
+      {
+        "key": "contract_number",
+        "value": "TEC-2026-001",
+        "normalized_value": "TEC-2026-001",
+        "confidence": 1.0,
+        "source_text": "合同编号：TEC-2026-001"
+      },
+      {
+        "key": "party_a",
+        "value": "云策数字技术有限公司",
+        "normalized_value": "云策数字技术有限公司",
+        "confidence": 1.0,
+        "source_text": "甲方：云策数字技术有限公司"
+      },
+      {
+        "key": "party_b",
+        "value": "砺新软件研究有限公司",
+        "normalized_value": "砺新软件研究有限公司",
+        "confidence": 1.0,
+        "source_text": "乙方：砺新软件研究有限公司"
+      },
+      {
+        "key": "signing_date",
+        "value": "2026年9月1日",
+        "normalized_value": "2026-09-01",
+        "confidence": 1.0,
+        "source_text": "签署日期：2026年9月1日"
+      },
+      {
+        "key": "amount",
+        "value": "100,000",
+        "normalized_value": "100000",
+        "confidence": 1.0,
+        "source_text": "合同金额：人民币100,000元"
+      },
+      {
+        "key": "currency",
+        "value": "人民币",
+        "normalized_value": "CNY",
+        "confidence": 1.0,
+        "source_text": "合同金额：人民币100,000元"
+      },
+      {
+        "key": "start_date",
+        "value": "2026年10月1日",
+        "normalized_value": "2026-10-01",
+        "confidence": 1.0,
+        "source_text": "履行开始日期：2026年10月1日"
+      },
+      {
+        "key": "end_date",
+        "value": "2027年9月30日",
+        "normalized_value": "2027-09-30",
+        "confidence": 1.0,
+        "source_text": "履行结束日期：2027年9月30日"
+      },
+      {
+        "key": "payment_method",
+        "value": "对公账户电汇",
+        "normalized_value": "对公账户电汇",
+        "confidence": 1.0,
+        "source_text": "付款方式：对公账户电汇"
+      },
+      {
+        "key": "payment_cycle",
+        "value": "20日内",
+        "normalized_value": "20日内",
+        "confidence": 1.0,
+        "source_text": "付款方在验收合格并收到合法有效发票后20日内"
+      },
+      {
+        "key": "acceptance",
+        "value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+        "normalized_value": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改",
+        "confidence": 1.0,
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议，乙方应在合理期限内整改"
+      },
+      {
+        "key": "intellectual_property",
+        "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized_value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "confidence": 1.0,
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+      },
+      {
+        "key": "confidentiality",
+        "value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "normalized_value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "confidence": 1.0,
+        "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外"
+      },
+      {
+        "key": "liability",
+        "value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "normalized_value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "confidence": 1.0,
+        "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失"
+      },
+      {
+        "key": "dispute_resolution",
+        "value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized_value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0,
+        "source_text": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "jurisdiction",
+        "value": "合同履行地有管辖权的人民法院",
+        "normalized_value": "合同履行地有管辖权的人民法院",
+        "confidence": 1.0,
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+      },
+      {
+        "key": "contact",
+        "value": "陈明",
+        "normalized_value": "陈明",
+        "confidence": 1.0,
+        "source_text": "甲方授权代表：陈明"
+      }
+    ]
+  },
+  "risk_outputs": [],
+  "calls": [
+    {
+      "task": "contract_classification",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.3419,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1026,
+            "total_tokens": 1092,
+            "completion_tokens": 66,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 66,
+            "request_max_tokens": 1000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "element_extraction",
+      "batch_index": null,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 12.1626,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1194,
+            "total_tokens": 2633,
+            "completion_tokens": 1439,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 1439,
+            "request_max_tokens": 2000,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 1,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.2208,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1372,
+            "total_tokens": 1388,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 2,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.3419,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1179,
+            "total_tokens": 1190,
+            "completion_tokens": 11,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 11,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 3,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.9586,
+          "retry_count": 1,
+          "usage": {
+            "prompt_tokens": 2418,
+            "total_tokens": 2422,
+            "completion_tokens": 4,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 4,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_analysis",
+      "batch_index": 4,
+      "error": null,
+      "error_message": null,
+      "attempts": [
+        {
+          "provider": "local",
+          "model": "Qwen3.8-27B-NVFP4",
+          "status": "SUCCESS",
+          "error_code": null,
+          "duration": 3.8133,
+          "retry_count": 0,
+          "usage": {
+            "prompt_tokens": 1227,
+            "total_tokens": 1243,
+            "completion_tokens": 16,
+            "reasoning_tokens": 0,
+            "final_output_tokens": 16,
+            "request_max_tokens": 2200,
+            "request_max_completion_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 19.392
+}

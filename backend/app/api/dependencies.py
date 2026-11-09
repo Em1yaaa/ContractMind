@@ -1,12 +1,28 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
-from fastapi import Depends
+from fastapi import Depends, Header
 from sqlalchemy.orm import Session
 
+from app.core.config import Settings, get_settings
 from app.core.database import get_db
+from app.core.errors import AppError
 from app.core.security import current_user, require_admin
+from app.llm.factory import LLMFactory
 from app.models import User
 
 DB = Annotated[Session, Depends(get_db)]
 CurrentUser = Annotated[User, Depends(current_user)]
 AdminUser = Annotated[User, Depends(require_admin)]
+
+
+def selected_model_settings(
+    user: CurrentUser,
+    provider: Annotated[Literal["qwen", "local", "mock"] | None, Header(alias="X-LLM-Provider")] = None,
+) -> Settings:
+    config = LLMFactory.configuration(provider) if provider else get_settings()
+    if provider and provider != "mock" and not LLMFactory.create(config).configured():
+        raise AppError("LLM_NOT_CONFIGURED", "所选模型尚未配置，请联系管理员配置后端环境", 400)
+    return config
+
+
+ModelSettings = Annotated[Settings, Depends(selected_model_settings)]

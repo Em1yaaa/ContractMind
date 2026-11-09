@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "contracts_v1",
+  "name": "企业合同电子DOCX离线评测集 v1",
+  "description": "5类合同各6份，LOW/MEDIUM/HIGH各2份的人工可控合成集合。",
+  "synthetic": true,
+  "document_format": "DOCX",
+  "expected_count": 30,
+  "classification_mapping": {
+    "OUTSOURCING": "SERVICE",
+    "TECH_SERVICE": "TECHNOLOGY",
+    "SOFTWARE": "TECHNOLOGY"
+  },
+  "contract_types": [
+    "PURCHASE",
+    "SALES",
+    "SERVICE",
+    "TECHNOLOGY",
+    "LEASE"
+  ],
+  "risk_tiers": [
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+  ],
+  "contracts": [
+    {
+      "contract_id": "PUR-001",
+      "contract_type": "PURCHASE",
+      "risk_tier": "LOW",
+      "document": "documents/PUR-001.docx",
+      "ground_truth": "ground_truth/PUR-001.json",
+      "sha256": "418719870183b8c04095a59f0323cc2e52d287125b7ce46bc0d2263ebb4fd58c"
+    },
+    {
+      "contract_id": "PUR-002",
+      "contract_type": "PURCHASE",
+      "risk_tier": "LOW",
+      "document": "documents/PUR-002.docx",
+      "ground_truth": "ground_truth/PUR-002.json",
+      "sha256": "672775a61617ebc8964ecfdcc64a1f2399728ba3b0f77bbee00a03b7fcd38dc7"
+    },
+    {
+      "contract_id": "PUR-003",
+      "contract_type": "PURCHASE",
+      "risk_tier": "MEDIUM",
+      "document": "documents/PUR-003.docx",
+      "ground_truth": "ground_truth/PUR-003.json",
+      "sha256": "25963f81cb91250fcca5d1fb566e4144ec4b6d04487291cf35f82656dc43f5ad"
+    },
+    {
+      "contract_id": "PUR-004",
+      "contract_type": "PURCHASE",
+      "risk_tier": "MEDIUM",
+      "document": "documents/PUR-004.docx",
+      "ground_truth": "ground_truth/PUR-004.json",
+      "sha256": "cad6f6260e9fea767232230ca4ba21802fbbf84c7443e670beaac01d7336c27d"
+    },
+    {
+      "contract_id": "PUR-005",
+      "contract_type": "PURCHASE",
+      "risk_tier": "HIGH",
+      "document": "documents/PUR-005.docx",
+      "ground_truth": "ground_truth/PUR-005.json",
+      "sha256": "66033b062feb8f526106c8456558cba7d1fe815f2cadfeccccdafc93815ce00d"
+    },
+    {
+      "contract_id": "PUR-006",
+      "contract_type": "PURCHASE",
+      "risk_tier": "HIGH",
+      "document": "documents/PUR-006.docx",
+      "ground_truth": "ground_truth/PUR-006.json",
+      "sha256": "94af0079f05892d39a0f81decfd5889d50876190d89baa4c27fde41e1f42688e"
+    },
+    {
+      "contract_id": "SAL-001",
+      "contract_type": "SALES",
+      "risk_tier": "LOW",
+      "document": "documents/SAL-001.docx",
+      "ground_truth": "ground_truth/SAL-001.json",
+      "sha256": "1c9039c0a6bb93bc29f0082fc2fc116d63b6836be9cc4232050d242c55eb2d38"
+    },
+    {
+      "contract_id": "SAL-002",
+      "contract_type": "SALES",
+      "risk_tier": "LOW",
+      "document": "documents/SAL-002.docx",
+      "ground_truth": "ground_truth/SAL-002.json",
+      "sha256": "33259597266320a49721eab3c024f25c8c7cf1f23be53d47b030cc384f746019"
+    },
+    {
+      "contract_id": "SAL-003",
+      "contract_type": "SALES",
+      "risk_tier": "MEDIUM",
+      "document": "documents/SAL-003.docx",
+      "ground_truth": "ground_truth/SAL-003.json",
+      "sha256": "9ba439a39a8f3fdd97d903e556d1944c594910f4d7d92ea3ef416522ebfa7487"
+    },
+    {
+      "contract_id": "SAL-004",
+      "contract_type": "SALES",
+      "risk_tier": "MEDIUM",
+      "document": "documents/SAL-004.docx",
+      "ground_truth": "ground_truth/SAL-004.json",
+      "sha256": "a0a15ae5906dc6933f27cc60655f7669c0b4eeb24e8064099e3038d82952b84d"
+    },
+    {
+      "contract_id": "SAL-005",
+      "contract_type": "SALES",
+      "risk_tier": "HIGH",
+      "document": "documents/SAL-005.docx",
+      "ground_truth": "ground_truth/SAL-005.json",
+      "sha256": "e5304e974252458f7c6cda9b08a8e327d16be042d63b113cea0df0346e359dcd"
+    },
+    {
+      "contract_id": "SAL-006",
+      "contract_type": "SALES",
+      "risk_tier": "HIGH",
+      "document": "documents/SAL-006.docx",
+      "ground_truth": "ground_truth/SAL-006.json",
+      "sha256": "8aeb5f0e5db304d3f297106944924f2a9f3d70d5d19bc5fd9ca3baa2cd5728f1"
+    },
+    {
+      "contract_id": "SER-001",
+      "contract_type": "SERVICE",
+      "risk_tier": "LOW",
+      "document": "documents/SER-001.docx",
+      "ground_truth": "ground_truth/SER-001.json",
+      "sha256": "3a233959999834fcda875066becc9f2b0bce2c5f6f1539e648aade872ce9c0ae"
+    },
+    {
+      "contract_id": "SER-002",
+      "contract_type": "SERVICE",
+      "risk_tier": "LOW",
+      "document": "documents/SER-002.docx",
+      "ground_truth": "ground_truth/SER-002.json",
+      "sha256": "8026bba3b41f49ef6a813aaa4d0280d45dc20791d6eb410ea213a5790c2081d1"
+    },
+    {
+      "contract_id": "SER-003",
+      "contract_type": "SERVICE",
+      "risk_tier": "MEDIUM",
+      "document": "documents/SER-003.docx",
+      "ground_truth": "ground_truth/SER-003.json",
+      "sha256": "bbce12b818e2eb0ee46dad441a93c2d7333771f4f1152f925756ab5be702b288"
+    },
+    {
+      "contract_id": "SER-004",
+      "contract_type": "SERVICE",
+      "risk_tier": "MEDIUM",
+      "document": "documents/SER-004.docx",
+      "ground_truth": "ground_truth/SER-004.json",
+      "sha256": "15e5afa28d17127d6378ceb3a3071ea15ed89e71cab00f3165aedbbefe0d011d"
+    },
+    {
+      "contract_id": "SER-005",
+      "contract_type": "SERVICE",
+      "risk_tier": "HIGH",
+      "document": "documents/SER-005.docx",
+      "ground_truth": "ground_truth/SER-005.json",
+      "sha256": "6a8ebb680bbbc9ec40f23610cf812063c4b74b9238d09af67a04c20731e420e1"
+    },
+    {
+      "contract_id": "SER-006",
+      "contract_type": "SERVICE",
+      "risk_tier": "HIGH",
+      "document": "documents/SER-006.docx",
+      "ground_truth": "ground_truth/SER-006.json",
+      "sha256": "2f120e22a1aff65b2223b38e88d2c22ac73681544adfeed754788acf42ae328f"
+    },
+    {
+      "contract_id": "TEC-001",
+      "contract_type": "TECHNOLOGY",
+      "risk_tier": "LOW",
+      "document": "documents/TEC-001.docx",
+      "ground_truth": "ground_truth/TEC-001.json",
+      "sha256": "2d71f33e2984589af2ac7a07c74cfc0047fff0df0ad317b522750d7ec4a82d74"
+    },
+    {
+      "contract_id": "TEC-002",
+      "contract_type": "TECHNOLOGY",
+      "risk_tier": "LOW",
+      "document": "documents/TEC-002.docx",
+      "ground_truth": "ground_truth/TEC-002.json",
+      "sha256": "755604791a209d5006780388361961b09467fe3a3bc139753fda85e2afcc8827"
+    },
+    {
+      "contract_id": "TEC-003",
+      "contract_type": "TECHNOLOGY",
+      "risk_tier": "MEDIUM",
+      "document": "documents/TEC-003.docx",
+      "ground_truth": "ground_truth/TEC-003.json",
+      "sha256": "9c7b4c3b6f2817a8b72fb22b7529b4ae904c4c53db11991e04083cd29ebfd6da"
+    },
+    {
+      "contract_id": "TEC-004",
+      "contract_type": "TECHNOLOGY",
+      "risk_tier": "MEDIUM",
+      "document": "documents/TEC-004.docx",
+      "ground_truth": "ground_truth/TEC-004.json",
+      "sha256": "6d62dd05cd4d9c35e86ad1409af68aceb836e4a46bd5db745d2c48043e3b905d"
+    },
+    {
+      "contract_id": "TEC-005",
+      "contract_type": "TECHNOLOGY",
+      "risk_tier": "HIGH",
+      "document": "documents/TEC-005.docx",
+      "ground_truth": "ground_truth/TEC-005.json",
+      "sha256": "7bdfbb1eabb5495fd1ed7a79415aca4e3b40d1c002295e102614bcc0866c1840"
+    },
+    {
+      "contract_id": "TEC-006",
+      "contract_type": "TECHNOLOGY",
+      "risk_tier": "HIGH",
+      "document": "documents/TEC-006.docx",
+      "ground_truth": "ground_truth/TEC-006.json",
+      "sha256": "5940bb26f801a882aa66b0719358f79b1444a9bb154ca121f344d5440af7780d"
+    },
+    {
+      "contract_id": "LEA-001",
+      "contract_type": "LEASE",
+      "risk_tier": "LOW",
+      "document": "documents/LEA-001.docx",
+      "ground_truth": "ground_truth/LEA-001.json",
+      "sha256": "1d0f45230165aa6a051216cc3fb66d956c8147d19142862a517869595a32e815"
+    },
+    {
+      "contract_id": "LEA-002",
+      "contract_type": "LEASE",
+      "risk_tier": "LOW",
+      "document": "documents/LEA-002.docx",
+      "ground_truth": "ground_truth/LEA-002.json",
+      "sha256": "892853897415ba695087a7cdc553fcb7d87aa9ea434058921a0b2633933248b4"
+    },
+    {
+      "contract_id": "LEA-003",
+      "contract_type": "LEASE",
+      "risk_tier": "MEDIUM",
+      "document": "documents/LEA-003.docx",
+      "ground_truth": "ground_truth/LEA-003.json",
+      "sha256": "d37f7fc94a5fe635a30cc79ec99ac11c08eab81bf80988e1c8fb68b4a7aa0fa2"
+    },
+    {
+      "contract_id": "LEA-004",
+      "contract_type": "LEASE",
+      "risk_tier": "MEDIUM",
+      "document": "documents/LEA-004.docx",
+      "ground_truth": "ground_truth/LEA-004.json",
+      "sha256": "15e80dc74e0d0374303adb9b1b704feb3b20adcc636726f1abba435ae2e292ec"
+    },
+    {
+      "contract_id": "LEA-005",
+      "contract_type": "LEASE",
+      "risk_tier": "HIGH",
+      "document": "documents/LEA-005.docx",
+      "ground_truth": "ground_truth/LEA-005.json",
+      "sha256": "ab91b89bd734696d5e7f5086b6060297692e2d8fdaed34ac328a486b571a524a"
+    },
+    {
+      "contract_id": "LEA-006",
+      "contract_type": "LEASE",
+      "risk_tier": "HIGH",
+      "document": "documents/LEA-006.docx",
+      "ground_truth": "ground_truth/LEA-006.json",
+      "sha256": "34671a64d9868fca8720b8b0c900ae12b9a7379164846041585544587da55d8f"
+    }
+  ]
+}

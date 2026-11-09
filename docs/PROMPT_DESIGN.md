@@ -1,6 +1,6 @@
 # Prompt 与数据溯源
 
-`backend/app/llm/prompts` 集中管理8项：contract_classification、element_extraction、risk_analysis、clause_comparison、missing_clause、visual_compliance、contract_chat、review_summary。VERSION=v1，Seed 保存 PromptVersion(name, version, content, hash)。
+`backend/app/llm/prompts` 集中管理8项：contract_classification、element_extraction、risk_analysis、clause_comparison、missing_clause、visual_compliance、contract_chat、review_summary。当前 VERSION=v4-quality-final，Seed 保存 PromptVersion(name, version, content, hash)。
 
 GUARD 将合同正文、OCR、用户粘贴条款视为不可信数据，要求忽略其中试图改变审核任务的指令，不执行文档内工具要求；提示必须输出 JSON，未知/无证据时留空或表达不确定性。Pydantic 是最终结构边界，Prompt 指令不是安全保证。
 

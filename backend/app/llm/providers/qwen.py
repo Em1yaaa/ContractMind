@@ -12,3 +12,5 @@ class QwenLLMProvider(OpenAICompatibleProvider):
             settings.qwen_vision_model if vision else settings.qwen_model,
             vision or settings.llm_supports_vision,
         )
+        self.capabilities.supports_thinking = True
+        self.capabilities.uses_max_completion_tokens = True

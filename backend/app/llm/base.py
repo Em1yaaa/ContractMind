@@ -10,6 +10,8 @@ class ModelCapabilities(BaseModel):
     supports_json: bool = True
     supports_vision: bool = False
     supports_streaming: bool = False
+    supports_thinking: bool = False
+    uses_max_completion_tokens: bool = False
     context_length: int = 32768
 
 
@@ -17,6 +19,7 @@ class ModelCapabilities(BaseModel):
 class LLMResponse:
     content: str
     usage: dict = field(default_factory=dict)
+    retry_count: int = 0
 
 
 class BaseLLMProvider(ABC):
@@ -28,7 +31,18 @@ class BaseLLMProvider(ABC):
     def chat(self, messages: list[dict], *, json_mode: bool = False) -> LLMResponse:
         """Generate a response without coupling the caller to an SDK."""
 
-    def structured_chat(self, messages: list[dict], schema: type[BaseModel]) -> LLMResponse:
+    def structured_chat(
+        self,
+        messages: list[dict],
+        schema: type[BaseModel],
+        *,
+        max_tokens: int | None = None,
+        max_completion_tokens: int | None = None,
+        enable_thinking: bool | None = None,
+        thinking_budget: int | None = None,
+    ) -> LLMResponse:
+        # The default keeps third-party/test providers backward compatible. Providers that
+        # support request-specific budgets override this method.
         return self.chat(messages, json_mode=self.capabilities.supports_json)
 
     @abstractmethod

@@ -1,0 +1,414 @@
+[
+  {
+    "contract_id": "PUR-001",
+    "contract_type": "PURCHASE",
+    "elements": {
+      "contract_name": {
+        "raw": "生产物料采购合同",
+        "normalized": "生产物料采购合同",
+        "source_text": "生产物料采购合同",
+        "confidence": 1.0
+      },
+      "contract_number": {
+        "raw": "PUR-2026-001",
+        "normalized": "PUR-2026-001",
+        "source_text": "合同编号：PUR-2026-001",
+        "confidence": 1.0
+      },
+      "party_a": {
+        "raw": "澄川智造有限公司",
+        "normalized": "澄川智造有限公司",
+        "source_text": "甲方：澄川智造有限公司",
+        "confidence": 1.0
+      },
+      "party_b": {
+        "raw": "远岑供应链有限公司",
+        "normalized": "远岑供应链有限公司",
+        "source_text": "乙方：远岑供应链有限公司",
+        "confidence": 1.0
+      },
+      "signing_date": {
+        "raw": "2026年9月1日",
+        "normalized": "2026-09-01",
+        "source_text": "签署日期：2026年9月1日",
+        "confidence": 1.0
+      },
+      "amount": {
+        "raw": "100,000元",
+        "normalized": "100000",
+        "source_text": "合同金额：人民币100,000元",
+        "confidence": 1.0
+      },
+      "currency": {
+        "raw": "人民币",
+        "normalized": "CNY",
+        "source_text": "合同金额：人民币100,000元",
+        "confidence": 1.0
+      },
+      "start_date": {
+        "raw": "2026年10月1日",
+        "normalized": "2026-10-01",
+        "source_text": "履行开始日期：2026年10月1日",
+        "confidence": 1.0
+      },
+      "end_date": {
+        "raw": "2027年9月30日",
+        "normalized": "2027-09-30",
+        "source_text": "履行结束日期：2027年9月30日",
+        "confidence": 1.0
+      },
+      "payment_method": {
+        "raw": "对公账户电汇",
+        "normalized": "对公账户电汇",
+        "source_text": "付款方式：对公账户电汇",
+        "confidence": 1.0
+      },
+      "payment_cycle": {
+        "raw": "20日内",
+        "normalized": "20日内",
+        "source_text": "付款方在验收合格并收到合法有效发票后20日内",
+        "confidence": 1.0
+      },
+      "acceptance": {
+        "raw": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "normalized": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+        "confidence": 1.0
+      },
+      "intellectual_property": {
+        "raw": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "normalized": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+        "confidence": 1.0
+      },
+      "confidentiality": {
+        "raw": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "normalized": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+        "confidence": 1.0
+      },
+      "liability": {
+        "raw": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "normalized": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+        "confidence": 1.0
+      },
+      "dispute_resolution": {
+        "raw": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "normalized": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "source_text": "因本合同发生争议，双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0
+      },
+      "jurisdiction": {
+        "raw": "合同履行地有管辖权的人民法院",
+        "normalized": "合同履行地有管辖权的人民法院",
+        "source_text": "向合同履行地有管辖权的人民法院提起诉讼",
+        "confidence": 1.0
+      }
+    },
+    "risks": [],
+    "hybrid_risks": [],
+    "warnings": [
+      "discarded_ungrounded_element:term",
+      "discarded_ungrounded_element:contact",
+      "第 2 批条款 AI 分析失败 (LLM_TRUNCATED)，已保留规则结果"
+    ],
+    "classification": {
+      "contract_type": "PURCHASE",
+      "confidence": 1.0,
+      "reason": "合同标题明确为“生产物料采购合同”，且条款约定乙方向甲方供应货物，符合采购合同特征。",
+      "evidence": "生产物料采购合同"
+    },
+    "element_outputs": {
+      "elements": [
+        {
+          "key": "contract_name",
+          "value": "生产物料采购合同",
+          "normalized_value": "生产物料采购合同",
+          "confidence": 1.0,
+          "source_text": "生产物料采购合同"
+        },
+        {
+          "key": "contract_number",
+          "value": "PUR-2026-001",
+          "normalized_value": "PUR-2026-001",
+          "confidence": 1.0,
+          "source_text": "合同编号：PUR-2026-001"
+        },
+        {
+          "key": "party_a",
+          "value": "澄川智造有限公司",
+          "normalized_value": "澄川智造有限公司",
+          "confidence": 1.0,
+          "source_text": "甲方：澄川智造有限公司"
+        },
+        {
+          "key": "party_b",
+          "value": "远岑供应链有限公司",
+          "normalized_value": "远岑供应链有限公司",
+          "confidence": 1.0,
+          "source_text": "乙方：远岑供应链有限公司"
+        },
+        {
+          "key": "signing_date",
+          "value": "2026年9月1日",
+          "normalized_value": "2026-09-01",
+          "confidence": 1.0,
+          "source_text": "签署日期：2026年9月1日"
+        },
+        {
+          "key": "amount",
+          "value": "100,000元",
+          "normalized_value": "100000",
+          "confidence": 1.0,
+          "source_text": "合同金额：人民币100,000元"
+        },
+        {
+          "key": "currency",
+          "value": "人民币",
+          "normalized_value": "CNY",
+          "confidence": 1.0,
+          "source_text": "合同金额：人民币100,000元"
+        },
+        {
+          "key": "start_date",
+          "value": "2026年10月1日",
+          "normalized_value": "2026-10-01",
+          "confidence": 1.0,
+          "source_text": "履行开始日期：2026年10月1日"
+        },
+        {
+          "key": "end_date",
+          "value": "2027年9月30日",
+          "normalized_value": "2027-09-30",
+          "confidence": 1.0,
+          "source_text": "履行结束日期：2027年9月30日"
+        },
+        {
+          "key": "term",
+          "value": "2026年10月1日至2027年9月30日",
+          "normalized_value": "2026-10-01至2027-09-30",
+          "confidence": 0.9,
+          "source_text": "履行开始日期：2026年10月1日\n履行结束日期：2027年9月30日"
+        },
+        {
+          "key": "payment_method",
+          "value": "对公账户电汇",
+          "normalized_value": "对公账户电汇",
+          "confidence": 1.0,
+          "source_text": "付款方式：对公账户电汇"
+        },
+        {
+          "key": "payment_cycle",
+          "value": "20日内",
+          "normalized_value": "20日内",
+          "confidence": 1.0,
+          "source_text": "付款方在验收合格并收到合法有效发票后20日内"
+        },
+        {
+          "key": "acceptance",
+          "value": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+          "normalized_value": "依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议",
+          "confidence": 1.0,
+          "source_text": "双方依合同附件列明的数量、功能、质量或服务指标验收，并在10个工作日内书面提出异议"
+        },
+        {
+          "key": "intellectual_property",
+          "value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+          "normalized_value": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认",
+          "confidence": 1.0,
+          "source_text": "双方原有知识产权仍归各自所有；新增成果的权属和必要许可按照成果清单由双方书面确认"
+        },
+        {
+          "key": "confidentiality",
+          "value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+          "normalized_value": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外",
+          "confidence": 1.0,
+          "source_text": "双方仅对明确标识的非公开商业信息承担三年保密义务；已公开、合法取得及依法披露的信息除外"
+        },
+        {
+          "key": "liability",
+          "value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+          "normalized_value": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失",
+          "confidence": 1.0,
+          "source_text": "任何一方违约，应按过错程度赔偿对方能够证明的直接损失"
+        },
+        {
+          "key": "dispute_resolution",
+          "value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+          "normalized_value": "双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼",
+          "confidence": 1.0,
+          "source_text": "因本合同发生争议，双方先友好协商；协商不成，向合同履行地有管辖权的人民法院提起诉讼"
+        },
+        {
+          "key": "jurisdiction",
+          "value": "合同履行地有管辖权的人民法院",
+          "normalized_value": "合同履行地有管辖权的人民法院",
+          "confidence": 1.0,
+          "source_text": "向合同履行地有管辖权的人民法院提起诉讼"
+        },
+        {
+          "key": "contact",
+          "value": "陈明、林悦",
+          "normalized_value": "陈明、林悦",
+          "confidence": 0.9,
+          "source_text": "甲方授权代表：陈明\n乙方授权代表：林悦"
+        }
+      ]
+    },
+    "risk_outputs": [],
+    "calls": [
+      {
+        "task": "contract_classification",
+        "batch_index": null,
+        "error": null,
+        "error_message": null,
+        "attempts": [
+          {
+            "provider": "local",
+            "model": "Qwen3.8-27B-NVFP4",
+            "status": "SUCCESS",
+            "error_code": null,
+            "duration": 3.6683,
+            "retry_count": 0,
+            "usage": {
+              "prompt_tokens": 1029,
+              "total_tokens": 1096,
+              "completion_tokens": 67,
+              "reasoning_tokens": 0,
+              "final_output_tokens": 67,
+              "request_max_tokens": 1000,
+              "request_max_completion_tokens": null
+            }
+          }
+        ]
+      },
+      {
+        "task": "element_extraction",
+        "batch_index": null,
+        "error": null,
+        "error_message": null,
+        "attempts": [
+          {
+            "provider": "local",
+            "model": "Qwen3.8-27B-NVFP4",
+            "status": "SUCCESS",
+            "error_code": null,
+            "duration": 13.9225,
+            "retry_count": 0,
+            "usage": {
+              "prompt_tokens": 1197,
+              "total_tokens": 2770,
+              "completion_tokens": 1573,
+              "reasoning_tokens": 0,
+              "final_output_tokens": 1573,
+              "request_max_tokens": 2000,
+              "request_max_completion_tokens": null
+            }
+          }
+        ]
+      },
+      {
+        "task": "risk_analysis",
+        "batch_index": 1,
+        "error": null,
+        "error_message": null,
+        "attempts": [
+          {
+            "provider": "local",
+            "model": "Qwen3.8-27B-NVFP4",
+            "status": "SUCCESS",
+            "error_code": null,
+            "duration": 31.6405,
+            "retry_count": 0,
+            "usage": {
+              "prompt_tokens": 1372,
+              "total_tokens": 2437,
+              "completion_tokens": 1065,
+              "reasoning_tokens": 1057,
+              "final_output_tokens": 8,
+              "request_max_tokens": 3200,
+              "request_max_completion_tokens": null
+            }
+          }
+        ]
+      },
+      {
+        "task": "risk_analysis",
+        "batch_index": 2,
+        "error": "LLM_TRUNCATED",
+        "error_message": "模型输出被截断，请调大输出上限或减小分块",
+        "attempts": [
+          {
+            "provider": "local",
+            "model": "Qwen3.8-27B-NVFP4",
+            "status": "FAILED",
+            "error_code": "LLM_TRUNCATED",
+            "duration": 78.8255,
+            "retry_count": 0,
+            "usage": {
+              "prompt_tokens": 1176,
+              "total_tokens": 4376,
+              "completion_tokens": 3200,
+              "reasoning_tokens": 3200,
+              "final_output_tokens": 0,
+              "request_max_tokens": 3200,
+              "request_max_completion_tokens": null
+            }
+          }
+        ]
+      },
+      {
+        "task": "risk_analysis",
+        "batch_index": 3,
+        "error": null,
+        "error_message": null,
+        "attempts": [
+          {
+            "provider": "local",
+            "model": "Qwen3.8-27B-NVFP4",
+            "status": "SUCCESS",
+            "error_code": null,
+            "duration": 27.038,
+            "retry_count": 0,
+            "usage": {
+              "prompt_tokens": 1188,
+              "total_tokens": 2095,
+              "completion_tokens": 907,
+              "reasoning_tokens": 899,
+              "final_output_tokens": 8,
+              "request_max_tokens": 3200,
+              "request_max_completion_tokens": null
+            }
+          }
+        ]
+      },
+      {
+        "task": "risk_analysis",
+        "batch_index": 4,
+        "error": null,
+        "error_message": null,
+        "attempts": [
+          {
+            "provider": "local",
+            "model": "Qwen3.8-27B-NVFP4",
+            "status": "SUCCESS",
+            "error_code": null,
+            "duration": 20.8355,
+            "retry_count": 0,
+            "usage": {
+              "prompt_tokens": 1224,
+              "total_tokens": 2626,
+              "completion_tokens": 1402,
+              "reasoning_tokens": 1394,
+              "final_output_tokens": 8,
+              "request_max_tokens": 3200,
+              "request_max_completion_tokens": null
+            }
+          }
+        ]
+      }
+    ],
+    "duration_seconds": 93.569
+  }
+]

@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
-from app.api import auth, chats, contracts, dashboard, demo, libraries, system
+from app.api import auth, chats, contracts, dashboard, demo, libraries, relationships, system
 from app.core.config import get_settings
 from app.core.database import SessionLocal
 from app.core.errors import AppError
@@ -24,6 +24,8 @@ from app.services.tasks import LocalTaskRunner
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Browser model choices belong to this server run, not the next restart.
+    app.state.model_session_id = uuid.uuid4().hex
     configure_logging()
     secret_key()
     seed()
@@ -56,7 +58,7 @@ app.add_middleware(
     allow_origins=[origin.strip() for origin in config.cors_origins.split(",")],
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
+    allow_headers=["Authorization", "Content-Type", "X-Request-ID", "X-LLM-Provider"],
     expose_headers=["X-Request-ID", "Content-Disposition"],
 )
 
@@ -136,5 +138,6 @@ for router in (
     dashboard.router,
     system.router,
     demo.router,
+    relationships.router,
 ):
     app.include_router(router, prefix="/api/v1")

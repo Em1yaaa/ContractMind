@@ -1,0 +1,95 @@
+{
+  "complete": true,
+  "contracts": 36,
+  "families": 7,
+  "core_values": 247,
+  "risk_positives": 58,
+  "risk_types": 10,
+  "all_results_fresh_and_local": true,
+  "mock_attempts": 0,
+  "task_calls": 210,
+  "failed_tasks": 6,
+  "failure_codes": {
+    "LLM_INVALID_JSON": 4,
+    "LLM_CONNECTION_FAILED": 1,
+    "LLM_TIMEOUT": 1
+  },
+  "dataset_and_rules_hash_verified": true,
+  "production_prompt_hash_verified": true,
+  "risk_thinking_disabled_in_all_benchmark_calls": true,
+  "production_json_mode_and_thinking_still_enabled": true,
+  "offline_evaluation_pytest_passed": 11,
+  "fractions": {
+    "classification": "36/36",
+    "element_f1": "480/487",
+    "risk_precision": "42/42",
+    "risk_recall": "42/58",
+    "risk_f1": "84/100"
+  },
+  "missed_risks": [
+    {
+      "contract_id": "LEA-006",
+      "risk_type": "EXCESSIVE_LIQUIDATED_DAMAGES"
+    },
+    {
+      "contract_id": "LEA-006",
+      "risk_type": "UNILATERAL_TERMINATION"
+    },
+    {
+      "contract_id": "PUR-003",
+      "risk_type": "LONG_PAYMENT_TERM"
+    },
+    {
+      "contract_id": "PUR-003",
+      "risk_type": "SUBJECTIVE_ACCEPTANCE"
+    },
+    {
+      "contract_id": "PUR-005",
+      "risk_type": "ASYMMETRIC_LIABILITY"
+    },
+    {
+      "contract_id": "PUR-005",
+      "risk_type": "UNILATERAL_TERMINATION"
+    },
+    {
+      "contract_id": "PUR-005",
+      "risk_type": "UNLIMITED_LIABILITY"
+    },
+    {
+      "contract_id": "PUR-006",
+      "risk_type": "LONG_PAYMENT_TERM"
+    },
+    {
+      "contract_id": "PUR-006",
+      "risk_type": "OVERBROAD_CONFIDENTIALITY"
+    },
+    {
+      "contract_id": "PUR-006",
+      "risk_type": "OVERBROAD_IP_OWNERSHIP"
+    },
+    {
+      "contract_id": "SAL-003",
+      "risk_type": "SUBJECTIVE_ACCEPTANCE"
+    },
+    {
+      "contract_id": "SAL-005",
+      "risk_type": "UNLIMITED_LIABILITY"
+    },
+    {
+      "contract_id": "SER-004",
+      "risk_type": "OVERBROAD_CONFIDENTIALITY"
+    },
+    {
+      "contract_id": "TEC-003",
+      "risk_type": "OVERBROAD_CONFIDENTIALITY"
+    },
+    {
+      "contract_id": "TEC-003",
+      "risk_type": "OVERBROAD_IP_OWNERSHIP"
+    },
+    {
+      "contract_id": "TEC-006",
+      "risk_type": "OVERBROAD_CONFIDENTIALITY"
+    }
+  ]
+}

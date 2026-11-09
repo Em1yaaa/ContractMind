@@ -1,18 +1,35 @@
-# 合成演示与独立数据评测
+# 合同审核离线评测
 
-`ground_truth.json` 是人工按生成器预期内容编写的合成标注，非生产真实数据。
-`predictions.json` 必须由实际运行产生，`evaluation_result.json` 为程序计算结果。
+`datasets/contracts_v1` 是第一版正式离线评测集：30 份人工可控合成电子 DOCX，覆盖 PURCHASE、SALES、SERVICE、TECHNOLOGY、LEASE，每类 LOW、MEDIUM、HIGH 各 2 份。它适合工程回归和比赛材料准备，不代表真实合同准确率。
 
-运行整个 Mock 审核后评测：`python -m app.scripts.evaluate_demo`。需先迁移、seed、生成 Demo，且必须 Mock + Vision none，不发生真实 API 消费。运行记录关联 ReviewTask、Prompt 版本和 Feedback 快照。
+先校验数据集，不会启动审核或调用模型：
 
-比较已有数据（JSON / JSONL）：
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.validate_dataset --dataset contracts_v1
+```
+
+评测运行器默认只聚合已保存结果，不调用 API：
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.run_dataset --dataset contracts_v1 --mode existing-results --run-id <run_id>
+```
+
+API 模式会逐份上传并审核，立即写入 `results/<run_id>/contracts/<contract_id>.json`。成功结果自动跳过；中断后用相同 `run-id` 继续；失败结果默认保留并跳过，可用 `--retry-failed` 重跑；`--only PUR-003,SAL-004` 可限制合同。
+
+```powershell
+$env:EVALUATION_USERNAME = '<管理员账号>'
+$env:EVALUATION_PASSWORD = '<管理员密码>'
+.\.venv\Scripts\python.exe -m evaluation.run_dataset --dataset contracts_v1 --mode api --run-id qwen-contracts-v1-001 --allow-real-llm
+```
+
+本地 API 使用真实 Provider 时，没有 `--allow-real-llm` 会在上传首份合同前拒绝执行。显式允许后会先打印数据集规模、Provider 和 Model 的费用警告。Mock Provider 无需该参数。自动测试阻断外部 HTTP，不能调用真实 Qwen。
+
+每次聚合生成 `summary.json`、`per_contract.json`、`per_risk_type.csv`、`element_metrics.csv`、`standard_clause_confusion.csv`、`errors.json` 和 `REPORT.md`。指标包括合同分类、要素 exact/normalized、风险 micro/macro/per-type、两类 Missing、标准状态混淆矩阵、平均/P95 耗时、DEGRADED 和 LLM 错误率。
+
+根目录旧的 `ground_truth.json`、`predictions.json` 和 `evaluation_result.json` 是早期 10 份 Mock 演示回归，仍可运行：
 
 ```powershell
 .\.venv\Scripts\python.exe evaluation/evaluate.py --ground-truth evaluation/ground_truth.json --predictions evaluation/predictions.json --output evaluation/evaluation_result.json --synthetic
 ```
 
-每条记录为：`{"id":"unique-id","contract_type":"PURCHASE","elements":{"party_a":"甲公司","amount":"100000"},"risks":["UNLIMITED_LIABILITY"]}`。
-
-分类为单标签 Accuracy；要素在 Ground Truth 明确标注字段范围内按归一化值精确匹配（null 表示确认不存在）；风险按合同内风险类型集合微平均。缺失预测算漏报。额外预测 ID 单列报告。分母为零返回 0。缺失条款与视觉候选不混入文本风险指标。
-
-真实脱敏专家标注集应独立于训练/规则开发集。当前合成数据与规则开发存在重叠，不能证明 A24 的真实业务指标。本项目当前未进行模型训练或微调。
+禁止修改标注来追求分数。Ground Truth 只允许评测工具读取；生产 Pipeline 不得依赖 `evaluation/datasets`。扫描件、OCR、印章和签名应放入后续独立的 `scan_robustness_v1`，不混入本数据集主指标。

@@ -4,10 +4,10 @@
 
 | 比赛/用户要求 | 模块与实现文件 | 演示方式 | 测试方式 | 状态 |
 |---|---|---|---|---|
-| Word/PDF/图片上传 | services/upload.py、api/contracts.py | 拖拽上传 | 文件校验pytest、API smoke | 已运行 |
+| Word/PDF/单图及有序多图上传 | services/upload.py、api/contracts.py | 批量选择、自然排序、缩略图和手动调序 | 文件校验pytest、PDF页序测试、Playwright | 已运行 |
 | DOCX表格顺序 | parsers/docx_parser.py | 采购DOCX双方表格 | 表格/要素测试 | 已运行 |
 | 电子/扫描/混合PDF | parsers/pdf_parser.py、ocr/service.py | 扫描/混合Demo | 混合页单测、扫描smoke | 已运行 |
-| PaddleOCR默认 | ocr/providers.py | 配置Paddle | 本机未安装，验证命令见OCR.md | 已实现适配；Rapid降级已运行 |
+| RapidOCR默认 | ocr/providers.py | 配置Rapid | 本机基础依赖 | 已验证并作为当前正式OCR主引擎；Paddle保留为可选增强 |
 | OCR框和原始文字 | ocr/base.py、components/ContractViewer.vue | 扫描页框选 | 真实Rapid + 浏览器 | 已运行，无准确率声明 |
 | >=5类合同 | llm/providers/mock.py、schemas/domain.py | 5类型10样本 | 实际合成评测 | 合成功能通过；真实85%未验证 |
 | 关键要素 | services/elements.py、pipeline.py | 19字段与证据 | 单测+60标注值评测 | 已运行；真实F1目标待验证 |
@@ -24,7 +24,7 @@
 | 签名区域/空白 | SignatureCandidateDetector | UNCERTAIN/MISSING | 扫描API、浏览器定位 | 已运行；不确认手写真实性 |
 | 可选视觉模型 | vision/providers、llm/factory.py | 系统设置 | 无真实VLM服务 | 已实现，当前未联调 |
 | 视觉主体匹配 | VisualFinding.party_match | UNVERIFIED | schema/页面 | 保守降级，未实现可靠匹配 |
-| Qwen→Local切换 | llm/base/factory/providers | 改env重启 | MockTransport与空Key测试 | 适配已实现，真实服务未验证 |
+| Qwen→Local切换 | llm/base/factory/providers | 改env重启 | MockTransport、空Key测试及人工 Qwen 审核 | Qwen 已连通；Local 需在部署环境验证 |
 | 离线/低配置运行 | Mock、RapidOCR、LocalTaskRunner | 断网演示 | 本机CPU完整链路 | 已运行；无Redis/GPU强依赖 |
 | MySQL与迁移 | models、alembic | 配置MySQL | 隔离MySQL8.0.26真实smoke | 已运行，当前UI用SQLite |
 | 登录与RBAC | core/security.py、auth.py | 登录/退出/失效 | JWT撤销/过期/归属/角色测试 | 已运行 |

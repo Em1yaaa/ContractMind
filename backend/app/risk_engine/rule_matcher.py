@@ -2,8 +2,14 @@ import re
 from datetime import date
 from decimal import Decimal
 
-import regex
-
+from app.risk_engine.candidates import applies, evidence_for
+from app.risk_engine.evidence import trim_risk_context
+from app.risk_engine.taxonomy import (
+    RISK_REASON_OVERRIDES,
+    RISK_SUGGESTION_OVERRIDES,
+    canonical_risk_name,
+    canonical_risk_type,
+)
 from app.schemas.domain import RiskItem
 
 
@@ -11,50 +17,38 @@ class RuleMatcher:
     def match(self, clauses: list, rules: list, contract_type: str) -> list[RiskItem]:
         findings = []
         for rule in rules:
-            if not rule.enabled or (
-                rule.applicable_contract_types and contract_type not in rule.applicable_contract_types
-            ):
+            if not applies(rule, contract_type):
                 continue
             for clause in clauses:
-                text = clause.clause_text
-                evidence = ""
-                for keyword in rule.keywords:
-                    for match in re.finditer(re.escape(keyword), text):
-                        preceding = text[max(0, match.start() - 12) : match.start()]
-                        if not re.search(
-                            r"(?:不得|不承担|禁止|不享有|不适用|取消)[^。；\n]{0,8}$", preceding
-                        ):
-                            evidence = keyword
-                            break
-                    if evidence:
-                        break
-                if rule.regex_pattern:
-                    try:
-                        matched = regex.search(rule.regex_pattern, text, timeout=0.05)
-                    except (TimeoutError, regex.error):
-                        continue
-                    evidence = matched.group(0) if matched else ""
+                evidence = evidence_for(rule, clause.clause_text)
                 if evidence:
                     findings.append(self.finding(rule, clause, evidence, rule.description))
         return findings
 
     @staticmethod
     def finding(rule, clause, evidence: str, reason: str) -> RiskItem:
+        canonical = canonical_risk_type(rule.code, rule.name)
+        suggestion = RISK_SUGGESTION_OVERRIDES.get(canonical, rule.suggestion_template)
+        explanation = RISK_REASON_OVERRIDES.get(canonical, reason)
+        if canonical == "EXCESSIVE_LIQUIDATED_DAMAGES":
+            amount = re.search(r"\d+(?:\.\d+)?\s*[%％]", evidence)
+            proportion = amount.group() if amount else "比例"
+            explanation = f"合同约定固定违约金{proportion}，需结合可能实际损失核查其合理性及调整争议风险。"
         return RiskItem(
-            risk_type=rule.code,
-            risk_name=rule.name,
+            risk_type=canonical,
+            risk_name=canonical_risk_name(canonical, rule.name),
             category=rule.category,
             risk_level=rule.default_level,
-            original_clause=clause.clause_text,
+            original_clause=trim_risk_context(clause.clause_text, evidence),
             evidence=evidence,
             page_number=clause.page_start,
             bbox=clause.bbox,
             clause_number=clause.clause_number,
-            reason=reason,
+            reason=explanation,
             potential_impact="可能增加履约、争议处理或赔偿成本；具体影响需结合交易背景确认。",
-            matched_rule=rule.code,
-            suggestion=rule.suggestion_template,
-            suggested_clause=rule.suggestion_template,
+            matched_rule=canonical,
+            suggestion=suggestion,
+            suggested_clause=suggestion,
             confidence=0.86,
             source="RULE",
         )

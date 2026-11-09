@@ -1,0 +1,45 @@
+{
+  "mode": "mock",
+  "database": "sqlite",
+  "api_smoke": "passed",
+  "contracts": [
+    {
+      "file": "purchase_risk.docx",
+      "contract_id": 4,
+      "type": "PURCHASE",
+      "elements": 16,
+      "risks": 10,
+      "score": 100,
+      "comparisons": 12,
+      "visual_findings": 0,
+      "duration": 1.08,
+      "warnings": [
+        "DOCX 当前采用文本/表格解析，未进行印章或签名图像检查；请上传扫描 PDF 或图片进行视觉审核。"
+      ]
+    },
+    {
+      "file": "electronic_purchase_risk.pdf",
+      "contract_id": 5,
+      "type": "PURCHASE",
+      "elements": 16,
+      "risks": 10,
+      "score": 100,
+      "comparisons": 12,
+      "visual_findings": 2,
+      "duration": 1.17,
+      "warnings": []
+    },
+    {
+      "file": "scanned_purchase_risk.pdf",
+      "contract_id": 6,
+      "type": "PURCHASE",
+      "elements": 15,
+      "risks": 7,
+      "score": 94,
+      "comparisons": 12,
+      "visual_findings": 3,
+      "duration": 3.55,
+      "warnings": []
+    }
+  ]
+}
