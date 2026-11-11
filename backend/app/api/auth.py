@@ -13,6 +13,7 @@ from app.core.security import create_access_token, decode_token, hasher
 from app.models import RevokedToken, User
 from app.models.entities import utcnow
 from app.repositories.contracts import serialize
+from app.services.audit import record_audit
 
 router = APIRouter(prefix="/auth", tags=["认证"])
 attempts: dict[str, list[float]] = defaultdict(list)
@@ -42,6 +43,15 @@ def login(body: LoginBody, request: Request, db: DB):
         attempts.pop(host, None)
     user.last_login_at = utcnow()
     db.execute(delete(RevokedToken).where(RevokedToken.expires_at < utcnow()))
+    record_audit(
+        db,
+        user,
+        "LOGIN",
+        target_type="user",
+        target_id=user.id,
+        detail={"role": user.role},
+        request=request,
+    )
     db.commit()
     return {
         "access_token": create_access_token(user),

@@ -1,16 +1,29 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { statuses } from '../utils/format'
+import { statuses, workflowLabels, workflowTones } from '../utils/format'
 const props = defineProps<{ status: string; label?: string }>()
-const tone = computed(() =>
-  ['COMPLETED', 'SUCCESS', 'CONNECTED', 'READY', 'UP', 'MATCH'].includes(props.status)
+const tone = computed(() => {
+  if (workflowTones[props.status]) return workflowTones[props.status]
+  return ['COMPLETED', 'SUCCESS', 'CONNECTED', 'READY', 'UP', 'MATCH', 'APPROVED'].includes(props.status)
     ? 'success'
-    : ['FAILED', 'ERROR', 'HIGH', 'MISSING', 'DEVIATION'].includes(props.status)
+    : ['FAILED', 'ERROR', 'HIGH', 'MISSING', 'DEVIATION', 'REJECTED', 'REVISION_REQUIRED'].includes(
+          props.status,
+        )
       ? 'danger'
-      : ['RUNNING', 'PARSING', 'ANALYZING', 'MEDIUM', 'UNCERTAIN', 'PARTIAL_MATCH'].includes(props.status)
+      : [
+            'RUNNING',
+            'PARSING',
+            'ANALYZING',
+            'MEDIUM',
+            'UNCERTAIN',
+            'PARTIAL_MATCH',
+            'PENDING_LEGAL',
+            'IN_LEGAL_REVIEW',
+            'ON_HOLD',
+          ].includes(props.status)
         ? 'warning'
-        : 'neutral',
-)
+        : 'neutral'
+})
 const names: Record<string, string> = {
   CONNECTED: '已连接',
   READY: '可用',
@@ -30,6 +43,6 @@ const names: Record<string, string> = {
 <template>
   <span class="status-badge" :class="tone">
     <span class="status-dot" aria-hidden="true"></span>
-    {{ label || statuses[status] || names[status] || status }}
+    {{ label || workflowLabels[status] || statuses[status] || names[status] || status }}
   </span>
 </template>

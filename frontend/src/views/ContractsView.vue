@@ -1,30 +1,37 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Plus, Search, Trash2, ArrowUpRight } from 'lucide-vue-next'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import { api, errorMessage } from '../api/client'
 import { useAsyncState } from '../composables/useAsyncState'
-import { contractTypes, dateTime, statuses, sizeLabel } from '../utils/format'
+import { useAuthStore } from '../stores/auth'
+import { contractTypes, dateTime, sizeLabel, workflowLabels } from '../utils/format'
 import type { Contract } from '../types'
 import StatePanel from '../components/StatePanel.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 const router = useRouter(),
   route = useRoute(),
+  auth = useAuthStore(),
   { loading, error, execute } = useAsyncState()
 const contracts = ref<Contract[]>([]),
   total = ref(0),
   page = ref(1),
   q = ref(String(route.query.q || '')),
   type = ref(''),
-  status = ref('')
+  workflow = ref(String(route.query.workflow || ''))
+const heading = computed(() =>
+  auth.isBusiness ? '我的合同' : auth.isApprover ? '审批范围内的合同' : '全公司合同',
+)
+const canUpload = computed(() => auth.can('BUSINESS', 'ADMIN'))
+const canDelete = computed(() => auth.can('ADMIN', 'BUSINESS'))
 async function load() {
   await execute(async () => {
     const { data } = await api.get<{ items: Contract[]; total: number }>('/contracts', {
       params: {
         q: q.value,
         contract_type: type.value || undefined,
-        status: status.value || undefined,
+        workflow_status: workflow.value || undefined,
         page: page.value,
         page_size: 10,
       },
@@ -40,7 +47,7 @@ function filter() {
 async function remove(row: Contract) {
   try {
     await ElMessageBox.confirm(
-      `将删除「${row.name}」的原文件、全部审核版本与反馈。此操作不可恢复。`,
+      `将删除「${row.name}」的原文件、全部版本、审核记录与反馈。此操作不可恢复。`,
       '删除合同',
       { type: 'warning', confirmButtonText: '确认删除', cancelButtonText: '取消' },
     )
@@ -50,6 +57,11 @@ async function remove(row: Contract) {
   } catch (e) {
     if (e !== 'cancel' && e !== 'close') ElMessage.error(errorMessage(e))
   }
+}
+function canRemove(row: Contract) {
+  if (!canDelete.value) return false
+  if (auth.isAdmin) return row.workflow_status !== 'APPROVED'
+  return row.owner_id === auth.user?.id && row.workflow_status !== 'APPROVED'
 }
 watch(
   () => route.query.q,
@@ -65,10 +77,13 @@ onMounted(load)
     <div class="page-heading">
       <div>
         <span class="eyebrow">CONTRACT LIBRARY</span>
-        <h1>合同管理</h1>
-        <p>统一管理合同原件、审核结果与历史版本。</p>
+        <h1>{{ heading }}</h1>
+        <p v-if="auth.isBusiness">你提交的合同、审核进度与修改反馈。</p>
+        <p v-else-if="auth.isReviewer">全公司共享审核池与历史审核记录。</p>
+        <p v-else-if="auth.isApprover">已完成法务审核、进入审批环节的合同。</p>
+        <p v-else>统一管理合同原件、审核结果、版本与协同记录。</p>
       </div>
-      <el-button type="primary" size="large" @click="router.push('/review')">
+      <el-button v-if="canUpload" type="primary" size="large" @click="router.push('/review')">
         <Plus :size="18" />
         上传新合同
       </el-button>
@@ -95,13 +110,18 @@ onMounted(load)
           <el-option v-for="(label, value) in contractTypes" :key="value" :label="label" :value="value" />
         </el-select>
         <el-select
-          v-model="status"
-          placeholder="全部审核状态"
+          v-model="workflow"
+          placeholder="全部流程状态"
           clearable
-          aria-label="按状态筛选"
+          aria-label="按流程状态筛选"
           @change="filter"
         >
-          <el-option v-for="(label, value) in statuses" :key="value" :label="label" :value="value" />
+          <el-option
+            v-for="(label, value) in workflowLabels"
+            :key="value"
+            :label="label"
+            :value="value"
+          />
         </el-select>
         <el-button @click="filter">查询</el-button>
         <span class="filter-total">共 {{ total }} 份合同</span>
@@ -115,7 +135,7 @@ onMounted(load)
         @retry="load"
       >
         <el-table :data="contracts">
-          <el-table-column label="合同名称" min-width="270">
+          <el-table-column label="合同名称" min-width="260">
             <template #default="{ row }">
               <div class="file-cell">
                 <span class="file-symbol">{{ row.file_type.toUpperCase() }}</span>
@@ -124,33 +144,34 @@ onMounted(load)
                     <strong>{{ row.name }}</strong>
                   </router-link>
                   <small>
-                    {{ sizeLabel(row.file_size) }} ·
-                    {{ row.review_version ? `审核版本 v${row.review_version}` : '尚未审核' }}
+                    V{{ row.version }} · {{ sizeLabel(row.file_size) }} ·
+                    {{ row.review_version ? `审核结果 v${row.review_version}` : '尚未审核' }}
                   </small>
                 </div>
               </div>
             </template>
           </el-table-column>
-          <el-table-column label="合同类型" min-width="105">
+          <el-table-column label="提交人" min-width="110">
+            <template #default="{ row }">{{ row.owner_name || '—' }}</template>
+          </el-table-column>
+          <el-table-column label="流程状态" min-width="130">
+            <template #default="{ row }">
+              <StatusBadge :status="row.workflow_status" />
+              <small v-if="row.claimed_by_name" class="muted"> {{ row.claimed_by_name }}</small>
+            </template>
+          </el-table-column>
+          <el-table-column label="合同类型" min-width="100">
             <template #default="{ row }">{{ contractTypes[row.contract_type] }}</template>
           </el-table-column>
-          <el-table-column label="状态" min-width="110">
-            <template #default="{ row }"><StatusBadge :status="row.status" /></template>
-          </el-table-column>
-          <el-table-column label="风险数" prop="risk_count" width="85" />
-          <el-table-column label="风险评分" width="95">
+          <el-table-column label="风险" width="80">
             <template #default="{ row }">
-              <strong
-                v-if="row.status === 'COMPLETED'"
-                class="score-number"
-                :class="{ high: row.risk_score > 60 }"
-              >
+              <strong v-if="row.status === 'COMPLETED'" class="score-number" :class="{ high: row.risk_score > 60 }">
                 {{ row.risk_score }}
               </strong>
               <span v-else>—</span>
             </template>
           </el-table-column>
-          <el-table-column label="上传时间" min-width="170">
+          <el-table-column label="最近更新" min-width="160">
             <template #default="{ row }">{{ dateTime(row.created_at) }}</template>
           </el-table-column>
           <el-table-column label="操作" width="112" fixed="right">
@@ -159,6 +180,7 @@ onMounted(load)
                 <ArrowUpRight :size="18" />
               </el-button>
               <el-button
+                v-if="canRemove(row)"
                 text
                 type="danger"
                 aria-label="删除合同"

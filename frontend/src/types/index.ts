@@ -1,12 +1,28 @@
 export type Level = 'HIGH' | 'MEDIUM' | 'LOW'
 export type ContractStatus = 'UPLOADED' | 'PARSING' | 'PARSED' | 'ANALYZING' | 'COMPLETED' | 'FAILED'
+export type Role = 'ADMIN' | 'BUSINESS' | 'REVIEWER' | 'APPROVER'
+export type WorkflowStatus =
+  | 'DRAFT'
+  | 'AI_PROCESSING'
+  | 'PENDING_LEGAL'
+  | 'IN_LEGAL_REVIEW'
+  | 'PENDING_APPROVAL'
+  | 'REVISION_REQUIRED'
+  | 'APPROVED'
+  | 'REJECTED'
+  | 'ON_HOLD'
+  | 'FAILED'
+export type ReviewConclusion = 'PASS' | 'REVISE' | 'SUPPLEMENT' | 'REJECT'
+export type ApprovalDecision = 'APPROVED' | 'RETURNED' | 'REJECTED' | 'ON_HOLD'
 export type BBox = [number, number, number, number]
 export interface User {
   id: number
   username: string
   display_name: string
-  role: 'ADMIN' | 'REVIEWER'
+  role: Role
+  role_label?: string
   enabled: boolean
+  last_login_at?: string | null
 }
 export interface ReviewTask {
   id: number
@@ -43,6 +59,118 @@ export interface Contract {
   risk_count?: number
   review_version: number
   warnings: string[]
+  workflow_status: WorkflowStatus
+  workflow_label?: string
+  version: number
+  partner_name?: string
+  amount?: string
+  business_context?: string
+  owner_id?: number
+  owner_name?: string
+  claimed_by_id?: number | null
+  claimed_by_name?: string
+  claimed_at?: string | null
+  last_conclusion?: ReviewConclusion | null
+  last_conclusion_label?: string
+  approved_by_name?: string
+  approved_at?: string | null
+}
+export interface LegalReview {
+  id: number
+  contract_id: number
+  contract_version: number
+  review_round: number
+  reviewer_id: number | null
+  reviewer_name: string
+  ai_review_version: number
+  status: 'CLAIMED' | 'SUBMITTED'
+  conclusion: ReviewConclusion | null
+  conclusion_label: string
+  opinion: string
+  internal_note?: string
+  claimed_at: string | null
+  submitted_at: string | null
+  created_at: string
+}
+export interface ContractApproval {
+  id: number
+  contract_id: number
+  contract_version: number
+  review_id: number | null
+  approver_id: number | null
+  approver_name: string
+  decision: ApprovalDecision
+  decision_label: string
+  comment: string
+  decided_at: string | null
+  contract_name?: string
+  contract_workflow?: WorkflowStatus
+  workflow_status?: WorkflowStatus
+}
+export interface ContractVersionRow {
+  id: number
+  contract_id: number
+  version_no: number
+  original_filename: string
+  file_type: string
+  file_size: number
+  sha256: string
+  uploaded_by_id: number | null
+  uploaded_by_name: string
+  change_note: string
+  is_current: boolean
+  created_at: string
+}
+export interface ContractAttachmentRow {
+  id: number
+  contract_id: number
+  version_no: number
+  original_filename: string
+  file_type: string
+  file_size: number
+  note: string
+  uploaded_by_name: string
+  created_at: string
+}
+export interface WorkflowPermissions {
+  can_claim: boolean
+  can_submit_review: boolean
+  can_rereview: boolean
+  can_approve: boolean
+  can_upload_version: boolean
+  can_upload_attachment: boolean
+  can_view_internal_note: boolean
+  can_delete: boolean
+}
+export interface WorkflowState {
+  contract: Contract
+  open_review: LegalReview | null
+  reviews: LegalReview[]
+  approvals: ContractApproval[]
+  versions: ContractVersionRow[]
+  permissions: WorkflowPermissions
+}
+export interface WorkflowSummary {
+  role: Role
+  role_label: string
+  workflow: Record<string, number>
+  my_reviewing: number
+  my_documents: number
+  pending_approval: number
+  pool_size: number
+}
+export interface AuditLogRow {
+  id: number
+  actor_id: number | null
+  actor_name: string
+  actor_role: string
+  action: string
+  target_type: string
+  target_id: number | null
+  detail: Record<string, unknown>
+  ip: string
+  created_at: string
+  contract_name?: string
 }
 export interface PageBlock {
   text: string
@@ -187,6 +315,7 @@ export interface ContractDetail extends Contract {
   summary: Summary
   score_breakdown: ScoreBreakdown
   classification: { confidence?: number; reason?: string; evidence?: string }
+  collaboration?: Contract
 }
 export interface FocusTarget {
   clauseId?: number

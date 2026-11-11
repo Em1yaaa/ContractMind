@@ -1,12 +1,19 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { api } from '../api/client'
-import type { User } from '../types'
+import type { Role, User } from '../types'
 
 export const useAuthStore = defineStore('auth', () => {
   const token = ref(localStorage.getItem('scr_token') || '')
   const user = ref<User | null>(null)
-  const isAdmin = computed(() => user.value?.role === 'ADMIN')
+  const role = computed<Role | ''>(() => user.value?.role || '')
+  const isAdmin = computed(() => role.value === 'ADMIN')
+  const isBusiness = computed(() => role.value === 'BUSINESS')
+  const isReviewer = computed(() => role.value === 'REVIEWER')
+  const isApprover = computed(() => role.value === 'APPROVER')
+  function can(...roles: Role[]) {
+    return Boolean(role.value) && roles.includes(role.value as Role)
+  }
   async function login(username: string, password: string) {
     const { data } = await api.post<{ access_token: string; user: User }>('/auth/login', {
       username,
@@ -33,5 +40,5 @@ export const useAuthStore = defineStore('auth', () => {
       clear()
     }
   }
-  return { token, user, isAdmin, login, loadUser, logout, clear }
+  return { token, user, role, isAdmin, isBusiness, isReviewer, isApprover, can, login, loadUser, logout, clear }
 })

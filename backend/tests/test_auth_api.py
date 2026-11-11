@@ -39,18 +39,37 @@ def test_tampered_and_expired_jwt(client):
 
 def test_contract_ownership_and_rbac(authorized, db):
     contract = upload_docx(authorized)
+    business = User(
+        username="bizuser",
+        display_name="业务经办",
+        password_hash=hasher.hash("Biz@2026!"),
+        role="BUSINESS",
+    )
     reviewer = User(
         username="reviewer", display_name="审核员", password_hash=hasher.hash("Review@2026!"), role="REVIEWER"
     )
-    db.add(reviewer)
+    db.add_all([business, reviewer])
     db.commit()
+
+    # A business requester only ever sees its own submissions.
     token = authorized.post(
-        "/api/v1/auth/login", json={"username": "reviewer", "password": "Review@2026!"}
+        "/api/v1/auth/login", json={"username": "bizuser", "password": "Biz@2026!"}
     ).json()["access_token"]
     authorized.headers["Authorization"] = "Bearer " + token
     assert authorized.get(f"/api/v1/contracts/{contract['id']}").status_code == 404
     assert authorized.get(f"/api/v1/contracts/{contract['id']}/file").status_code == 404
     assert authorized.get("/api/v1/contracts").json()["total"] == 0
+    assert authorized.get("/api/v1/feedback/export/json").status_code == 403
+    assert authorized.post("/api/v1/llm/test").status_code == 403
+
+    # Reviewers work on the company-wide pool, but keep admin-only operations blocked.
+    token = authorized.post(
+        "/api/v1/auth/login", json={"username": "reviewer", "password": "Review@2026!"}
+    ).json()["access_token"]
+    authorized.headers["Authorization"] = "Bearer " + token
+    assert authorized.get(f"/api/v1/contracts/{contract['id']}").status_code == 200
+    assert authorized.get(f"/api/v1/contracts/{contract['id']}/file").status_code == 200
+    assert authorized.get("/api/v1/contracts").json()["total"] == 1
     assert authorized.get("/api/v1/feedback/export/json").status_code == 403
     assert authorized.post("/api/v1/llm/test").status_code == 403
     assert authorized.get("/api/v1/risk-rules").status_code == 200

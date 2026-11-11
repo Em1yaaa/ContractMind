@@ -76,6 +76,125 @@ class Contract(Entity):
     summary: Mapped[dict] = mapped_column(JSON, default=dict)
     warnings: Mapped[list] = mapped_column(JSON, default=list)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime)
+    # Enterprise collaboration workflow (kept separate from the AI ``status``).
+    version: Mapped[int] = mapped_column(Integer, default=1, index=True)
+    workflow_status: Mapped[str] = mapped_column(
+        String(30), default="AI_PROCESSING", index=True
+    )
+    partner_name: Mapped[str] = mapped_column(String(255), default="")
+    amount: Mapped[str] = mapped_column(String(80), default="")
+    business_context: Mapped[str] = mapped_column(Text, default="")
+    claimed_by_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    claimed_at: Mapped[datetime | None] = mapped_column(DateTime)
+    last_conclusion: Mapped[str | None] = mapped_column(String(20))
+    approved_by_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class ContractVersion(Entity):
+    """Immutable snapshot of every uploaded business version (V1, V2, ...)."""
+
+    __tablename__ = "contract_versions"
+    contract_id: Mapped[int] = mapped_column(
+        ForeignKey("contracts.id", ondelete="CASCADE"), index=True
+    )
+    version_no: Mapped[int] = mapped_column(Integer, default=1)
+    stored_filename: Mapped[str] = mapped_column(String(100))
+    original_filename: Mapped[str] = mapped_column(String(255))
+    file_type: Mapped[str] = mapped_column(String(12))
+    file_size: Mapped[int] = mapped_column(Integer)
+    sha256: Mapped[str] = mapped_column(String(64))
+    uploaded_by_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    change_note: Mapped[str] = mapped_column(Text, default="")
+    is_current: Mapped[bool] = mapped_column(Boolean, default=True)
+    __table_args__ = (
+        UniqueConstraint("contract_id", "version_no"),
+        {"mysql_charset": "utf8mb4", "mysql_collate": "utf8mb4_unicode_ci"},
+    )
+
+
+class ContractAttachment(Entity):
+    """Business background material attached by the contract owner."""
+
+    __tablename__ = "contract_attachments"
+    contract_id: Mapped[int] = mapped_column(
+        ForeignKey("contracts.id", ondelete="CASCADE"), index=True
+    )
+    version_no: Mapped[int] = mapped_column(Integer, default=1)
+    uploaded_by_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
+    original_filename: Mapped[str] = mapped_column(String(255))
+    stored_filename: Mapped[str] = mapped_column(String(100))
+    file_type: Mapped[str] = mapped_column(String(12))
+    file_size: Mapped[int] = mapped_column(Integer)
+    note: Mapped[str] = mapped_column(String(255), default="")
+
+
+class ContractReview(Entity):
+    """One independent legal review round; rounds never overwrite each other."""
+
+    __tablename__ = "contract_reviews"
+    contract_id: Mapped[int] = mapped_column(
+        ForeignKey("contracts.id", ondelete="CASCADE"), index=True
+    )
+    contract_version: Mapped[int] = mapped_column(Integer, default=1, index=True)
+    review_round: Mapped[int] = mapped_column(Integer, default=1)
+    reviewer_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    ai_review_version: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(20), default="CLAIMED", index=True)
+    conclusion: Mapped[str | None] = mapped_column(String(20))
+    opinion: Mapped[str] = mapped_column(Text, default="")
+    internal_note: Mapped[str] = mapped_column(Text, default="")
+    claimed_at: Mapped[datetime | None] = mapped_column(DateTime)
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime)
+    __table_args__ = (
+        UniqueConstraint("contract_id", "review_round"),
+        {"mysql_charset": "utf8mb4", "mysql_collate": "utf8mb4_unicode_ci"},
+    )
+
+
+class ContractApproval(Entity):
+    """Final approval decision recorded for a completed legal review."""
+
+    __tablename__ = "contract_approvals"
+    contract_id: Mapped[int] = mapped_column(
+        ForeignKey("contracts.id", ondelete="CASCADE"), index=True
+    )
+    contract_version: Mapped[int] = mapped_column(Integer, default=1, index=True)
+    review_id: Mapped[int | None] = mapped_column(
+        ForeignKey("contract_reviews.id", ondelete="SET NULL")
+    )
+    approver_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    decision: Mapped[str] = mapped_column(String(20), index=True)
+    comment: Mapped[str] = mapped_column(Text, default="")
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime, default=utcnow)
+
+
+class AuditLog(Entity):
+    """Administrative / business action trail (no contract text is stored)."""
+
+    __tablename__ = "audit_logs"
+    actor_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    actor_name: Mapped[str] = mapped_column(String(80), default="")
+    actor_role: Mapped[str] = mapped_column(String(20), default="")
+    action: Mapped[str] = mapped_column(String(60), index=True)
+    target_type: Mapped[str] = mapped_column(String(40), default="")
+    target_id: Mapped[int | None] = mapped_column(Integer, index=True)
+    detail: Mapped[dict] = mapped_column(JSON, default=dict)
+    ip: Mapped[str] = mapped_column(String(64), default="")
 
 
 class Versioned(Entity):

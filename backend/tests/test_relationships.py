@@ -240,7 +240,7 @@ def test_api_auth_version_import_audit_score_and_no_get_network(authorized, db, 
     assert authorized.put(url + "/dossier?version=1", json=payload).status_code == 422
     assert authorized.put(url + "/dossier?version=1", content=b" " * (512 * 1024 + 1)).status_code == 413
     user = User(
-        username="othergraph", display_name="他人", role="REVIEWER", password_hash=hasher.hash("Test1234!")
+        username="othergraph", display_name="他人", role="BUSINESS", password_hash=hasher.hash("Test1234!")
     )
     db.add(user)
     db.commit()

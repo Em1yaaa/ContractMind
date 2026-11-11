@@ -8,6 +8,7 @@ from sqlalchemy import select, update
 from app.core.config import get_settings
 from app.core.database import SessionLocal
 from app.core.errors import AppError
+from app.core.workflow import WF_AI_PROCESSING, WF_DRAFT, WF_FAILED, WF_PENDING_LEGAL
 from app.llm.prompts import VERSION
 from app.llm.service import LLMService
 from app.models import (
@@ -297,6 +298,10 @@ class ReviewPipeline:
                 else:
                     stage_result("REPORT", "SUCCESS", "HTML 与 PDF 报告已生成")
                 contract.status, task.status, task.progress = "COMPLETED", "SUCCESS", 100
+                # Business workflow: a finished AI pre-review hands the contract
+                # to the shared legal pool; later states are never overwritten.
+                if contract.workflow_status in (WF_AI_PROCESSING, WF_FAILED, WF_DRAFT):
+                    contract.workflow_status = WF_PENDING_LEGAL
                 task.finished_at, task.stage_description = utcnow(), "审核完成，请结合证据进行人工复核"
                 contract.warnings = list(dict.fromkeys(warnings + llm.warnings))
                 task.result_snapshot = {
@@ -323,6 +328,8 @@ class ReviewPipeline:
                         else f"审核发生错误 ({type(exc).__name__})，已完成阶段仍然保留"
                     )
                     contract.status, task.status = "FAILED", "FAILED"
+                    if contract.workflow_status == WF_AI_PROCESSING:
+                        contract.workflow_status = WF_FAILED
                     contract.warnings = list(dict.fromkeys(warnings + llm.warnings))
                     task.error_code, task.error_message, task.finished_at = code, message, utcnow()
                     if active_stage:

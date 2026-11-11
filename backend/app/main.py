@@ -10,7 +10,18 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
-from app.api import auth, chats, contracts, dashboard, demo, libraries, relationships, system
+from app.api import (
+    admin,
+    auth,
+    chats,
+    contracts,
+    dashboard,
+    demo,
+    libraries,
+    relationships,
+    system,
+    workflow,
+)
 from app.core.config import get_settings
 from app.core.database import SessionLocal
 from app.core.errors import AppError
@@ -40,6 +51,8 @@ async def lifespan(app: FastAPI):
             contract = db.get(Contract, task.contract_id)
             if contract:
                 contract.status = "FAILED"
+                if contract.workflow_status == "AI_PROCESSING":
+                    contract.workflow_status = "FAILED"
         db.commit()
     app.state.task_runner = LocalTaskRunner()
     yield
@@ -133,6 +146,8 @@ async def unknown_error(request: Request, exc: Exception):
 for router in (
     auth.router,
     contracts.router,
+    workflow.router,
+    admin.router,
     libraries.router,
     chats.router,
     dashboard.router,

@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
+import type { Role } from '../types'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -29,7 +30,7 @@ const router = createRouter({
         {
           path: 'review',
           component: () => import('../views/UploadView.vue'),
-          meta: { title: '合同智能审核' },
+          meta: { title: '合同智能审核', roles: ['BUSINESS', 'ADMIN'] as Role[] },
         },
         {
           path: 'contracts',
@@ -40,6 +41,16 @@ const router = createRouter({
           path: 'contracts/:id',
           component: () => import('../views/ContractDetailView.vue'),
           meta: { title: '合同审核工作台' },
+        },
+        {
+          path: 'pool',
+          component: () => import('../views/ReviewPoolView.vue'),
+          meta: { title: '共享审核池', roles: ['REVIEWER', 'ADMIN'] as Role[] },
+        },
+        {
+          path: 'approvals',
+          component: () => import('../views/ApprovalsView.vue'),
+          meta: { title: '合同审批', roles: ['APPROVER', 'ADMIN'] as Role[] },
         },
         {
           path: 'risk-rules',
@@ -60,7 +71,17 @@ const router = createRouter({
         {
           path: 'evaluation',
           component: () => import('../views/EvaluationView.vue'),
-          meta: { title: '模型评测' },
+          meta: { title: '模型评测', roles: ['ADMIN', 'REVIEWER'] as Role[] },
+        },
+        {
+          path: 'users',
+          component: () => import('../views/UsersView.vue'),
+          meta: { title: '用户与角色', roles: ['ADMIN'] as Role[] },
+        },
+        {
+          path: 'audit-logs',
+          component: () => import('../views/AuditLogsView.vue'),
+          meta: { title: '操作日志', roles: ['ADMIN'] as Role[] },
         },
         {
           path: 'settings',
@@ -83,6 +104,10 @@ router.beforeEach(async (to) => {
       auth.clear()
       return { name: 'login' }
     }
+  }
+  const allowed = to.meta.roles as Role[] | undefined
+  if (allowed && auth.user && !allowed.includes(auth.user.role)) {
+    return { path: '/overview' }
   }
   document.title = `${String(to.meta.title || '工作台')} · SmartContractReview`
   return true

@@ -3,11 +3,13 @@ from io import BytesIO
 from fastapi import APIRouter, UploadFile
 from starlette.datastructures import Headers
 
-from app.api.dependencies import DB, CurrentUser
+from app.api.dependencies import DB, BusinessUser, CurrentUser
 from app.core.config import ROOT
 from app.core.errors import AppError
-from app.repositories.contracts import serialize
+from app.models import ContractVersion
+from app.repositories.contracts import serialize  # noqa: F401  (kept for compatibility)
 from app.services.upload import save_upload
+from app.services.workflow import enriched_contract
 
 router = APIRouter(tags=["合成演示"])
 DEMO_FILES = [
@@ -32,7 +34,7 @@ def demo_list(user: CurrentUser):
 
 
 @router.post("/demo/contracts/{filename}/upload", status_code=201)
-async def demo_upload(filename: str, db: DB, user: CurrentUser):
+async def demo_upload(filename: str, db: DB, user: BusinessUser):
     if filename not in {item[0] for item in DEMO_FILES}:
         raise AppError("NOT_FOUND", "示例不存在", 404)
     path = ROOT / "demo_data" / filename
@@ -48,6 +50,21 @@ async def demo_upload(filename: str, db: DB, user: CurrentUser):
     )
     try:
         contract = await save_upload(file, db, user)
-        return serialize(contract, exclude={"stored_filename", "normalized_text"})
+        db.add(
+            ContractVersion(
+                contract_id=contract.id,
+                version_no=1,
+                stored_filename=contract.stored_filename,
+                original_filename=contract.original_filename,
+                file_type=contract.file_type,
+                file_size=contract.file_size,
+                sha256=contract.sha256,
+                uploaded_by_id=user.id,
+                change_note="示例合同",
+                is_current=True,
+            )
+        )
+        db.commit()
+        return enriched_contract(db, contract)
     finally:
         await file.close()

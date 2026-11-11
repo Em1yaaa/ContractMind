@@ -1,13 +1,24 @@
 from datetime import datetime
 
-from sqlalchemy import select
+from sqlalchemy import exists, or_, select
 from sqlalchemy.inspection import inspect
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
+from app.core.workflow import (
+    APPROVAL_STATES,
+    ROLE_ADMIN,
+    ROLE_APPROVER,
+    ROLE_BUSINESS,
+    ROLE_REVIEWER,
+    WF_APPROVED,
+    WF_ON_HOLD,
+    WF_REJECTED,
+)
 from app.models import (
     ClauseComparison,
     Contract,
+    ContractApproval,
     ContractClause,
     ContractElement,
     ContractPage,
@@ -32,6 +43,41 @@ RESULT_MODELS = {
     "missing_clauses": MissingClause,
 }
 
+#: Workflow states an approver may open even before acting on a contract.
+APPROVER_OPEN_STATES = (*APPROVAL_STATES, WF_APPROVED, WF_REJECTED, WF_ON_HOLD)
+
+
+def visible_contracts_filter(user: User):
+    """SQL condition restricting contract rows to those the role may read."""
+    if user.role == ROLE_ADMIN:
+        return None
+    if user.role == ROLE_BUSINESS:
+        return Contract.owner_id == user.id
+    if user.role == ROLE_REVIEWER:
+        return None
+    if user.role == ROLE_APPROVER:
+        acted = exists().where(ContractApproval.contract_id == Contract.id)
+        return or_(Contract.workflow_status.in_(APPROVER_OPEN_STATES), acted)
+    return Contract.id < 0  # unknown role: deny everything
+
+
+def can_view_contract(db: Session, contract: Contract, user: User | None) -> bool:
+    if user is None:
+        return True
+    if user.role == ROLE_ADMIN:
+        return True
+    if user.role == ROLE_BUSINESS:
+        return contract.owner_id == user.id
+    if user.role == ROLE_REVIEWER:
+        return True
+    if user.role == ROLE_APPROVER:
+        if contract.workflow_status in APPROVER_OPEN_STATES:
+            return True
+        return db.scalar(
+            select(exists().where(ContractApproval.contract_id == contract.id))
+        ) or False
+    return False
+
 
 def serialize(entity, *, exclude: set[str] | None = None) -> dict:
     result = {
@@ -53,10 +99,19 @@ def serialize(entity, *, exclude: set[str] | None = None) -> dict:
     return result
 
 
-def get_contract(db: Session, contract_id: int, user: User | None = None) -> Contract:
+def get_contract(
+    db: Session,
+    contract_id: int,
+    user: User | None = None,
+    *,
+    allow_roles: tuple[str, ...] | None = None,
+    action: str = "view",
+) -> Contract:
     contract = db.get(Contract, contract_id)
-    if not contract or (user and user.role != "ADMIN" and contract.owner_id != user.id):
+    if not contract or not can_view_contract(db, contract, user):
         raise AppError("CONTRACT_NOT_FOUND", "合同不存在或无权访问", 404)
+    if allow_roles is not None and user is not None and user.role not in allow_roles:
+        raise AppError("FORBIDDEN", "当前角色无权执行此操作", 403)
     return contract
 
 

@@ -20,7 +20,7 @@ import { api, errorMessage } from '../api/client'
 import ReviewProgress from '../components/ReviewProgress.vue'
 import { useSystemStore } from '../stores/system'
 import type { Contract, ReviewTask } from '../types'
-import { sizeLabel } from '../utils/format'
+import { contractTypes, sizeLabel } from '../utils/format'
 
 interface SelectedUpload {
   id: string
@@ -40,6 +40,16 @@ const error = ref('')
 const contract = ref<Contract | null>(null)
 const task = ref<ReviewTask | null>(null)
 const demos = ref<{ filename: string; label: string; kind: string }[]>([])
+const meta = ref({
+  name: '',
+  partner_name: '',
+  amount: '',
+  contract_type: 'PURCHASE',
+  business_context: '',
+})
+const typeOptions = Object.entries(contractTypes).filter(
+  ([value]) => value !== 'ALL' && value !== 'OTHER',
+)
 const filenameCollator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' })
 let poll: ReturnType<typeof setTimeout> | undefined
 let stopped = false
@@ -130,6 +140,9 @@ function selectFiles(values: File[]) {
 
   if (!isImageBatch.value) clearSelection()
   selectedFiles.value = [...existing, ...additions.map(asSelected)]
+  if (!meta.value.name && selectedFiles.value.length) {
+    meta.value.name = selectedFiles.value[0].file.name.replace(/\.[^.]+$/, '')
+  }
   contract.value = null
   task.value = null
 }
@@ -201,6 +214,11 @@ async function start(demo?: string) {
       } else {
         data.append('file', selectedFiles.value[0].file, selectedFiles.value[0].file.name)
       }
+      data.append('name', meta.value.name)
+      data.append('partner_name', meta.value.partner_name)
+      data.append('amount', meta.value.amount)
+      data.append('contract_type', meta.value.contract_type)
+      data.append('business_context', meta.value.business_context)
       contract.value = (
         await api.post<Contract>('/contracts/upload', data, {
           onUploadProgress: (event) => {
@@ -364,8 +382,47 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </div>
-        <el-alert v-if="error" :title="error" type="error" show-icon :closable="false" class="upload-error" />
-        <el-progress v-if="uploading && !task" :percentage="uploadPercent" />
+        <div v-if="!task && selectedFiles.length" class="contract-meta">
+          <div class="section-heading">
+            <h3>合同基本信息</h3>
+            <span class="muted">02 / 业务登记</span>
+          </div>
+          <div class="form-grid">
+            <el-input v-model="meta.name" placeholder="合同名称" aria-label="合同名称" maxlength="120" />
+            <el-input
+              v-model="meta.partner_name"
+              placeholder="对方单位"
+              aria-label="对方单位"
+              maxlength="120"
+            />
+            <el-input
+              v-model="meta.amount"
+              placeholder="合同金额（如 500000 元）"
+              aria-label="合同金额"
+              maxlength="60"
+            />
+            <el-select v-model="meta.contract_type" aria-label="合同类型">
+              <el-option
+                v-for="option in typeOptions"
+                :key="option[0]"
+                :label="option[1]"
+                :value="option[0]"
+              />
+            </el-select>
+          </div>
+          <el-input
+            v-model="meta.business_context"
+            type="textarea"
+            :rows="2"
+            maxlength="1000"
+            aria-label="业务背景"
+            placeholder="业务背景与需要法务重点关注的事项（可选）"
+          />
+          <p class="muted upload-meta-note">
+            提交后系统自动执行 AI 预审，完成后进入全公司共享法务审核池。
+          </p>
+        </div>
+        <el-alert v-if="error" :title="error" type="error" show-icon :closable="false" class="upload-error" />        <el-progress v-if="uploading && !task" :percentage="uploadPercent" />
         <ReviewProgress v-if="task" :task="task" />
         <div class="upload-actions">
           <div>
@@ -473,3 +530,25 @@ onBeforeUnmount(() => {
     </section>
   </div>
 </template>
+
+<style scoped>
+.contract-meta {
+  margin: 12px 0 4px;
+  display: grid;
+  gap: 10px;
+}
+.contract-meta .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.upload-meta-note {
+  margin: 0;
+  font-size: 0.78rem;
+}
+@media (max-width: 720px) {
+  .contract-meta .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

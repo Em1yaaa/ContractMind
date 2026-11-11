@@ -19,9 +19,15 @@ import {
   CircleHelp,
   Cpu,
   BriefcaseBusiness,
+  Inbox,
+  ClipboardCheck,
+  Users,
+  ScrollText,
 } from 'lucide-vue-next'
 import { useAuthStore } from '../stores/auth'
 import { useSystemStore } from '../stores/system'
+import { roleLabels } from '../utils/format'
+import type { Role } from '../types'
 import ModelSwitcher from '../components/ModelSwitcher.vue'
 const route = useRoute(),
   router = useRouter(),
@@ -31,18 +37,35 @@ const open = ref(false),
   search = ref(''),
   offline = ref(!navigator.onLine)
 const immersive = computed(() => route.name === 'compute-dashboard')
-const navigation = [
+type NavItem = { path: string; label: string; icon: unknown; roles?: Role[] }
+const navigationAll: NavItem[] = [
   { path: '/', label: '算力资源大屏', icon: Cpu },
   { path: '/overview', label: '智能总览', icon: LayoutDashboard },
-  { path: '/review', label: '合同智能审核', icon: ScanText },
+  { path: '/review', label: '合同智能审核', icon: ScanText, roles: ['BUSINESS', 'ADMIN'] },
+  { path: '/pool', label: '共享审核池', icon: Inbox, roles: ['REVIEWER', 'ADMIN'] },
+  { path: '/approvals', label: '合同审批', icon: ClipboardCheck, roles: ['APPROVER', 'ADMIN'] },
   { path: '/contracts', label: '合同管理', icon: Files },
   { path: '/risk-rules', label: '风险规则库', icon: ShieldCheck },
   { path: '/standard-clauses', label: '标准条款库', icon: BookOpen },
   { path: '/chat', label: 'AI 合同助手', icon: MessageSquareText },
   { path: '/feedback', label: '反馈数据', icon: Tags },
-  { path: '/evaluation', label: '模型评测', icon: ChartNoAxesCombined },
+  {
+    path: '/evaluation',
+    label: '模型评测',
+    icon: ChartNoAxesCombined,
+    roles: ['ADMIN', 'REVIEWER'],
+  },
+  { path: '/users', label: '用户与角色', icon: Users, roles: ['ADMIN'] },
+  { path: '/audit-logs', label: '操作日志', icon: ScrollText, roles: ['ADMIN'] },
   { path: '/settings', label: '系统设置', icon: Settings },
 ]
+const navigation = computed(() => {
+  const role = auth.user?.role
+  return navigationAll.filter((item) => !item.roles || (role && item.roles.includes(role)))
+})
+const roleName = computed(() =>
+  auth.user ? roleLabels[auth.user.role] || auth.user.role : '未登录',
+)
 function isActive(path: string) {
   return path === '/' ? route.path === '/' : route.path.startsWith(path)
 }
@@ -169,7 +192,7 @@ onBeforeUnmount(() => {
               <span class="avatar">{{ auth.user?.display_name.slice(0, 1) || '法' }}</span>
               <span>
                 {{ auth.user?.display_name }}
-                <small>{{ auth.isAdmin ? '管理员' : '审核员' }}</small>
+                <small>{{ roleName }}</small>
               </span>
             </button>
             <template #dropdown>

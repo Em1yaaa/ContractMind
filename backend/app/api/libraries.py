@@ -8,7 +8,7 @@ from sqlalchemy import select
 from app.api.dependencies import DB, AdminUser, CurrentUser
 from app.core.errors import AppError
 from app.models import Contract, Feedback, LLMCallLog, RiskFinding, RiskRule, StandardClause
-from app.repositories.contracts import get_contract, serialize
+from app.repositories.contracts import get_contract, serialize, visible_contracts_filter
 from app.schemas.domain import FeedbackInput, RuleInput, StandardInput
 
 router = APIRouter(tags=["企业规则与反馈"])
@@ -148,7 +148,9 @@ def feedback_data(db, user) -> list[dict]:
         .join(Contract, Contract.id == Feedback.contract_id)
     )
     if user.role != "ADMIN":
-        query = query.where(Contract.owner_id == user.id)
+        visibility = visible_contracts_filter(user)
+        if visibility is not None:
+            query = query.where(visibility)
     return [
         {**serialize(f), "contract_name": name, "risk": serialize(r)}
         for f, r, name in db.execute(query.order_by(Feedback.updated_at.desc()))

@@ -17,6 +17,7 @@ import ContractChat from '../components/ContractChat.vue'
 import ContractViewer from '../components/ContractViewer.vue'
 import ReviewProgress from '../components/ReviewProgress.vue'
 import DashboardChart from '../components/DashboardChart.vue'
+import WorkflowPanel from '../components/WorkflowPanel.vue'
 import type { CitationTarget } from '../utils/chatCitations'
 const RelationshipAnalysis = defineAsyncComponent(() => import('../components/RelationshipAnalysis.vue'))
 const showRelationships = ref(false)
@@ -198,8 +199,10 @@ onBeforeUnmount(() => {
           <div class="detail-title">
             <h1>{{ detail.name }}</h1>
             <div class="inline-meta">
+              <StatusBadge :status="detail.workflow_status" />
               <StatusBadge :status="detail.status" />
               <span>{{ contractTypes[detail.contract_type] }}</span>
+              <span>业务版本 V{{ detail.version }}</span>
               <span>{{ detail.file_type.toUpperCase() }}</span>
               <span>审核于 {{ dateTime(detail.reviewed_at) }}</span>
               <span class="tag-outline">
@@ -252,6 +255,7 @@ onBeforeUnmount(() => {
             <li v-for="warning in detail.warnings" :key="warning">{{ warning }}</li>
           </ul>
         </div>
+        <WorkflowPanel :contract-id="id" :contract="detail" @changed="load(true)" />
         <div
           v-if="detail.task && (active || detail.task.status === 'FAILED' || hasStageDetails)"
           class="panel progress-panel"

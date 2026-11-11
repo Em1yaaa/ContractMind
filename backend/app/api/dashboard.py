@@ -7,6 +7,7 @@ from sqlalchemy import select
 from app.api.dependencies import DB, CurrentUser
 from app.models import Contract, RiskFinding
 from app.models.entities import utcnow
+from app.repositories.contracts import visible_contracts_filter
 
 router = APIRouter(tags=["统计"])
 
@@ -14,16 +15,18 @@ router = APIRouter(tags=["统计"])
 @router.get("/dashboard/statistics")
 def statistics(db: DB, user: CurrentUser, days: int = Query(7, ge=7, le=30)):
     query = select(Contract)
-    if user.role != "ADMIN":
-        query = query.where(Contract.owner_id == user.id)
+    visibility = visible_contracts_filter(user)
+    if visibility is not None:
+        query = query.where(visibility)
     contracts = list(db.scalars(query))
+    contract_ids = [contract.id for contract in contracts]
     risk_query = select(RiskFinding.risk_level, RiskFinding.risk_name).join(
         Contract,
         (Contract.id == RiskFinding.contract_id) & (Contract.review_version == RiskFinding.review_version),
     )
-    if user.role != "ADMIN":
-        risk_query = risk_query.where(Contract.owner_id == user.id)
-    risks = list(db.execute(risk_query))
+    if visibility is not None:
+        risk_query = risk_query.where(visibility)
+    risks = list(db.execute(risk_query)) if contract_ids else []
     today = utcnow().date()
     completed = [contract for contract in contracts if contract.status == "COMPLETED"]
     trend = []
@@ -50,5 +53,13 @@ def statistics(db: DB, user: CurrentUser, days: int = Query(7, ge=7, le=30)):
         "contract_types": dict(Counter(c.contract_type for c in contracts)),
         "risk_levels": dict(Counter(row[0] for row in risks)),
         "top_risks": dict(Counter(row[1] for row in risks).most_common(10)),
+        "workflow": dict(Counter(c.workflow_status for c in contracts)),
+        "pending_legal": sum(
+            c.workflow_status == "PENDING_LEGAL" and c.claimed_by_id is None for c in contracts
+        ),
+        "my_reviewing": sum(
+            c.claimed_by_id == user.id and c.workflow_status == "IN_LEGAL_REVIEW" for c in contracts
+        ),
+        "pending_approval": sum(c.workflow_status == "PENDING_APPROVAL" for c in contracts),
         "trend": trend,
     }

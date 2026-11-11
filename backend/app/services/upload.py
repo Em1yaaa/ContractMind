@@ -84,6 +84,15 @@ def persist_contract(
         raise
 
 
+def store_upload_bytes(data: bytes, extension: str, folder: str = "contracts") -> tuple[str, str, int]:
+    """Persist validated bytes with a UUID name; returns (stored, sha256, size)."""
+    stored = f"{uuid.uuid4().hex}.{extension}"
+    path = get_settings().storage_root / folder / stored
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return stored, hashlib.sha256(data).hexdigest(), len(data)
+
+
 def validate_content(data: bytes, extension: str) -> None:
     try:
         if extension == "pdf":

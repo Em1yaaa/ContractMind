@@ -78,3 +78,14 @@ def require_admin(user: User = Depends(current_user)) -> User:
     if user.role != "ADMIN":
         raise AppError("FORBIDDEN", "此操作需要管理员权限", 403)
     return user
+
+
+def require_roles(*roles: str):
+    """Dependency factory enforcing one of the given roles on the backend."""
+
+    def dependency(user: User = Depends(current_user)) -> User:
+        if user.role not in roles:
+            raise AppError("FORBIDDEN", "当前角色无权执行此操作", 403)
+        return user
+
+    return dependency

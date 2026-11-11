@@ -12,14 +12,21 @@ from app.models import Contract, ReviewTask
 
 def create_review_task(
     db: Session, contract: Contract, provider: BaseLLMProvider | None = None
-) -> ReviewTask:
+) -> tuple[ReviewTask, bool]:
+    """Create a review task, or return the task already running for this version.
+
+    Returning the in-flight task keeps ``POST /review`` idempotent, which matters
+    because uploads may start the AI pre-review automatically.
+    """
     running = db.scalar(
-        select(ReviewTask.id).where(
+        select(ReviewTask)
+        .where(
             ReviewTask.contract_id == contract.id, ReviewTask.status.in_(["PENDING", "RUNNING"])
         )
+        .order_by(ReviewTask.id.desc())
     )
     if running:
-        raise AppError("REVIEW_RUNNING", "这份合同已有审核任务，请等待完成", 409)
+        return running, False
     update_result = db.execute(
         update(Contract)
         .where(Contract.id == contract.id, Contract.status.not_in(["PARSING", "ANALYZING"]))
@@ -50,7 +57,7 @@ def create_review_task(
     )
     db.add(task)
     db.commit()
-    return task
+    return task, True
 
 
 class TaskRunner:
