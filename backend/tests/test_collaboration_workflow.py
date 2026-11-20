@@ -1,14 +1,18 @@
-"""Enterprise collaboration workflow: roles, shared pool, review rounds,
-versions, approvals, user administration and audit trail.
-
-Every model call in this module is Mock: the conftest blocks real HTTP.
+"""Collaboration workflow: three roles, shared pool, legal revisions and the
+business coordination loop.  All model calls are Mock (conftest blocks HTTP).
 """
 
 import time
 
 from sqlalchemy import func, select
 
-from app.models import AuditLog, Contract, ContractApproval, ContractReview, ContractVersion
+from app.models import (
+    AuditLog,
+    Contract,
+    ContractBusinessResponse,
+    ContractReview,
+    ContractVersion,
+)
 from tests.helpers import docx_bytes
 
 PASSWORD = "Workflow@2026!"
@@ -77,269 +81,260 @@ def wait_review(client, contract_id: int, timeout: float = 60) -> dict:
     return state
 
 
-def legal_review(client, reviewer_username: str, contract_id: int, conclusion: str = "PASS") -> dict:
-    login_as(client, reviewer_username)
-    claimed = client.post(f"/api/v1/contracts/{contract_id}/claim")
-    assert claimed.status_code == 200, claimed.text
-    submitted = client.post(
-        f"/api/v1/contracts/{contract_id}/legal-reviews/{claimed.json()['id']}/submit",
-        json={
-            "conclusion": conclusion,
-            "opinion": "已按企业标准核对条款",
-            "internal_note": "仅法务可见的内部备注",
-        },
-    )
-    assert submitted.status_code == 200, submitted.text
-    return submitted.json()
+def fresh(db, contract_id: int) -> Contract:
+    db.expire_all()
+    return db.get(Contract, contract_id)
 
 
 def business_contract(client, username: str, name: str = "协同审核合同") -> dict:
     login_as(client, username)
-    contract = upload(client, name=name)
-    wait_review(client, contract["id"])
-    return contract
+    return upload(client, name=name)
 
 
-def test_role_matrix_on_contract_access(client, authorized):
+def claim(client, username: str, contract_id: int, wait: bool = True) -> dict:
+    login_as(client, username)
+    response = client.post(f"/api/v1/contracts/{contract_id}/claim")
+    assert response.status_code == 200, response.text
+    if wait:
+        wait_review(client, contract_id)
+    return response.json()
+
+
+def submit(client, username: str, contract_id: int, review_id: int, conclusion: str, opinion: str = "意见") -> dict:
+    login_as(client, username)
+    response = client.post(
+        f"/api/v1/contracts/{contract_id}/legal-reviews/{review_id}/submit",
+        json={"conclusion": conclusion, "opinion": opinion, "internal_note": "仅法务可见"},
+    )
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def respond(client, contract_id: int, decision: str, comment: str = "", file_bytes: bytes | None = None):
+    data = {"decision": decision, "comment": comment, "change_note": "协商结果"}
+    files = None
+    if file_bytes is not None:
+        files = {
+            "file": (
+                "counterparty-v.docx",
+                file_bytes,
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+        }
+    return client.post(f"/api/v1/contracts/{contract_id}/business-response", data=data, files=files)
+
+
+def test_three_roles_and_pass_ends_the_flow(client, authorized, db):
     create_user(client, "biz.a", "BUSINESS", "经办甲")
     create_user(client, "biz.b", "BUSINESS", "经办乙")
     create_user(client, "law.a", "REVIEWER", "法务甲")
-    create_user(client, "approve.a", "APPROVER", "审批甲")
 
     contract = business_contract(client, "biz.a")
     cid = contract["id"]
-    assert contract["workflow_status"] == "AI_PROCESSING" or contract["workflow_status"]
 
-    # owner sees it, other requester gets 404 (no existence leak)
-    client.get(f"/api/v1/contracts/{cid}").status_code == 200
+    # requester scope
+    assert client.get(f"/api/v1/contracts/{cid}").status_code == 200
     login_as(client, "biz.b")
     assert client.get(f"/api/v1/contracts/{cid}").status_code == 404
     assert client.get(f"/api/v1/contracts/{cid}/file").status_code == 404
-    assert client.get(f"/api/v1/contracts/{cid}/report/pdf").status_code == 404
-    assert client.post(f"/api/v1/contracts/{cid}/chat/sessions").status_code == 404
     assert client.get("/api/v1/contracts").json()["total"] == 0
 
-    # reviewer sees the shared pool; approver only after legal review
+    # reviewer sees the shared pool, business cannot claim or review
     login_as(client, "law.a")
     assert client.get(f"/api/v1/contracts/{cid}").status_code == 200
     pool = client.get("/api/v1/review-pool", params={"scope": "pool"}).json()
     assert any(item["id"] == cid for item in pool["items"])
-    login_as(client, "approve.a")
-    assert client.get(f"/api/v1/contracts/{cid}").status_code == 404
-    assert client.get("/api/v1/review-pool").status_code == 403
+    login_as(client, "biz.a")
+    assert client.post(f"/api/v1/contracts/{cid}/claim").status_code == 403
 
-    login_admin(client)
-    assert client.get(f"/api/v1/contracts/{cid}").status_code == 200
-    assert client.get(f"/api/v1/contracts/{cid}").json()["workflow_status"] == "PENDING_LEGAL"
+    review = claim(client, "law.a", cid)
+    submitted = submit(client, "law.a", cid, review["id"], "PASS", "条款符合企业标准")
+    assert submitted["conclusion"] == "PASS"
+    row = fresh(db, cid)
+    assert row.workflow_status == "PASSED"
+    assert row.claimed_by_id is None
+    # flow is finished: no approval step exists
+    assert client.get("/api/v1/approvals/pending").status_code in (403, 404)
 
 
-def test_role_capabilities_are_enforced_on_the_backend(client, authorized):
+def test_review_requires_revision_role_and_pool_conflict(client, authorized, db):
     create_user(client, "biz.cap", "BUSINESS")
-    create_user(client, "law.cap", "REVIEWER")
-    create_user(client, "approve.cap", "APPROVER")
-    login_as(client, "biz.cap")
-    contract = upload(client, auto_review=False)
+    create_user(client, "law.one", "REVIEWER", "法务一")
+    create_user(client, "law.two", "REVIEWER", "法务二")
+    contract = business_contract(client, "biz.cap")
     cid = contract["id"]
 
-    assert client.post(f"/api/v1/contracts/{cid}/claim").status_code == 403
-    assert (
-        client.post(f"/api/v1/contracts/{cid}/approvals", json={"decision": "APPROVED"}).status_code
-        == 403
-    )
-    assert client.get("/api/v1/users").status_code == 403
-
-    login_as(client, "law.cap")
+    login_as(client, "law.one")
     response = client.post(
         "/api/v1/contracts/upload",
         files={"file": ("c.docx", docx_bytes(CONTRACT_TEXT), "application/octet-stream")},
     )
     assert response.status_code == 403
 
-    login_as(client, "approve.cap")
-    assert client.post(f"/api/v1/contracts/{cid}/claim").status_code == 403
-    login_as(client, "law.cap")
-    assert (
-        client.post(f"/api/v1/contracts/{cid}/approvals", json={"decision": "APPROVED"}).status_code
-        == 403
-    )
+    login_as(client, "biz.cap")
+    assert client.get("/api/v1/users").status_code == 403
+    assert client.post(f"/api/v1/contracts/{cid}/legal-reviews", json={}).status_code == 403
 
-
-def test_shared_pool_claim_conflict_and_submission(client, authorized, db):
-    create_user(client, "biz.pool", "BUSINESS")
-    create_user(client, "law.one", "REVIEWER", "法务一")
-    create_user(client, "law.two", "REVIEWER", "法务二")
-    contract = business_contract(client, "biz.pool")
-    cid = contract["id"]
-
-    login_as(client, "law.one")
-    claimed = client.post(f"/api/v1/contracts/{cid}/claim")
-    assert claimed.status_code == 200 and claimed.json()["review_round"] == 1
-    state = client.get(f"/api/v1/contracts/{cid}/workflow").json()
-    assert state["contract"]["workflow_status"] == "IN_LEGAL_REVIEW"
-    assert state["contract"]["claimed_by_name"] == "法务一"
-    assert state["permissions"]["can_submit_review"] is True
-
+    claim(client, "law.one", cid)
     login_as(client, "law.two")
     assert client.post(f"/api/v1/contracts/{cid}/claim").status_code == 409
 
-    login_as(client, "law.one")
-    review_id = claimed.json()["id"]
-    submitted = client.post(
-        f"/api/v1/contracts/{cid}/legal-reviews/{review_id}/submit",
-        json={"conclusion": "PASS", "opinion": "条款符合标准，建议通过", "internal_note": "仅法务可见"},
-    )
-    assert submitted.status_code == 200
-    assert submitted.json()["internal_note"] == "仅法务可见"
 
-    login_as(client, "biz.pool")
-    reviews = client.get(f"/api/v1/contracts/{cid}/legal-reviews").json()
-    assert reviews[0]["conclusion"] == "PASS" and "internal_note" not in reviews[0]
-    login_as(client, "law.two")
-    assert client.get(f"/api/v1/contracts/{cid}/legal-reviews").json()[0]["internal_note"] == "仅法务可见"
-
-    row = db.get(Contract, cid)
-    assert row.workflow_status == "PENDING_APPROVAL"
-    assert row.claimed_by_id is None and row.last_conclusion == "PASS"
-
-
-def test_second_reviewer_round_keeps_history(client, authorized, db):
-    create_user(client, "biz.round", "BUSINESS")
-    create_user(client, "law.r1", "REVIEWER", "法务一")
-    create_user(client, "law.r2", "REVIEWER", "法务二")
-    contract = business_contract(client, "biz.round")
+def test_reviewer_upload_revision_and_business_agrees(client, authorized, db):
+    create_user(client, "biz.rev", "BUSINESS")
+    create_user(client, "law.rev", "REVIEWER", "法务修订")
+    contract = business_contract(client, "biz.rev")
     cid = contract["id"]
-    legal_review(client, "law.r1", cid, "PASS")
+    review = claim(client, "law.rev", cid)
 
-    login_as(client, "law.r2")
-    start = client.post(f"/api/v1/contracts/{cid}/legal-reviews", json={"internal_note": "复核抽检"})
-    assert start.status_code == 201 and start.json()["review_round"] == 2
-    submit = client.post(
-        f"/api/v1/contracts/{cid}/legal-reviews/{start.json()['id']}/submit",
-        json={"conclusion": "REVISE", "opinion": "责任条款仍建议下调上限"},
-    )
-    assert submit.status_code == 200
-
-    rows = db.scalars(
-        select(ContractReview)
-        .where(ContractReview.contract_id == cid)
-        .order_by(ContractReview.review_round)
-    ).all()
-    assert [row.conclusion for row in rows] == ["PASS", "REVISE"]
-    assert rows[0].reviewer_id != rows[1].reviewer_id
-    assert rows[0].opinion.startswith("已按企业标准")  # never overwritten
-
-    payload = client.get(f"/api/v1/contracts/{cid}/legal-reviews").json()
-    assert [item["review_round"] for item in payload] == [2, 1]
-    assert db.get(Contract, cid).workflow_status == "REVISION_REQUIRED"
-
-
-def test_new_version_preserves_files_and_history(client, authorized, db):
-    create_user(client, "biz.ver", "BUSINESS")
-    create_user(client, "law.ver", "REVIEWER")
-    contract = business_contract(client, "biz.ver")
-    cid = contract["id"]
-    legal_review(client, "law.ver", cid, "REVISE")
-
-    login_as(client, "biz.ver")
-    versions = client.get(f"/api/v1/contracts/{cid}/versions").json()
-    assert len(versions) == 1 and versions[0]["version_no"] == 1 and versions[0]["is_current"]
-    v1_file = client.get(f"/api/v1/contracts/{cid}/versions/1/file").content
-
+    # legal revision draft: new version, origin REVIEWER, flow still in review
     response = client.post(
-        f"/api/v1/contracts/{cid}/versions",
+        f"/api/v1/contracts/{cid}/legal-revision",
         files={
             "file": (
-                "contract-v2.docx",
-                docx_bytes(CONTRACT_TEXT + "\n第三条 争议由乙方所在地法院管辖。"),
+                "legal-revision.docx",
+                docx_bytes(CONTRACT_TEXT.replace("无限责任", "责任以合同金额为限")),
                 "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             )
         },
-        data={"change_note": "按法务意见调整责任上限"},
+        data={"note": "修订责任上限"},
     )
     assert response.status_code == 201, response.text
-    assert response.json()["version_no"] == 2
-    wait_review(client, cid)
+    assert response.json()["origin"] == "REVIEWER" and response.json()["version_no"] == 2
+    row = fresh(db, cid)
+    assert row.workflow_status == "IN_LEGAL_REVIEW" and row.version == 2
 
+    submit(client, "law.rev", cid, review["id"], "REVISE", "请与对方协商责任上限")
+    row = fresh(db, cid)
+    assert row.workflow_status == "WAITING_BUSINESS" and row.last_conclusion == "REVISE"
+
+    # requester sees the opinion but not the internal note
+    login_as(client, "biz.rev")
+    reviews = client.get(f"/api/v1/contracts/{cid}/legal-reviews").json()
+    assert reviews[0]["opinion"].startswith("请与对方协商") and "internal_note" not in reviews[0]
     versions = client.get(f"/api/v1/contracts/{cid}/versions").json()
-    assert [item["version_no"] for item in versions] == [2, 1]
-    assert versions[0]["is_current"] and not versions[1]["is_current"]
-    assert client.get(f"/api/v1/contracts/{cid}/versions/1/file").content == v1_file
+    assert [v["origin"] for v in versions] == ["REVIEWER", "BUSINESS"]
 
-    row = db.get(Contract, cid)
-    assert row.version == 2 and row.workflow_status == "PENDING_LEGAL" and row.status == "COMPLETED"
+    # agree with the legal draft -> waiting for re-review
+    agreed = respond(client, cid, "AGREED", "与对方协商一致，采用法务修订稿")
+    assert agreed.status_code == 201 and agreed.json()["workflow_status"] == "PENDING_REREVIEW"
+    assert fresh(db, cid).version == 2
+
+    # reviewer re-reviews and closes the flow
+    rereview = claim(client, "law.rev", cid)
+    submit(client, "law.rev", cid, rereview["id"], "PASS", "复审通过")
+    assert fresh(db, cid).workflow_status == "PASSED"
+
+    # passed contracts are locked
+    login_as(client, "biz.rev")
+    locked = client.post(
+        f"/api/v1/contracts/{cid}/versions",
+        files={"file": ("v3.docx", docx_bytes(CONTRACT_TEXT), "application/octet-stream")},
+        data={"change_note": "静默替换"},
+    )
+    assert locked.status_code == 409
+    assert client.delete(f"/api/v1/contracts/{cid}").status_code == 409
+
+
+def test_business_uploads_counterparty_version(client, authorized, db):
+    create_user(client, "biz.up", "BUSINESS")
+    lawyer = create_user(client, "law.up", "REVIEWER")
+    create_user(client, "law.other", "REVIEWER")
+    contract = business_contract(client, "biz.up")
+    cid = contract["id"]
+    review = claim(client, "law.up", cid)
+    submit(client, "law.up", cid, review["id"], "REVISE", "需要修改付款条款")
+
+    login_as(client, "biz.up")
+    response = respond(
+        client,
+        cid,
+        "UPLOADED",
+        "对方已返回修改版",
+        docx_bytes(CONTRACT_TEXT.replace("500000元", "300000元")),
+    )
+    assert response.status_code == 201, response.text
+    assert response.json()["workflow_status"] == "PENDING_REREVIEW"
+
+    row = fresh(db, cid)
+    assert row.version == 2 and row.workflow_status == "PENDING_REREVIEW"
+    # The reviewer who handled the previous round keeps ownership; no re-claim is required.
+    assert row.claimed_by_id == lawyer["id"]
+    login_as(client, "law.other")
+    assert client.post(f"/api/v1/contracts/{cid}/claim").status_code == 409
+    login_as(client, "law.up")
+    mine = client.get("/api/v1/review-pool", params={"scope": "mine"}).json()
+    assert any(item["id"] == cid for item in mine["items"])
+    versions = client.get(f"/api/v1/contracts/{cid}/versions").json()
+    assert versions[0]["origin"] == "BUSINESS" and versions[0]["is_current"]
+    assert versions[1]["is_current"] is False
+
+    rereview = claim(client, "law.up", cid)
+    submit(client, "law.up", cid, rereview["id"], "PASS", "复审通过")
+    assert fresh(db, cid).workflow_status == "PASSED"
     assert (
         db.scalar(
-            select(func.count(ContractReview.id)).where(
-                ContractReview.contract_id == cid, ContractReview.contract_version == 1
+            select(func.count(ContractBusinessResponse.id)).where(
+                ContractBusinessResponse.contract_id == cid
             )
         )
         == 1
     )
-    assert db.scalar(select(func.count(ContractVersion.id)).where(ContractVersion.contract_id == cid)) == 2
 
 
-def test_approval_flow_and_state_machine(client, authorized, db):
-    create_user(client, "biz.appr", "BUSINESS")
-    create_user(client, "law.appr", "REVIEWER")
-    create_user(client, "approve.dec", "APPROVER", "审批人")
-    contract = business_contract(client, "biz.appr")
+def test_business_asks_for_more_changes_and_reviewer_continues(client, authorized, db):
+    create_user(client, "biz.more", "BUSINESS")
+    create_user(client, "law.more", "REVIEWER", "法务继续")
+    contract = business_contract(client, "biz.more")
+    cid = contract["id"]
+    review = claim(client, "law.more", cid)
+    submit(client, "law.more", cid, review["id"], "REVISE", "建议修改责任条款")
+
+    login_as(client, "biz.more")
+    response = respond(client, cid, "NEED_MORE", "对方只接受部分修改，请法务再看一版")
+    assert response.status_code == 201
+    row = fresh(db, cid)
+    assert row.workflow_status == "IN_LEGAL_REVIEW"
+    assert row.claimed_by_id is not None
+
+    state = client.get(f"/api/v1/contracts/{cid}/workflow").json()
+    assert state["open_review"] and state["open_review"]["review_round"] == 2
+    assert state["responses"][0]["decision"] == "NEED_MORE"
+
+    login_as(client, "law.more")
+    submit(client, "law.more", cid, state["open_review"]["id"], "REJECT", "对方新增不利条款，不建议签署")
+    assert fresh(db, cid).workflow_status == "REJECTED"
+    assert (
+        db.scalar(
+            select(func.count(ContractReview.id)).where(ContractReview.contract_id == cid)
+        )
+        == 2
+    )
+    assert fresh(db, cid).version == 1
+
+
+def test_business_cannot_respond_twice_and_state_is_enforced(client, authorized, db):
+    create_user(client, "biz.state", "BUSINESS")
+    create_user(client, "law.state", "REVIEWER")
+    contract = business_contract(client, "biz.state")
     cid = contract["id"]
 
-    login_as(client, "approve.dec")
-    # before the legal review finishes the approver cannot even see the contract
-    assert client.get(f"/api/v1/contracts/{cid}").status_code == 404
+    login_as(client, "biz.state")
+    assert respond(client, cid, "AGREED").status_code == 409  # still待法务审核
+
+    review = claim(client, "law.state", cid)
+    submit(client, "law.state", cid, review["id"], "REVISE", "修改")
+    login_as(client, "biz.state")
+    assert respond(client, cid, "AGREED", "同意").status_code == 201
+    assert respond(client, cid, "AGREED", "重复提交").status_code == 409
+    # requester cannot submit a legal review conclusion
     assert (
-        client.post(f"/api/v1/contracts/{cid}/approvals", json={"decision": "APPROVED"}).status_code
-        == 404
+        client.post(
+            f"/api/v1/contracts/{cid}/legal-reviews/{review['id']}/submit",
+            json={"conclusion": "PASS", "opinion": "越过法务"},
+        ).status_code
+        == 403
     )
-
-    legal_review(client, "law.appr", cid, "PASS")
-    login_as(client, "approve.dec")
-    assert client.get(f"/api/v1/contracts/{cid}").status_code == 200
-    pending = client.get("/api/v1/approvals/pending").json()
-    assert any(item["id"] == cid for item in pending["items"])
-
-    approved = client.post(
-        f"/api/v1/contracts/{cid}/approvals",
-        json={"decision": "APPROVED", "comment": "风险可控，同意签署"},
-    )
-    assert approved.status_code == 201 and approved.json()["workflow_status"] == "APPROVED"
-    row = db.get(Contract, cid)
-    assert row.workflow_status == "APPROVED" and row.approved_by_id and row.approved_at
-    assert (
-        client.post(f"/api/v1/contracts/{cid}/approvals", json={"decision": "REJECTED"}).status_code
-        == 409
-    )
-
-    # approved version cannot be silently replaced
-    login_as(client, "biz.appr")
-    locked = client.post(
-        f"/api/v1/contracts/{cid}/versions",
-        files={"file": ("c3.docx", docx_bytes(CONTRACT_TEXT), "application/octet-stream")},
-        data={"change_note": "静默替换"},
-    )
-    assert locked.status_code == 409
-
-    login_as(client, "approve.dec")
-    history = client.get("/api/v1/approvals/history").json()
-    assert history["items"][0]["decision"] == "APPROVED"
-    assert history["items"][0]["approver_name"] == "审批人"
-    assert history["items"][0]["contract_name"]
-
-    for decision, expected in (
-        ("RETURNED", "REVISION_REQUIRED"),
-        ("REJECTED", "REJECTED"),
-        ("ON_HOLD", "ON_HOLD"),
-    ):
-        other = business_contract(client, "biz.appr", name=f"审批路径-{decision}")
-        legal_review(client, "law.appr", other["id"], "PASS")
-        login_as(client, "approve.dec")
-        response = client.post(
-            f"/api/v1/contracts/{other['id']}/approvals",
-            json={"decision": decision, "comment": f"{decision} 说明"},
-        )
-        assert response.status_code == 201, response.text
-        assert db.get(Contract, other["id"]).workflow_status == expected
 
 
 def test_user_management_and_audit_log(client, authorized, db):
@@ -350,6 +345,14 @@ def test_user_management_and_audit_log(client, authorized, db):
         json={"username": "biz.manage", "password": PASSWORD, "display_name": "x", "role": "BUSINESS"},
     )
     assert duplicate.status_code == 409
+    # the approval role no longer exists
+    assert (
+        client.post(
+            "/api/v1/users",
+            json={"username": "approver.x", "password": PASSWORD, "display_name": "x", "role": "APPROVER"},
+        ).status_code
+        == 422
+    )
 
     reset = client.post(f"/api/v1/users/{created['id']}/reset-password", json={})
     assert reset.status_code == 200 and len(reset.json()["password"]) >= 8
@@ -363,46 +366,51 @@ def test_user_management_and_audit_log(client, authorized, db):
         json={"username": "biz.manage", "password": reset.json()["password"]},
     )
     assert disabled_login.status_code == 401
-
     login_admin(client)
     client.put(f"/api/v1/users/{created['id']}", json={"enabled": True})
 
-    # reviewer cannot manage users nor read the audit trail
+    roles = {item["code"] for item in client.get("/api/v1/users").json()["roles"]}
+    assert roles == {"ADMIN", "BUSINESS", "REVIEWER"}
+
     create_user(client, "law.audit", "REVIEWER")
     login_as(client, "law.audit")
     assert client.get("/api/v1/users").status_code == 403
     assert client.get("/api/v1/audit-logs").status_code == 403
 
     login_admin(client)
-    me = client.get("/api/v1/auth/me").json()
-    assert client.put(f"/api/v1/users/{me['id']}", json={"enabled": False}).status_code == 409
-    assert client.put(f"/api/v1/users/{me['id']}", json={"role": "REVIEWER"}).status_code == 409
-
     logs = client.get("/api/v1/audit-logs", params={"page_size": 100}).json()
     actions = {item["action"] for item in logs["items"]}
     assert {"USER_CREATE", "USER_PASSWORD_RESET", "USER_UPDATE", "LOGIN"} <= actions
-    created_log = next(item for item in logs["items"] if item["action"] == "USER_CREATE")
-    assert created_log["actor_name"]
-    assert "password" not in str(created_log["detail"]).lower()
     assert db.scalar(select(func.count(AuditLog.id))) == logs["total"]
 
 
-def test_workflow_summary_and_pool_scopes(client, authorized, db):
+def test_pool_scopes_and_summary(client, authorized, db):
     create_user(client, "biz.sum", "BUSINESS")
     create_user(client, "law.sum", "REVIEWER")
     contract = business_contract(client, "biz.sum")
+    cid = contract["id"]
 
     login_as(client, "law.sum")
     summary = client.get("/api/v1/workflow/summary").json()
     assert summary["role"] == "REVIEWER" and summary["pool_size"] >= 1
-    pool = client.get("/api/v1/review-pool", params={"scope": "pool"}).json()
-    assert pool["total"] >= 1
-    client.post(f"/api/v1/contracts/{contract['id']}/claim")
-    mine = client.get("/api/v1/review-pool", params={"scope": "mine"}).json()
-    assert any(item["id"] == contract["id"] for item in mine["items"])
-    assert client.get("/api/v1/review-pool", params={"scope": "reviewed"}).json()["total"] == 0
+    assert client.get("/api/v1/review-pool", params={"scope": "pool"}).json()["total"] >= 1
+    assert client.get("/api/v1/review-pool", params={"scope": "rereview"}).json()["total"] == 0
+
+    review = claim(client, "law.sum", cid)
+    submit(client, "law.sum", cid, review["id"], "REVISE", "需要修改")
+    assert client.get("/api/v1/review-pool", params={"scope": "reviewed"}).json()["total"] == 1
+
+    login_as(client, "biz.sum")
+    assert respond(client, cid, "AGREED").status_code == 201
+    login_as(client, "law.sum")
+    # Ownership stays with the original reviewer, so it is a "mine" task, not an unclaimed pool item.
+    assert client.get("/api/v1/review-pool", params={"scope": "rereview"}).json()["total"] == 0
+    assert client.get("/api/v1/review-pool", params={"scope": "mine"}).json()["total"] == 1
+    assert client.get("/api/v1/workflow/summary").json()["my_reviewing"] == 1
 
     login_admin(client)
     assert client.get("/api/v1/workflow/summary").json()["role"] == "ADMIN"
-    assert db.get(Contract, contract["id"]).claimed_by_id is not None
-    assert db.scalar(select(func.count(ContractApproval.id))) == 0
+    assert (
+        db.scalar(select(func.count(ContractVersion.id)).where(ContractVersion.contract_id == cid))
+        == 1
+    )

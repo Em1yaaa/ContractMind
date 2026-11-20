@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { KeyRound, Plus, RefreshCw, UserCog } from 'lucide-vue-next'
-import { ElMessage } from 'element-plus'
+import { KeyRound, Plus, RefreshCw, Trash2, UserCog } from 'lucide-vue-next'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { api, errorMessage } from '../api/client'
 import { useAsyncState } from '../composables/useAsyncState'
 import { dateTime, roleLabels } from '../utils/format'
+import { useAuthStore } from '../stores/auth'
 import type { Role, User } from '../types'
 import StatePanel from '../components/StatePanel.vue'
 const { loading, error, execute } = useAsyncState()
+const auth = useAuthStore()
 const users = ref<User[]>([])
 const roles = ref<{ code: Role; label: string }[]>([])
 const counts = ref<Record<string, number>>({})
@@ -94,15 +96,28 @@ async function resetPassword(row: User) {
     busy.value = false
   }
 }
+async function removeUser(row: User) {
+  try {
+    await ElMessageBox.confirm(
+      `删除账号「${row.username}」？若该账号有合同、审核或协商记录，系统会拒绝删除并建议停用。`,
+      '删除账号',
+      { type: 'warning', confirmButtonText: '确认删除', cancelButtonText: '取消' },
+    )
+    await api.delete(`/users/${row.id}`)
+    ElMessage.success('账号已删除')
+    await load()
+  } catch (e) {
+    if (e !== 'cancel' && e !== 'close') ElMessage.error(errorMessage(e))
+  }
+}
 onMounted(load)
 </script>
 <template>
   <div>
     <div class="page-heading">
       <div>
-        <span class="eyebrow">IDENTITY &amp; ACCESS</span>
         <h1>用户与角色</h1>
-        <p>创建业务经办人、法务审核员与合同审批人账号，禁用或重置密码都会写入操作日志。</p>
+        <p>创建业务经办人与法务审核员账号，禁用或重置密码都会写入操作日志。</p>
       </div>
       <div class="page-actions">
         <el-button @click="load"><RefreshCw :size="15" /> 刷新</el-button>
@@ -125,7 +140,6 @@ onMounted(load)
           <template v-if="counts.ADMIN"> · 管理员 {{ counts.ADMIN }}</template>
           <template v-if="counts.BUSINESS"> · 经办人 {{ counts.BUSINESS }}</template>
           <template v-if="counts.REVIEWER"> · 审核员 {{ counts.REVIEWER }}</template>
-          <template v-if="counts.APPROVER"> · 审批人 {{ counts.APPROVER }}</template>
         </span>
       </div>
       <StatePanel
@@ -133,7 +147,7 @@ onMounted(load)
         :error="error"
         :empty="!users.length"
         title="暂无账号"
-        description="点击“新建账号”创建业务经办人、审核员或审批人。"
+        description="点击“新建账号”创建业务经办人或法务审核员。"
         @retry="load"
       >
         <el-table :data="users">
@@ -157,11 +171,20 @@ onMounted(load)
           <el-table-column label="最近登录" min-width="170">
             <template #default="{ row }">{{ dateTime(row.last_login_at || null) }}</template>
           </el-table-column>
-          <el-table-column label="操作" width="220" fixed="right">
+          <el-table-column label="操作" width="300" fixed="right">
             <template #default="{ row }">
               <el-button size="small" @click="openEdit(row)"><UserCog :size="14" /> 编辑</el-button>
               <el-button size="small" text @click="resetPassword(row)">
                 <KeyRound :size="14" /> 重置密码
+              </el-button>
+              <el-button
+                v-if="row.id !== auth.user?.id"
+                size="small"
+                text
+                type="danger"
+                @click="removeUser(row)"
+              >
+                <Trash2 :size="14" /> 删除
               </el-button>
             </template>
           </el-table-column>

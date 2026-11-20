@@ -33,8 +33,13 @@
 * {
   box-sizing: border-box;
 }
+html {
+  overflow-x: clip;
+}
 body {
   margin: 0;
+  /* Decorations and route transitions must never create a page-level horizontal scrollbar. */
+  overflow-x: clip;
 }
 button,
 input,
@@ -443,6 +448,7 @@ svg {
   color: #c4d1e1;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   z-index: 30;
 }
 .brand {
@@ -482,7 +488,24 @@ svg {
   display: none;
 }
 .sidebar nav {
-  padding: 0 12px;
+  padding: 0 12px 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sidebar nav::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+.sidebar nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-bottom {
+  flex: 0 0 auto;
 }
 .nav-link {
   height: 46px;
@@ -568,6 +591,8 @@ svg {
   min-width: 0;
   display: flex;
   flex-direction: column;
+  /* Route transitions animate inside the shell; never let them add a page scrollbar. */
+  overflow-x: clip;
 }
 .app-header {
   height: 72px;

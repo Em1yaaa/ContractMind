@@ -21,7 +21,7 @@ async function mockApp(page: Page, localFails = false, localConfigured = true,
     const provider = request.headers()['x-llm-provider'] || defaultProvider
     requests.push({ path, method: request.method(), provider })
     let body: unknown = []
-    if (path === '/auth/me') body = { id: 1, display_name: '测试审核员', username: 'reviewer', role: 'REVIEWER' }
+    if (path === '/auth/me') body = { id: 1, display_name: '测试管理员', username: 'admin', role: 'ADMIN' }
     if (path === '/llm/models') body = profiles
     if (path === '/system/status' && provider === 'local' && !localConfigured) {
       await route.fulfill({ status: 400, json: { message: '所选模型尚未配置' } })
@@ -44,6 +44,33 @@ async function mockApp(page: Page, localFails = false, localConfigured = true,
         chunk_overlap: 300, vision_provider: 'none', timezone: 'Asia/Shanghai' },
     }
     if (path === '/contracts/upload') body = { id: 12, name: 'synthetic.docx' }
+    if (path === '/contracts/12') body = {
+      id: 12, name: 'synthetic.docx', original_filename: 'synthetic.docx', file_type: 'docx',
+      file_size: 1024, created_at: '', reviewed_at: null, status: 'UPLOADED',
+      workflow_status: 'PENDING_LEGAL', workflow_label: '待法务审核', version: 1,
+      review_version: 0, contract_type: 'PURCHASE', risk_score: 0, warnings: [],
+      pages: [], clauses: [], elements: [], risks: [], visual_findings: [],
+      clause_comparisons: [], missing_clauses: [], task: null,
+      summary: {}, score_breakdown: {}, classification: {},
+    }
+    if (path === '/contracts/12/reviews') body = []
+    if (path === '/contracts/12/review-status') body = {
+      contract_status: 'UPLOADED', workflow_status: 'PENDING_LEGAL', warnings: [], task: null,
+    }
+    if (path === '/contracts/12/workflow') body = {
+      contract: {
+        id: 12, name: 'synthetic.docx', workflow_status: 'PENDING_LEGAL', version: 1,
+        review_version: 0, status: 'UPLOADED', contract_type: 'PURCHASE', risk_score: 0,
+        file_type: 'docx', file_size: 1024, created_at: '', owner_name: '测试经办人',
+      },
+      open_review: null, reviews: [], responses: [], versions: [],
+      permissions: {
+        can_claim: false, can_submit_review: false, can_upload_revision: false,
+        can_business_respond: false, can_upload_version: false,
+        can_upload_attachment: false, can_view_internal_note: false, can_delete: true,
+        last_reviewer_name: '',
+      },
+    }
     if (path === '/contracts/12/review') {
       await route.fulfill({ status: 409, json: { message: 'Mock：已验证模型路由，不创建真实审核。' } })
       return
@@ -119,8 +146,10 @@ test('a restart just before review submission cannot reuse the old cloud header'
   await page.goto('/review')
   await page.locator('#contract-upload').setInputFiles({ name: 'synthetic.docx',
     mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('mock') })
+  await page.getByRole('button', { name: '提交合同' }).click()
+  await page.waitForURL(/\/contracts\/12$/)
   await page.route('**/api/v1/llm/models', route => route.fulfill({ json: restartedProfiles() }))
-  await page.getByRole('button', { name: '开始智能审核' }).click()
+  await page.getByRole('button', { name: '执行 AI 预审' }).click()
   await expect(page.getByText('Mock：已验证模型路由，不创建真实审核。')).toBeVisible()
   expect(requests.find(r => r.path === '/contracts/12/review')?.provider).toBe('local')
   expect(await page.evaluate(() => sessionStorage.getItem('scr_llm_provider'))).toBeNull()
@@ -134,7 +163,7 @@ test('unreachable default local is visible and never silently switches to cloud'
   expect(await page.evaluate(() => sessionStorage.getItem('scr_llm_provider'))).toBeNull()
 })
 
-test('reviewer switches profiles, persists across refresh, and sends the selected review header', async ({ page }) => {
+test('administrator switches profiles, persists across refresh, and sends the selected review header', async ({ page }) => {
   const requests = await mockApp(page)
   await page.goto('/settings')
   await expect(page.locator('.model-settings')).toContainText('qwen3.8-max')
@@ -149,7 +178,9 @@ test('reviewer switches profiles, persists across refresh, and sends the selecte
   await page.goto('/review')
   await page.locator('#contract-upload').setInputFiles({ name: 'synthetic.docx',
     mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('mock') })
-  await page.getByRole('button', { name: '开始智能审核' }).click()
+  await page.getByRole('button', { name: '提交合同' }).click()
+  await page.waitForURL(/\/contracts\/12$/)
+  await page.getByRole('button', { name: '执行 AI 预审' }).click()
   await expect(page.getByText('Mock：已验证模型路由，不创建真实审核。')).toBeVisible()
   expect(requests.find(r => r.path === '/contracts/12/review' && r.method === 'POST')?.provider).toBe('local')
 })

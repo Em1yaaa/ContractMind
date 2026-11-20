@@ -84,15 +84,21 @@ class Contract(Entity):
     partner_name: Mapped[str] = mapped_column(String(255), default="")
     amount: Mapped[str] = mapped_column(String(80), default="")
     business_context: Mapped[str] = mapped_column(Text, default="")
+    #: Contracting party role of our company (BUYER / SUPPLIER / ... / ANY).
+    our_party_role: Mapped[str] = mapped_column(String(20), default="ANY")
     claimed_by_id: Mapped[int | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), index=True
     )
     claimed_at: Mapped[datetime | None] = mapped_column(DateTime)
     last_conclusion: Mapped[str | None] = mapped_column(String(20))
-    approved_by_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id", ondelete="SET NULL")
-    )
-    approved_at: Mapped[datetime | None] = mapped_column(DateTime)
+    #: Workflow state to enter once the running AI analysis finishes.
+    ai_review_target: Mapped[str] = mapped_column(String(30), default="PENDING_LEGAL")
+
+
+class Versioned(Entity):
+    __abstract__ = True
+    contract_id: Mapped[int] = mapped_column(ForeignKey("contracts.id", ondelete="CASCADE"), index=True)
+    review_version: Mapped[int] = mapped_column(Integer, default=1, index=True)
 
 
 class ContractVersion(Entity):
@@ -112,6 +118,8 @@ class ContractVersion(Entity):
         ForeignKey("users.id", ondelete="SET NULL"), index=True
     )
     change_note: Mapped[str] = mapped_column(Text, default="")
+    # BUSINESS (requester) / REVIEWER (legal revision draft) / MIGRATION (backfill)
+    origin: Mapped[str] = mapped_column(String(20), default="BUSINESS")
     is_current: Mapped[bool] = mapped_column(Boolean, default=True)
     __table_args__ = (
         UniqueConstraint("contract_id", "version_no"),
@@ -162,23 +170,99 @@ class ContractReview(Entity):
     )
 
 
-class ContractApproval(Entity):
-    """Final approval decision recorded for a completed legal review."""
+class RiskSuggestion(Entity):
+    """Enterprise risk-treatment suggestion (admin-managed policy library)."""
 
-    __tablename__ = "contract_approvals"
+    __tablename__ = "risk_suggestions"
+    risk_type: Mapped[str] = mapped_column(String(80), index=True)
+    applicable_contract_types: Mapped[list] = mapped_column(JSON, default=list)
+    #: BUYER / SUPPLIER / LESSOR / LESSEE / EMPLOYER / EMPLOYEE / ANY
+    party_role: Mapped[str] = mapped_column(String(20), default="ANY")
+    condition_text: Mapped[str] = mapped_column(Text, default="")
+    name: Mapped[str] = mapped_column(String(120))
+    description: Mapped[str] = mapped_column(Text, default="")
+    recommended_action: Mapped[str] = mapped_column(String(60), default="REPLACE")
+    template_text: Mapped[str] = mapped_column(Text)
+    alternatives: Mapped[list] = mapped_column(JSON, default=list)
+    is_mandatory: Mapped[bool] = mapped_column(Boolean, default=False)
+    standard_clause_id: Mapped[int | None] = mapped_column(
+        ForeignKey("standard_clauses.id", ondelete="SET NULL")
+    )
+    priority: Mapped[int] = mapped_column(Integer, default=50)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+class ContractRiskSuggestion(Versioned):
+    """Per-risk suggestion instance: enterprise match + AI adjustment + reviewer decision."""
+
+    __tablename__ = "contract_risk_suggestions"
+    risk_finding_id: Mapped[int | None] = mapped_column(
+        ForeignKey("risk_findings.id", ondelete="SET NULL"), index=True
+    )
+    risk_type: Mapped[str] = mapped_column(String(80), index=True)
+    risk_name: Mapped[str] = mapped_column(String(120), default="")
+    risk_level: Mapped[str] = mapped_column(String(10), default="MEDIUM")
+    clause_number: Mapped[str] = mapped_column(String(50), default="")
+    library_id: Mapped[int | None] = mapped_column(
+        ForeignKey("risk_suggestions.id", ondelete="SET NULL")
+    )
+    matched_library_ids: Mapped[list] = mapped_column(JSON, default=list)
+    enterprise_text: Mapped[str] = mapped_column(Text, default="")
+    standard_clause_id: Mapped[int | None] = mapped_column(
+        ForeignKey("standard_clauses.id", ondelete="SET NULL")
+    )
+    standard_text: Mapped[str] = mapped_column(Text, default="")
+    ai_text: Mapped[str] = mapped_column(Text, default="")
+    final_text: Mapped[str] = mapped_column(Text, default="")
+    alternatives: Mapped[list] = mapped_column(JSON, default=list)
+    #: ENTERPRISE (matched policy) | AI_ONLY (no enterprise match)
+    source: Mapped[str] = mapped_column(String(20), default="AI_ONLY")
+    #: PROPOSED | ADOPTED | EDITED | ALTERNATIVE | REJECTED | PUBLISHED
+    status: Mapped[str] = mapped_column(String(20), default="PROPOSED", index=True)
+    reviewer_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    reviewer_note: Mapped[str] = mapped_column(Text, default="")
+    reject_reason: Mapped[str] = mapped_column(Text, default="")
+    published_at: Mapped[datetime | None] = mapped_column(DateTime)
+    generated_by: Mapped[str] = mapped_column(String(30), default="mock")
+
+
+class ContractBusinessResponse(Entity):
+    """Requester's answer to a legal revision (coordination with the counterparty)."""
+
+    __tablename__ = "contract_business_responses"
     contract_id: Mapped[int] = mapped_column(
         ForeignKey("contracts.id", ondelete="CASCADE"), index=True
     )
-    contract_version: Mapped[int] = mapped_column(Integer, default=1, index=True)
     review_id: Mapped[int | None] = mapped_column(
         ForeignKey("contract_reviews.id", ondelete="SET NULL")
     )
-    approver_id: Mapped[int | None] = mapped_column(
+    contract_version: Mapped[int] = mapped_column(Integer, default=1, index=True)
+    responded_by_id: Mapped[int | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), index=True
     )
     decision: Mapped[str] = mapped_column(String(20), index=True)
     comment: Mapped[str] = mapped_column(Text, default="")
-    decided_at: Mapped[datetime | None] = mapped_column(DateTime, default=utcnow)
+
+
+class Notification(Entity):
+    """In-app notification delivered to one user (bell menu)."""
+
+    __tablename__ = "notifications"
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    actor_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
+    type: Mapped[str] = mapped_column(String(40), index=True)
+    title: Mapped[str] = mapped_column(String(160))
+    body: Mapped[str] = mapped_column(Text, default="")
+    contract_id: Mapped[int | None] = mapped_column(
+        ForeignKey("contracts.id", ondelete="CASCADE"), index=True
+    )
+    read_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
 
 
 class AuditLog(Entity):
@@ -195,12 +279,6 @@ class AuditLog(Entity):
     target_id: Mapped[int | None] = mapped_column(Integer, index=True)
     detail: Mapped[dict] = mapped_column(JSON, default=dict)
     ip: Mapped[str] = mapped_column(String(64), default="")
-
-
-class Versioned(Entity):
-    __abstract__ = True
-    contract_id: Mapped[int] = mapped_column(ForeignKey("contracts.id", ondelete="CASCADE"), index=True)
-    review_version: Mapped[int] = mapped_column(Integer, default=1, index=True)
 
 
 class ContractPage(Versioned):

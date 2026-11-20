@@ -1,0 +1,23 @@
+﻿{
+  "run_id": "cuad-real-20261115",
+  "dataset": "CUAD v1 (20 contracts, 4 categories)",
+  "dataset_license": "CC BY 4.0",
+  "provider": "local",
+  "model": "Qwen3.8-27B-NVFP4",
+  "endpoint": "https://<SELF_HOSTED_LLM_HOST>/v1",
+  "cloud_qwen_called": false,
+  "temperature": 0,
+  "max_tokens": 2000,
+  "context_truncation_chars": 45000,
+  "queries": 80,
+  "failures": 0,
+  "metrics": {
+    "micro_precision": 0.5426,
+    "micro_recall": 0.7609,
+    "micro_f1": 0.6335,
+    "presence_accuracy": 0.8125
+  },
+  "started_at": "2026-11-15T21:58:00+08:00",
+  "finished_at": "2026-11-15T22:09:00+08:00",
+  "note": "Clause-category identification on public English contracts; not a risk-accuracy or legal blind-review benchmark."
+}

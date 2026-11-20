@@ -3,8 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 Conclusion = Literal["PASS", "REVISE", "SUPPLEMENT", "REJECT"]
-Decision = Literal["APPROVED", "RETURNED", "REJECTED", "ON_HOLD"]
-Role = Literal["ADMIN", "BUSINESS", "REVIEWER", "APPROVER"]
+Role = Literal["ADMIN", "BUSINESS", "REVIEWER"]
 
 
 class ReviewSubmit(BaseModel):
@@ -17,8 +16,8 @@ class ReviewStart(BaseModel):
     internal_note: str = Field("", max_length=5000)
 
 
-class ApprovalInput(BaseModel):
-    decision: Decision
+class BusinessResponseInput(BaseModel):
+    decision: Literal["AGREED", "UPLOADED", "NEED_MORE"]
     comment: str = Field("", max_length=5000)
 
 

@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+﻿import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import type { Role } from '../types'
 
@@ -19,13 +19,19 @@ const router = createRouter({
           path: '',
           name: 'compute-dashboard',
           component: () => import('../views/ComputeDashboardView.vue'),
-          meta: { title: '算力资源大屏' },
+          meta: { title: '算力资源大屏', roles: ['ADMIN'] as Role[] },
         },
         {
           path: 'overview',
           name: 'dashboard',
           component: () => import('../views/DashboardView.vue'),
-          meta: { title: '智能总览' },
+          meta: { title: '业务总览' },
+        },
+        {
+          path: 'board',
+          name: 'operations-board',
+          component: () => import('../views/OperationsBoardView.vue'),
+          meta: { title: '业务大屏' },
         },
         {
           path: 'review',
@@ -48,30 +54,18 @@ const router = createRouter({
           meta: { title: '共享审核池', roles: ['REVIEWER', 'ADMIN'] as Role[] },
         },
         {
-          path: 'approvals',
-          component: () => import('../views/ApprovalsView.vue'),
-          meta: { title: '合同审批', roles: ['APPROVER', 'ADMIN'] as Role[] },
+          path: 'libraries',
+          component: () => import('../views/LibrariesView.vue'),
+          meta: { title: '规则与条款库' },
         },
-        {
-          path: 'risk-rules',
-          component: () => import('../views/RiskRulesView.vue'),
-          meta: { title: '风险规则库' },
-        },
-        {
-          path: 'standard-clauses',
-          component: () => import('../views/StandardClausesView.vue'),
-          meta: { title: '标准条款库' },
-        },
+        { path: 'risk-rules', redirect: { path: '/libraries', query: { tab: 'rules' } } },
+        { path: 'standard-clauses', redirect: { path: '/libraries', query: { tab: 'standards' } } },
+        { path: 'risk-suggestions', redirect: { path: '/libraries', query: { tab: 'suggestions' } } },
         { path: 'chat', component: () => import('../views/ChatView.vue'), meta: { title: 'AI 合同助手' } },
         {
           path: 'feedback',
           component: () => import('../views/FeedbackView.vue'),
-          meta: { title: '反馈数据' },
-        },
-        {
-          path: 'evaluation',
-          component: () => import('../views/EvaluationView.vue'),
-          meta: { title: '模型评测', roles: ['ADMIN', 'REVIEWER'] as Role[] },
+          meta: { title: '反馈数据', roles: ['ADMIN', 'REVIEWER'] as Role[] },
         },
         {
           path: 'users',
@@ -86,7 +80,7 @@ const router = createRouter({
         {
           path: 'settings',
           component: () => import('../views/SettingsView.vue'),
-          meta: { title: '系统设置' },
+          meta: { title: '系统设置', roles: ['ADMIN'] as Role[] },
         },
       ],
     },

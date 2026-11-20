@@ -5,14 +5,12 @@ import {
   LayoutDashboard,
   ScanText,
   Files,
-  ShieldCheck,
   BookOpen,
+  ShieldCheck,
   MessageSquareText,
   Tags,
-  ChartNoAxesCombined,
   Settings,
   Search,
-  Bell,
   Menu,
   LogOut,
   ChevronRight,
@@ -20,7 +18,6 @@ import {
   Cpu,
   BriefcaseBusiness,
   Inbox,
-  ClipboardCheck,
   Users,
   ScrollText,
 } from 'lucide-vue-next'
@@ -29,6 +26,7 @@ import { useSystemStore } from '../stores/system'
 import { roleLabels } from '../utils/format'
 import type { Role } from '../types'
 import ModelSwitcher from '../components/ModelSwitcher.vue'
+import NotificationCenter from '../components/NotificationCenter.vue'
 const route = useRoute(),
   router = useRouter(),
   auth = useAuthStore(),
@@ -36,28 +34,22 @@ const route = useRoute(),
 const open = ref(false),
   search = ref(''),
   offline = ref(!navigator.onLine)
-const immersive = computed(() => route.name === 'compute-dashboard')
+const immersive = computed(
+  () => route.name === 'compute-dashboard' || route.name === 'operations-board',
+)
 type NavItem = { path: string; label: string; icon: unknown; roles?: Role[] }
 const navigationAll: NavItem[] = [
-  { path: '/', label: '算力资源大屏', icon: Cpu },
-  { path: '/overview', label: '智能总览', icon: LayoutDashboard },
-  { path: '/review', label: '合同智能审核', icon: ScanText, roles: ['BUSINESS', 'ADMIN'] },
+  { path: '/', label: '算力资源大屏', icon: Cpu, roles: ['ADMIN'] },
+  { path: '/overview', label: '业务总览', icon: LayoutDashboard },
+  { path: '/review', label: '提交合同', icon: ScanText, roles: ['BUSINESS', 'ADMIN'] },
   { path: '/pool', label: '共享审核池', icon: Inbox, roles: ['REVIEWER', 'ADMIN'] },
-  { path: '/approvals', label: '合同审批', icon: ClipboardCheck, roles: ['APPROVER', 'ADMIN'] },
   { path: '/contracts', label: '合同管理', icon: Files },
-  { path: '/risk-rules', label: '风险规则库', icon: ShieldCheck },
-  { path: '/standard-clauses', label: '标准条款库', icon: BookOpen },
+  { path: '/libraries', label: '规则与条款库', icon: BookOpen },
   { path: '/chat', label: 'AI 合同助手', icon: MessageSquareText },
-  { path: '/feedback', label: '反馈数据', icon: Tags },
-  {
-    path: '/evaluation',
-    label: '模型评测',
-    icon: ChartNoAxesCombined,
-    roles: ['ADMIN', 'REVIEWER'],
-  },
+  { path: '/feedback', label: '反馈数据', icon: Tags, roles: ['ADMIN', 'REVIEWER'] },
   { path: '/users', label: '用户与角色', icon: Users, roles: ['ADMIN'] },
   { path: '/audit-logs', label: '操作日志', icon: ScrollText, roles: ['ADMIN'] },
-  { path: '/settings', label: '系统设置', icon: Settings },
+  { path: '/settings', label: '系统设置', icon: Settings, roles: ['ADMIN'] },
 ]
 const navigation = computed(() => {
   const role = auth.user?.role
@@ -106,12 +98,10 @@ onBeforeUnmount(() => {
         <span class="brand-symbol"><ShieldCheck :size="25" /></span>
         <span>
           <strong>ContractMind</strong>
-          <small>SMART CONTRACT REVIEW</small>
         </span>
       </router-link>
       <div class="workspace-label">
         企业法务工作台
-        <span>WORKSPACE</span>
       </div>
       <nav aria-label="主要导航">
         <router-link
@@ -132,14 +122,20 @@ onBeforeUnmount(() => {
           <span class="status-dot" :class="{ offline: system.error }" />
           <div>
             <strong>
-              {{ system.status?.llm.mock ? 'Mock 离线演示' : system.status?.llm.model || '模型状态待检查' }}
+              {{
+                system.status?.llm.mock
+                  ? 'Mock 离线演示'
+                  : system.status?.llm.model || '模型状态待检查'
+              }}
             </strong>
             <small>
-              {{ system.status?.llm.mock ? '演示环境 · 不产生 API 费用' : '企业合同智能审核引擎' }}
+              {{
+                system.status?.llm.mock ? '演示环境 · 不产生 API 费用' : '企业合同智能审核引擎'
+              }}
             </small>
           </div>
         </div>
-        <router-link to="/settings" class="help-link">
+        <router-link v-if="auth.isAdmin" to="/settings" class="help-link">
           <CircleHelp :size="16" />
           配置与运行检查
           <ChevronRight :size="14" />
@@ -159,34 +155,39 @@ onBeforeUnmount(() => {
           <span class="muted">工作空间</span>
           <ChevronRight :size="14" />
           <strong>{{ route.meta.title }}</strong>
-          <nav class="workspace-switch" aria-label="工作空间切换">
-            <router-link to="/" :class="{ active: immersive }" aria-label="算力大屏">
+          <nav v-if="auth.isAdmin" class="workspace-switch" aria-label="工作空间切换">
+            <router-link to="/" :class="{ active: route.name === 'compute-dashboard' }" aria-label="算力大屏">
               <Cpu :size="15" />
               <span>算力大屏</span>
             </router-link>
-            <router-link to="/overview" :class="{ active: !immersive }" aria-label="业务工作台">
+            <router-link to="/overview" :class="{ active: route.name === 'dashboard' }" aria-label="业务工作台">
+              <BriefcaseBusiness :size="15" />
+              <span>业务工作台</span>
+            </router-link>
+          </nav>
+          <nav v-else class="workspace-switch" aria-label="工作空间切换">
+            <router-link to="/board" :class="{ active: route.name === 'operations-board' }" aria-label="业务大屏">
+              <Cpu :size="15" />
+              <span>业务大屏</span>
+            </router-link>
+            <router-link to="/overview" :class="{ active: route.name === 'dashboard' }" aria-label="业务工作台">
               <BriefcaseBusiness :size="15" />
               <span>业务工作台</span>
             </router-link>
           </nav>
         </div>
         <div class="header-actions">
-          <ModelSwitcher compact />
+          <ModelSwitcher v-if="auth.can('ADMIN', 'REVIEWER')" compact />
           <form class="global-search" @submit.prevent="searchContracts">
             <Search :size="17" />
             <input v-model="search" aria-label="全局搜索合同" placeholder="搜索合同名称..." maxlength="100" />
             <kbd>↵</kbd>
           </form>
-          <router-link to="/settings" class="header-system">
+          <router-link v-if="auth.isAdmin" to="/settings" class="header-system">
             <span class="status-dot" :class="{ offline: system.error || offline }" />
             {{ offline ? '网络离线' : system.error ? '连接异常' : '系统运行中' }}
           </router-link>
-          <el-popover trigger="click" width="280" placement="bottom-end">
-            <template #reference>
-              <button class="icon-button" aria-label="查看审核提示"><Bell :size="19" /></button>
-            </template>
-            <p>审核结果仅供辅助判断，请重点复核高风险条款和低置信度证据。</p>
-          </el-popover>
+          <NotificationCenter />
           <el-dropdown @command="logout">
             <button class="user-control">
               <span class="avatar">{{ auth.user?.display_name.slice(0, 1) || '法' }}</span>

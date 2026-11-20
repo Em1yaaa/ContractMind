@@ -63,7 +63,6 @@ onMounted(() => {
   <div>
     <div class="page-heading">
       <div>
-        <span class="eyebrow">CONFIGURATION & HEALTH</span>
         <h1>系统设置</h1>
         <p>查看模型能力与运行状态，快速检查演示环境。</p>
       </div>

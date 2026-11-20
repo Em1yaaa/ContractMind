@@ -25,10 +25,10 @@ const actionLabels: Record<string, string> = {
   CONTRACT_DELETE: '删除合同',
   REVIEW_CLAIM: '领取审核',
   REVIEW_RELEASE: '释放审核',
-  REVIEW_ROUND_START: '发起复核',
+  REVIEW_ROUND_START: '开始审核轮次',
   REVIEW_SUBMIT: '提交审核结论',
-  CONTRACT_APPROVE: '审批通过',
-  CONTRACT_APPROVAL_DECISION: '审批结论',
+  LEGAL_REVISION_UPLOAD: '上传法务修订稿',
+  BUSINESS_RESPONSE: '业务协商反馈',
 }
 function label(code: string) {
   return actionLabels[code] || code
@@ -68,9 +68,8 @@ onMounted(load)
   <div>
     <div class="page-heading">
       <div>
-        <span class="eyebrow">AUDIT TRAIL</span>
         <h1>操作日志</h1>
-        <p>记录账号、合同、审核与审批的关键动作；不记录合同正文、密码或模型密钥。</p>
+        <p>记录账号、合同、审核、协商反馈等关键动作；不记录合同正文、密码或模型密钥。</p>
       </div>
       <div class="page-actions">
         <el-button @click="load"><RefreshCw :size="15" /> 刷新</el-button>
@@ -109,7 +108,7 @@ onMounted(load)
         :error="error"
         :empty="!rows.length"
         title="暂无日志"
-        description="当有人登录、上传合同、审核或审批后，这里会出现记录。"
+        description="当有人登录、上传合同、审核或反馈协商结果后，这里会出现记录。"
         @retry="load"
       >
         <el-table :data="rows">

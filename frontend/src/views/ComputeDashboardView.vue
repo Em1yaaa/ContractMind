@@ -22,6 +22,7 @@ import {
 import { api } from '../api/client'
 import DashboardChart from '../components/DashboardChart.vue'
 import ModelSwitcher from '../components/ModelSwitcher.vue'
+import NotificationCenter from '../components/NotificationCenter.vue'
 import { useAuthStore } from '../stores/auth'
 import { useSystemStore } from '../stores/system'
 
@@ -430,13 +431,13 @@ onBeforeUnmount(() => {
     <header class="compute-topbar">
       <time class="screen-clock"><Clock3 :size="13" /> {{ clockText }}</time>
       <div class="screen-title-frame">
-        <span>CONTRACTMIND INTELLIGENT COMPUTING CENTER</span>
         <h1>算力资源与 Token 全维度监控大屏</h1>
       </div>
       <div class="screen-controls">
         <span class="screen-live" :class="{ warning: system.error }">
           <i />{{ systemConnected ? '实时监控' : '连接中' }}
         </span>
+        <NotificationCenter dark />
         <button :aria-label="fullscreen ? '退出浏览器全屏' : '进入浏览器全屏'" @click="toggleFullscreen">
           <Minimize2 v-if="fullscreen" :size="15" />
           <Maximize2 v-else :size="15" />
@@ -498,7 +499,7 @@ onBeforeUnmount(() => {
           <header class="panel-title"><Zap :size="15" /><h2>Token 类型占比</h2><i /></header>
           <div class="token-chart-wrap">
             <DashboardChart :option="tokenOption" label="输入、输出和思考Token占比" height="100%" />
-            <div class="token-chart-center"><strong>{{ compactNumber(totalTokenCount) }}</strong><span>TOKEN</span></div>
+            <div class="token-chart-center"><strong>{{ compactNumber(totalTokenCount) }}</strong><span>Tokens</span></div>
           </div>
           <div class="token-legend">
             <div v-for="(item, index) in tokenComposition" :key="item.name">

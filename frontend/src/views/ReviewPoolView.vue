@@ -5,13 +5,13 @@ import { ArrowUpRight, Inbox, RefreshCw, Search, Send } from 'lucide-vue-next'
 import { ElMessage } from 'element-plus'
 import { api, errorMessage } from '../api/client'
 import { useAsyncState } from '../composables/useAsyncState'
-import { contractTypes, dateTime, workflowLabel } from '../utils/format'
+import { contractTypes, dateTime } from '../utils/format'
 import type { Contract, WorkflowSummary } from '../types'
 import StatePanel from '../components/StatePanel.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 const router = useRouter()
 const { loading, error, execute } = useAsyncState()
-const scope = ref<'pool' | 'mine' | 'reviewed'>('pool')
+const scope = ref<'pool' | 'rereview' | 'mine' | 'reviewed'>('pool')
 const rows = ref<Contract[]>([])
 const total = ref(0)
 const page = ref(1)
@@ -19,16 +19,19 @@ const q = ref('')
 const summary = ref<WorkflowSummary>()
 const busy = ref(0)
 const tabs = [
-  { value: 'pool', label: '待领取' },
+  { value: 'pool', label: '待法务审核' },
+  { value: 'rereview', label: '待复审' },
   { value: 'mine', label: '我的审核任务' },
   { value: 'reviewed', label: '我已审核' },
 ] as const
-const emptyText = computed(() =>
-  scope.value === 'pool'
-    ? '当前共享池没有待领取合同。AI 预审完成后会自动进入这里。'
-    : scope.value === 'mine'
-      ? '你还没有领取中的合同。'
-      : '你还没有提交过审核结论。',
+const emptyText = computed(
+  () =>
+    ({
+      pool: '当前没有待法务审核的合同。AI 预审完成后会自动进入这里。',
+      rereview: '当前没有待复审合同。业务反馈协商结果后会出现在这里。',
+      mine: '你还没有待处理或待复审的合同。',
+      reviewed: '你还没有提交过审核结论。',
+    })[scope.value],
 )
 async function load() {
   await execute(async () => {
@@ -40,16 +43,17 @@ async function load() {
     summary.value = (await api.get<WorkflowSummary>('/workflow/summary')).data
   })
 }
-function switchScope(value: 'pool' | 'mine' | 'reviewed') {
+function switchScope(value: 'pool' | 'rereview' | 'mine' | 'reviewed') {
   scope.value = value
   page.value = 1
   void load()
 }
 async function claim(row: Contract) {
   busy.value = row.id
+  const continuing = Boolean(row.claimed_by_id)
   try {
     await api.post(`/contracts/${row.id}/claim`)
-    ElMessage.success('已领取，可以开始人工审核')
+    ElMessage.success(continuing ? '已继续复审，AI 预审已启动' : '已领取，可以开始人工审核')
     await load()
     await router.push(`/contracts/${row.id}`)
   } catch (e) {
@@ -64,12 +68,12 @@ onMounted(load)
   <div>
     <div class="page-heading">
       <div>
-        <span class="eyebrow">SHARED LEGAL POOL</span>
         <h1>共享审核池</h1>
-        <p>全公司经办人提交的合同统一进入这里，所有法务审核员都可以领取与复核。</p>
+        <p>全公司经办人提交的合同统一进入这里；复审任务来自业务与对方协商后的反馈。</p>
       </div>
       <div class="page-actions">
-        <span class="tag-outline">待领取 {{ summary?.pool_size ?? 0 }}</span>
+        <span class="tag-outline">待法务审核 {{ summary?.pool_size ?? 0 }}</span>
+        <span class="tag-outline">待复审池 {{ summary?.rereview_size ?? 0 }}</span>
         <span class="tag-outline">我的任务 {{ summary?.my_reviewing ?? 0 }}</span>
         <el-button @click="load"><RefreshCw :size="15" /> 刷新</el-button>
       </div>
@@ -144,25 +148,29 @@ onMounted(load)
           <el-table-column label="操作" width="190" fixed="right">
             <template #default="{ row }">
               <el-button
-                v-if="scope === 'pool' && !row.claimed_by_id"
+                v-if="(scope === 'pool' || scope === 'rereview') && !row.claimed_by_id"
                 type="primary"
                 size="small"
                 :loading="busy === row.id"
                 @click="claim(row)"
               >
-                <Inbox :size="14" /> 领取
+                <Inbox :size="14" /> {{ scope === 'rereview' ? '领取复审' : '领取' }}
               </el-button>
-              <el-button v-else size="small" @click="router.push(`/contracts/${row.id}`)">
+              <el-button
+                v-else
+                size="small"
+                @click="scope === 'mine' && row.workflow_status === 'PENDING_REREVIEW' ? claim(row) : router.push(`/contracts/${row.id}`)"
+              >
                 <Send v-if="scope === 'mine'" :size="14" />
                 <ArrowUpRight v-else :size="14" />
-                {{ scope === 'mine' ? '继续审核' : '查看' }}
+                {{ scope === 'mine' ? (row.workflow_status === 'PENDING_REREVIEW' ? '继续复审' : '继续审核') : '查看' }}
               </el-button>
             </template>
           </el-table-column>
         </el-table>
       </StatePanel>
       <div class="table-footer">
-        <span>{{ workflowLabel(rows[0]?.workflow_status) }}</span>
+        <span>{{ total }} 条记录</span>
         <el-pagination
           v-model:current-page="page"
           :page-size="10"

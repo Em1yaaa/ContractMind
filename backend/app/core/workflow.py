@@ -2,21 +2,30 @@
 
 The existing ``Contract.status`` column keeps describing the AI/technical state
 (UPLOADED / PARSING / PARSED / ANALYZING / COMPLETED / FAILED).  The business
-process introduced here lives in ``Contract.workflow_status`` so that existing
-pipelines, dashboards, API clients and tests keep working unchanged.
+process lives in ``Contract.workflow_status`` so the AI pipeline and existing
+API consumers keep working unchanged.
+
+Flow (no approval role):
+    upload -> AI_PROCESSING -> PENDING_LEGAL
+      -> IN_LEGAL_REVIEW (reviewer claims)
+          PASS      -> PASSED              (流程结束，进入签署/用印)
+          REJECT    -> REJECTED            (不予签署，流程终止)
+          REVISE    -> WAITING_BUSINESS    (退回业务与对方协商)
+    WAITING_BUSINESS
+      -> 协商一致 / 上传对方新版本 -> PENDING_REREVIEW
+      -> 仍需修改                 -> IN_LEGAL_REVIEW (同一审核员继续判断)
+    PENDING_REREVIEW -> PASS -> PASSED / REVISE -> WAITING_BUSINESS
 """
 
 ROLE_ADMIN = "ADMIN"
 ROLE_BUSINESS = "BUSINESS"
 ROLE_REVIEWER = "REVIEWER"
-ROLE_APPROVER = "APPROVER"
 
-ROLES = (ROLE_ADMIN, ROLE_BUSINESS, ROLE_REVIEWER, ROLE_APPROVER)
+ROLES = (ROLE_ADMIN, ROLE_BUSINESS, ROLE_REVIEWER)
 ROLE_LABELS = {
     ROLE_ADMIN: "超级管理员",
     ROLE_BUSINESS: "业务经办人",
     ROLE_REVIEWER: "法务审核员",
-    ROLE_APPROVER: "合同审批人",
 }
 
 # Business workflow states -------------------------------------------------
@@ -24,11 +33,10 @@ WF_DRAFT = "DRAFT"
 WF_AI_PROCESSING = "AI_PROCESSING"
 WF_PENDING_LEGAL = "PENDING_LEGAL"
 WF_IN_LEGAL_REVIEW = "IN_LEGAL_REVIEW"
-WF_PENDING_APPROVAL = "PENDING_APPROVAL"
-WF_REVISION_REQUIRED = "REVISION_REQUIRED"
-WF_APPROVED = "APPROVED"
+WF_WAITING_BUSINESS = "WAITING_BUSINESS"
+WF_PENDING_REREVIEW = "PENDING_REREVIEW"
+WF_PASSED = "PASSED"
 WF_REJECTED = "REJECTED"
-WF_ON_HOLD = "ON_HOLD"
 WF_FAILED = "FAILED"
 
 WORKFLOW_STATES = (
@@ -36,11 +44,10 @@ WORKFLOW_STATES = (
     WF_AI_PROCESSING,
     WF_PENDING_LEGAL,
     WF_IN_LEGAL_REVIEW,
-    WF_PENDING_APPROVAL,
-    WF_REVISION_REQUIRED,
-    WF_APPROVED,
+    WF_WAITING_BUSINESS,
+    WF_PENDING_REREVIEW,
+    WF_PASSED,
     WF_REJECTED,
-    WF_ON_HOLD,
     WF_FAILED,
 )
 WORKFLOW_LABELS = {
@@ -48,67 +55,61 @@ WORKFLOW_LABELS = {
     WF_AI_PROCESSING: "AI 预审中",
     WF_PENDING_LEGAL: "待法务审核",
     WF_IN_LEGAL_REVIEW: "法务审核中",
-    WF_PENDING_APPROVAL: "待审批",
-    WF_REVISION_REQUIRED: "退回修改",
-    WF_APPROVED: "已批准",
-    WF_REJECTED: "不予批准",
-    WF_ON_HOLD: "暂缓处理",
+    WF_WAITING_BUSINESS: "待业务协调",
+    WF_PENDING_REREVIEW: "待复审",
+    WF_PASSED: "审核通过",
+    WF_REJECTED: "不予签署",
     WF_FAILED: "AI 分析失败",
 }
 
-#: The AI pipeline result is ready but legal review has not started yet.
-POOL_STATES = (WF_PENDING_LEGAL,)
-#: The contract waits for final approval.
-APPROVAL_STATES = (WF_PENDING_APPROVAL,)
-#: Business may upload a revised version and re-enter the workflow.
-REVISABLE_STATES = (WF_REVISION_REQUIRED, WF_PENDING_LEGAL)
+#: Contracts a reviewer may claim (first review or re-review).
+CLAIMABLE_STATES = (WF_PENDING_LEGAL, WF_PENDING_REREVIEW)
+#: Contracts waiting for the business requester to coordinate with the counterparty.
+BUSINESS_ACTION_STATES = (WF_WAITING_BUSINESS,)
+#: Terminal states: the legal workflow is finished.
+TERMINAL_STATES = (WF_PASSED, WF_REJECTED)
+#: Business may upload a new version while coordinating with the counterparty.
+REVISABLE_STATES = (WF_WAITING_BUSINESS, WF_PENDING_LEGAL)
 
 # Review conclusions -------------------------------------------------------
-CONCL_PASS = "PASS"  # 无需修改，建议通过
-CONCL_REVISE = "REVISE"  # 需要修改，退回业务经办人
-CONCL_SUPPLEMENT = "SUPPLEMENT"  # 需要补充材料
-CONCL_REJECT = "REJECT"  # 不建议签署，提交审批人处理
+CONCL_PASS = "PASS"  # 无需修改，审核通过（流程结束）
+CONCL_REVISE = "REVISE"  # 需要修改，返回业务协调
+CONCL_SUPPLEMENT = "SUPPLEMENT"  # 需补充材料，返回业务协调
+CONCL_REJECT = "REJECT"  # 不建议签署（流程终止）
 REVIEW_CONCLUSIONS = (CONCL_PASS, CONCL_REVISE, CONCL_SUPPLEMENT, CONCL_REJECT)
 CONCLUSION_LABELS = {
-    CONCL_PASS: "无需修改，建议通过",
-    CONCL_REVISE: "需要修改，退回经办人",
+    CONCL_PASS: "无需修改，审核通过",
+    CONCL_REVISE: "需要修改，返回业务协调",
     CONCL_SUPPLEMENT: "需要补充材料",
-    CONCL_REJECT: "不建议签署，提交审批人",
+    CONCL_REJECT: "不建议签署",
 }
 CONCLUSION_WORKFLOW = {
-    CONCL_PASS: WF_PENDING_APPROVAL,
-    CONCL_REJECT: WF_PENDING_APPROVAL,
-    CONCL_REVISE: WF_REVISION_REQUIRED,
-    CONCL_SUPPLEMENT: WF_REVISION_REQUIRED,
+    CONCL_PASS: WF_PASSED,
+    CONCL_REJECT: WF_REJECTED,
+    CONCL_REVISE: WF_WAITING_BUSINESS,
+    CONCL_SUPPLEMENT: WF_WAITING_BUSINESS,
 }
 
 REVIEW_STATUS_CLAIMED = "CLAIMED"
 REVIEW_STATUS_SUBMITTED = "SUBMITTED"
 REVIEW_STATUSES = (REVIEW_STATUS_CLAIMED, REVIEW_STATUS_SUBMITTED)
 
-# Approval decisions -------------------------------------------------------
-DECISION_APPROVED = "APPROVED"
-DECISION_RETURNED = "RETURNED"
-DECISION_REJECTED = "REJECTED"
-DECISION_ON_HOLD = "ON_HOLD"
-APPROVAL_DECISIONS = (
-    DECISION_APPROVED,
-    DECISION_RETURNED,
-    DECISION_REJECTED,
-    DECISION_ON_HOLD,
-)
-DECISION_LABELS = {
-    DECISION_APPROVED: "批准",
-    DECISION_RETURNED: "退回修改",
-    DECISION_REJECTED: "不予批准",
-    DECISION_ON_HOLD: "暂缓处理",
+# Business responses to a legal revision -----------------------------------
+RESP_AGREED = "AGREED"  # 协商一致，直接采用法务修订稿
+RESP_UPLOADED = "UPLOADED"  # 对方返回修改后的合同，已上传新版本
+RESP_NEED_MORE = "NEED_MORE"  # 仍需修改，返回法务继续判断
+BUSINESS_RESPONSES = (RESP_AGREED, RESP_UPLOADED, RESP_NEED_MORE)
+RESPONSE_LABELS = {
+    RESP_AGREED: "协商一致，采用法务修订稿",
+    RESP_UPLOADED: "已上传对方返回的修改版本",
+    RESP_NEED_MORE: "仍需修改，退回法务判断",
 }
-DECISION_WORKFLOW = {
-    DECISION_APPROVED: WF_APPROVED,
-    DECISION_RETURNED: WF_REVISION_REQUIRED,
-    DECISION_REJECTED: WF_REJECTED,
-    DECISION_ON_HOLD: WF_ON_HOLD,
-}
+
+# Version origins ----------------------------------------------------------
+VERSION_ORIGIN_BUSINESS = "BUSINESS"
+VERSION_ORIGIN_REVIEWER = "REVIEWER"
+VERSION_ORIGIN_MIGRATION = "MIGRATION"
+VERSION_ORIGINS = (VERSION_ORIGIN_BUSINESS, VERSION_ORIGIN_REVIEWER, VERSION_ORIGIN_MIGRATION)
 
 
 def label_of_workflow(state: str | None) -> str:

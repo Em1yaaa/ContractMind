@@ -25,43 +25,48 @@ export const roleLabels: Record<string, string> = {
   ADMIN: '超级管理员',
   BUSINESS: '业务经办人',
   REVIEWER: '法务审核员',
-  APPROVER: '合同审批人',
 }
 export const workflowLabels: Record<string, string> = {
   DRAFT: '草稿',
   AI_PROCESSING: 'AI 预审中',
   PENDING_LEGAL: '待法务审核',
   IN_LEGAL_REVIEW: '法务审核中',
-  PENDING_APPROVAL: '待审批',
-  REVISION_REQUIRED: '退回修改',
-  APPROVED: '已批准',
-  REJECTED: '不予批准',
-  ON_HOLD: '暂缓处理',
+  WAITING_BUSINESS: '待业务协调',
+  PENDING_REREVIEW: '待复审',
+  PASSED: '审核通过',
+  REJECTED: '不予签署',
   FAILED: 'AI 分析失败',
 }
 export const workflowTones: Record<string, string> = {
   AI_PROCESSING: 'info',
   PENDING_LEGAL: 'warning',
   IN_LEGAL_REVIEW: 'warning',
-  PENDING_APPROVAL: 'info',
-  REVISION_REQUIRED: 'danger',
-  APPROVED: 'success',
+  WAITING_BUSINESS: 'danger',
+  PENDING_REREVIEW: 'info',
+  PASSED: 'success',
   REJECTED: 'danger',
-  ON_HOLD: 'warning',
   FAILED: 'danger',
   DRAFT: 'info',
 }
-export const conclusionLabels: Record<string, string> = {
-  PASS: '无需修改，建议通过',
-  REVISE: '需要修改，退回经办人',
-  SUPPLEMENT: '需要补充材料',
-  REJECT: '不建议签署，提交审批人',
+export const partyRoles: Record<string, string> = {
+  ANY: '未指定 / 不区分',
+  BUYER: '我方为采购方（甲方/买方）',
+  SUPPLIER: '我方为供应方（乙方/卖方）',
+  LESSOR: '我方为出租方',
+  LESSEE: '我方为承租方',
+  EMPLOYER: '我方为用人单位',
+  EMPLOYEE: '我方为劳动者',
 }
-export const decisionLabels: Record<string, string> = {
-  APPROVED: '批准',
-  RETURNED: '退回修改',
-  REJECTED: '不予批准',
-  ON_HOLD: '暂缓处理',
+export const conclusionLabels: Record<string, string> = {
+  PASS: '无需修改，审核通过',
+  REVISE: '需要修改，返回业务协调',
+  SUPPLEMENT: '需要补充材料',
+  REJECT: '不建议签署',
+}
+export const responseLabels: Record<string, string> = {
+  AGREED: '协商一致，采用法务修订稿',
+  UPLOADED: '上传对方返回的修改版本',
+  NEED_MORE: '仍需修改，退回法务判断',
 }
 export function workflowLabel(value: string | null | undefined) {
   return value ? workflowLabels[value] || value : '—'

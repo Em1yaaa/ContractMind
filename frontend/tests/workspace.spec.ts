@@ -42,9 +42,10 @@ test('multiple contract images use visible natural order and remain a two-page r
   await page.screenshot({ path: '../docs/verification/ui-multi-image-order-mobile.png', fullPage: true })
   await page.setViewportSize({ width: 1440, height: 900 })
 
-  await page.getByRole('button', { name: '开始智能审核' }).click()
+  await page.getByRole('button', { name: '提交合同' }).click()
   await page.waitForURL(/\/contracts\/\d+$/)
-  await expect(page.locator('.page-control')).toContainText('2')
+  await page.getByRole('button', { name: '执行 AI 预审' }).click()
+  await expect(page.locator('.page-control')).toContainText('2', { timeout: 45000 })
 })
 
 test('desktop pages, real scan review, evidence linking, chat and PDF download', async ({ page }) => {
@@ -56,16 +57,21 @@ test('desktop pages, real scan review, evidence linking, chat and PDF download',
   await expect(page.getByText('24H Token 用量', { exact: true })).toBeVisible()
   await page.screenshot({ path: '../docs/verification/ui-compute-dashboard.png', fullPage: true })
   await page.getByRole('button', { name: '退出算力大屏', exact: true }).click()
-  await expect(page.getByRole('heading', { name: '合同审核总览' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '合同运营总览' })).toBeVisible()
   await expect(page.getByText('合同总数', { exact: true })).toBeVisible()
   await page.screenshot({ path: '../docs/verification/ui-dashboard.png', fullPage: true })
-  await page.getByRole('link', { name: '合同智能审核', exact: true }).click()
-  await expect(page.getByRole('heading', { name: '让合同风险，清晰可见' })).toBeVisible()
+  await page.getByRole('link', { name: '提交合同', exact: true }).click()
+  await expect(page.getByRole('heading', { name: '提交合同及业务信息' })).toBeVisible()
   await page.screenshot({ path: '../docs/verification/ui-upload.png', fullPage: true })
   await page.getByRole('button', { name: /扫描采购合同 · 签署异常/ }).click()
   await page.waitForURL(/\/contracts\/\d+$/)
+  await page.getByRole('button', { name: '执行 AI 预审' }).click()
   await expect(page.getByText('智能审核结果', { exact: true })).toBeVisible()
-  await expect(page.locator('.page-image img')).toBeVisible()
+  await expect(page.locator('.page-image img')).toBeVisible({ timeout: 45000 })
+  await expect(page.getByRole('button', { name: '重新 AI 预审', exact: true })).toBeEnabled({
+    timeout: 90000,
+  })
+
   await page.getByRole('tab', { name: '印章签名' }).click()
   await expect(page.getByRole('heading', { name: '疑似印章' })).toBeVisible()
   await expect(page.getByText('需人工复核', { exact: true }).first()).toBeVisible()
@@ -93,24 +99,23 @@ test('desktop pages, real scan review, evidence linking, chat and PDF download',
   await page.getByRole('menuitem', { name: 'PDF 审核报告' }).click()
   const file = await downloaded
   await file.saveAs(path.resolve('../docs/verification/ui-export-report.pdf'))
-  for (const [url, title] of [
-    ['/risk-rules', '风险规则库'],
-    ['/standard-clauses', '标准条款库'],
-    ['/feedback', '审核反馈数据'],
-    ['/evaluation', '模型评测'],
-    ['/settings', '系统设置'],
-  ]) {
-    await page.goto(url!)
-    await expect(page.getByRole('heading', { name: title!, exact: true })).toBeVisible()
+  for (const [url, title, shot] of [
+    ['/libraries?tab=rules', '规则与条款库', 'libraries-rules'],
+    ['/libraries?tab=standards', '规则与条款库', 'libraries-standards'],
+    ['/feedback', '审核反馈数据', 'feedback'],
+    ['/settings', '系统设置', 'settings'],
+  ] as const) {
+    await page.goto(url)
+    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
     await expect(page.locator('.state-panel[role="alert"]')).toHaveCount(0)
-    await page.screenshot({ path: `../docs/verification/ui-${url!.slice(1)}.png`, fullPage: true })
+    await page.screenshot({ path: `../docs/verification/ui-${shot}.png`, fullPage: true })
   }
   expect(errors).toEqual([])
 })
 
 test('rule creation takes effect in a fresh review', async ({ page }) => {
   await login(page)
-  await page.goto('/risk-rules')
+  await page.goto('/libraries?tab=rules')
   await page.getByRole('button', { name: '新增风险规则' }).click()
   const code = `E2E_${Date.now()}`
   await page.getByLabel('唯一编码', { exact: true }).fill(code)
@@ -122,10 +127,17 @@ test('rule creation takes effect in a fresh review', async ({ page }) => {
   await page.goto('/review')
   await page.getByRole('button', { name: /采购合同 · 多项风险/ }).click()
   await page.waitForURL(/\/contracts\/\d+$/)
+  await page.getByRole('button', { name: '执行 AI 预审' }).click()
+  await expect(page.locator('.review-panel-heading .tag-outline')).toContainText('v1', {
+    timeout: 45000,
+  })
+  await expect(page.getByRole('button', { name: '重新 AI 预审', exact: true })).toBeEnabled({
+    timeout: 90000,
+  })
   await page.getByRole('tab', { name: '风险条款' }).click()
   await page.getByLabel('搜索风险').fill('E2E 付款政策检查')
   await expect(page.getByRole('heading', { name: 'E2E 付款政策检查' })).toBeVisible()
-  await page.goto('/risk-rules')
+  await page.goto('/libraries?tab=rules')
   await page.getByLabel('搜索库内容').fill(code)
   await page.getByRole('button', { name: '查询', exact: true }).click()
   await page.getByRole('button', { name: '删除配置' }).click()
@@ -148,7 +160,7 @@ test('responsive layouts have no document horizontal overflow', async ({ page })
     if (width === 1920) {
       await page.getByRole('button', { name: '退出算力大屏', exact: true }).click()
       await expect(page).toHaveURL(/\/overview$/)
-      await expect(page.getByRole('heading', { name: '合同审核总览' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: '合同运营总览' })).toBeVisible()
       await page.getByRole('link', { name: '算力大屏', exact: true }).click()
       await expect(page).toHaveURL(/\/$/)
       await expect(page.getByRole('heading', { name: '算力资源与 Token 全维度监控' })).toBeVisible()
@@ -184,10 +196,17 @@ test('review history switches versions and clearing selects the current review',
   await page.goto('/review')
   await page.getByRole('button', { name: /采购合同 · 多项风险/ }).click()
   await page.waitForURL(/\/contracts\/\d+$/)
+  await page.getByRole('button', { name: '执行 AI 预审' }).click()
   await expect(page.getByText('智能审核结果', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: '重新审核', exact: true }).click()
+  await expect(page.locator('.review-panel-heading .tag-outline')).toContainText('v1', {
+    timeout: 45000,
+  })
+  await expect(page.getByRole('button', { name: '重新 AI 预审', exact: true })).toBeEnabled({
+    timeout: 90000,
+  })
+  await page.getByRole('button', { name: '重新 AI 预审', exact: true }).click()
   await expect(page.locator('.review-panel-heading .tag-outline')).toContainText('v2', { timeout: 30000 })
-  await expect(page.getByRole('button', { name: '重新审核', exact: true })).toBeEnabled()
+  await expect(page.getByRole('button', { name: '重新 AI 预审', exact: true })).toBeEnabled()
   await page.locator('.version-select').click()
   await page.getByRole('option', { name: 'v1 · mock', exact: true }).click()
   await expect(page.locator('.review-panel-heading .tag-outline')).toContainText('v1')

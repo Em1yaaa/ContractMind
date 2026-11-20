@@ -36,7 +36,6 @@ function locateCitation(target: CitationTarget) {
   <div>
     <div class="page-heading">
       <div>
-        <span class="eyebrow">YOUR CONTRACT COPILOT</span>
         <h1>AI 合同助手</h1>
         <p>围绕当前合同提问，让修改建议始终连接原文与风险依据。</p>
       </div>

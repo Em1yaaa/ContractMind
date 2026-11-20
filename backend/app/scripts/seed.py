@@ -6,9 +6,10 @@ from app.core.config import get_settings
 from app.core.database import SessionLocal
 from app.core.security import hasher
 from app.llm.prompts import GUARD, PROMPTS, prompt_version
-from app.models import ContractType, PromptVersion, RiskRule, StandardClause, User
+from app.models import ContractType, PromptVersion, RiskRule, RiskSuggestion, StandardClause, User
 from app.risk_engine.taxonomy import RISK_TYPE_ALIASES
 from app.scripts.seed_data import RULE_DATA, STANDARD_DATA, TYPES
+from app.scripts.suggestion_seed_data import SUGGESTION_DATA
 
 
 def seed() -> dict:
@@ -63,6 +64,33 @@ def seed() -> dict:
                         description="合成企业标准模板，正式使用前请由法务定制。",
                     )
                 )
+        for item in SUGGESTION_DATA:
+            if db.scalar(select(RiskSuggestion.id).where(RiskSuggestion.name == item["name"])):
+                continue
+            standard = (
+                db.scalar(
+                    select(StandardClause).where(StandardClause.code == item["standard_code"])
+                )
+                if item.get("standard_code")
+                else None
+            )
+            db.add(
+                RiskSuggestion(
+                    risk_type=item["risk_type"],
+                    applicable_contract_types=item.get("applicable_contract_types", []),
+                    party_role=item.get("party_role", "ANY"),
+                    condition_text=item.get("condition_text", ""),
+                    name=item["name"],
+                    description=item.get("description", ""),
+                    recommended_action=item.get("recommended_action", "REPLACE"),
+                    template_text=item["template_text"],
+                    alternatives=item.get("alternatives", []),
+                    is_mandatory=item.get("is_mandatory", False),
+                    standard_clause_id=standard.id if standard else None,
+                    priority=item.get("priority", 50),
+                    enabled=True,
+                )
+            )
         for name, content in PROMPTS.items():
             if not db.scalar(
                 select(PromptVersion.id).where(

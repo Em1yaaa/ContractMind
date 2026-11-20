@@ -156,6 +156,32 @@ class MockLLMProvider(BaseLLMProvider):
                 if risks or missing
                 else "RECOMMENDED",
             }
+        elif task == "risk_suggestion":
+            suggestions = []
+            for item in data.get("risks", []):
+                enterprise = item.get("enterprise_suggestions") or []
+                template = enterprise[0]["template_text"] if enterprise else ""
+                used = [row["id"] for row in enterprise if row.get("id")]
+                suggestion_text = (
+                    template
+                    if template
+                    else "双方应就本条责任范围、限额与例外情形另行书面约定；未约定的，以可证明的直接损失为限。"
+                )
+                suggestions.append(
+                    {
+                        "risk_type": item.get("risk_type", ""),
+                        "clause_number": item.get("clause_number", ""),
+                        "suggestion_text": suggestion_text
+                        + (f"（结合{item.get('clause_number') or '相关条款'}的上下文调整表述）" if template else ""),
+                        "rationale": "Mock 演示：优先采用企业建议方向，并结合合同原文补充适用范围。"
+                        if template
+                        else "Mock 演示：未匹配企业建议，以下为模型生成文本，需人工确认。",
+                        "reference": enterprise[0]["name"] if enterprise else "",
+                        "used_library_ids": used,
+                        "confidence": 0.82 if template else 0.55,
+                    }
+                )
+            output = {"suggestions": suggestions}
         elif task == "contract_chat":
             output = self._answer(data)
         else:

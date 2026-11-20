@@ -1,24 +1,14 @@
 from datetime import datetime
 
-from sqlalchemy import exists, or_, select
+from sqlalchemy import select
 from sqlalchemy.inspection import inspect
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
-from app.core.workflow import (
-    APPROVAL_STATES,
-    ROLE_ADMIN,
-    ROLE_APPROVER,
-    ROLE_BUSINESS,
-    ROLE_REVIEWER,
-    WF_APPROVED,
-    WF_ON_HOLD,
-    WF_REJECTED,
-)
+from app.core.workflow import ROLE_ADMIN, ROLE_BUSINESS, ROLE_REVIEWER
 from app.models import (
     ClauseComparison,
     Contract,
-    ContractApproval,
     ContractClause,
     ContractElement,
     ContractPage,
@@ -43,10 +33,6 @@ RESULT_MODELS = {
     "missing_clauses": MissingClause,
 }
 
-#: Workflow states an approver may open even before acting on a contract.
-APPROVER_OPEN_STATES = (*APPROVAL_STATES, WF_APPROVED, WF_REJECTED, WF_ON_HOLD)
-
-
 def visible_contracts_filter(user: User):
     """SQL condition restricting contract rows to those the role may read."""
     if user.role == ROLE_ADMIN:
@@ -55,27 +41,16 @@ def visible_contracts_filter(user: User):
         return Contract.owner_id == user.id
     if user.role == ROLE_REVIEWER:
         return None
-    if user.role == ROLE_APPROVER:
-        acted = exists().where(ContractApproval.contract_id == Contract.id)
-        return or_(Contract.workflow_status.in_(APPROVER_OPEN_STATES), acted)
     return Contract.id < 0  # unknown role: deny everything
 
 
 def can_view_contract(db: Session, contract: Contract, user: User | None) -> bool:
     if user is None:
         return True
-    if user.role == ROLE_ADMIN:
+    if user.role in (ROLE_ADMIN, ROLE_REVIEWER):
         return True
     if user.role == ROLE_BUSINESS:
         return contract.owner_id == user.id
-    if user.role == ROLE_REVIEWER:
-        return True
-    if user.role == ROLE_APPROVER:
-        if contract.workflow_status in APPROVER_OPEN_STATES:
-            return True
-        return db.scalar(
-            select(exists().where(ContractApproval.contract_id == contract.id))
-        ) or False
     return False
 
 

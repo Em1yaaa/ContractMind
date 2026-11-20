@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import {
@@ -8,7 +8,6 @@ import {
   FileText,
   Images,
   ListOrdered,
-  LoaderCircle,
   Plus,
   ScanLine,
   ShieldCheck,
@@ -17,10 +16,9 @@ import {
   X,
 } from 'lucide-vue-next'
 import { api, errorMessage } from '../api/client'
-import ReviewProgress from '../components/ReviewProgress.vue'
 import { useSystemStore } from '../stores/system'
-import type { Contract, ReviewTask } from '../types'
-import { contractTypes, sizeLabel } from '../utils/format'
+import type { Contract } from '../types'
+import { contractTypes, partyRoles, sizeLabel } from '../utils/format'
 
 interface SelectedUpload {
   id: string
@@ -37,22 +35,19 @@ const dragging = ref(false)
 const uploading = ref(false)
 const uploadPercent = ref(0)
 const error = ref('')
-const contract = ref<Contract | null>(null)
-const task = ref<ReviewTask | null>(null)
 const demos = ref<{ filename: string; label: string; kind: string }[]>([])
 const meta = ref({
   name: '',
   partner_name: '',
   amount: '',
   contract_type: 'PURCHASE',
+  our_party_role: 'ANY',
   business_context: '',
 })
 const typeOptions = Object.entries(contractTypes).filter(
   ([value]) => value !== 'ALL' && value !== 'OTHER',
 )
 const filenameCollator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' })
-let poll: ReturnType<typeof setTimeout> | undefined
-let stopped = false
 let selectionId = 0
 
 const imageExtensions = new Set(['png', 'jpg', 'jpeg'])
@@ -75,8 +70,6 @@ function release(item: SelectedUpload) {
 function clearSelection() {
   selectedFiles.value.forEach(release)
   selectedFiles.value = []
-  contract.value = null
-  task.value = null
 }
 
 function asSelected(file: File): SelectedUpload {
@@ -143,8 +136,6 @@ function selectFiles(values: File[]) {
   if (!meta.value.name && selectedFiles.value.length) {
     meta.value.name = selectedFiles.value[0].file.name.replace(/\.[^.]+$/, '')
   }
-  contract.value = null
-  task.value = null
 }
 
 function changed(event: Event) {
@@ -165,8 +156,6 @@ function openPicker() {
 function removeFile(index: number) {
   release(selectedFiles.value[index])
   selectedFiles.value.splice(index, 1)
-  contract.value = null
-  task.value = null
 }
 
 function moveFile(index: number, offset: number) {
@@ -183,29 +172,14 @@ function sortByFilename() {
   )
 }
 
-async function watchTask() {
-  if (!contract.value || stopped) return
-  try {
-    const { data } = await api.get<{ task: ReviewTask }>(`/contracts/${contract.value.id}/review-status`)
-    task.value = data.task
-    if (data.task.status === 'SUCCESS') {
-      await router.push(`/contracts/${contract.value.id}`)
-      return
-    }
-    if (data.task.status === 'FAILED') return
-    poll = setTimeout(watchTask, 1000)
-  } catch (e) {
-    error.value = errorMessage(e)
-  }
-}
-
 async function start(demo?: string) {
   error.value = ''
   uploading.value = true
   uploadPercent.value = 0
   try {
+    let uploaded: Contract
     if (demo) {
-      contract.value = (await api.post<Contract>(`/demo/contracts/${encodeURIComponent(demo)}/upload`)).data
+      uploaded = (await api.post<Contract>(`/demo/contracts/${encodeURIComponent(demo)}/upload`)).data
     } else {
       if (!selectedFiles.value.length) return
       const data = new FormData()
@@ -218,8 +192,9 @@ async function start(demo?: string) {
       data.append('partner_name', meta.value.partner_name)
       data.append('amount', meta.value.amount)
       data.append('contract_type', meta.value.contract_type)
+      data.append('our_party_role', meta.value.our_party_role)
       data.append('business_context', meta.value.business_context)
-      contract.value = (
+      uploaded = (
         await api.post<Contract>('/contracts/upload', data, {
           onUploadProgress: (event) => {
             uploadPercent.value = Math.round((event.loaded / (event.total || 1)) * 100)
@@ -227,8 +202,8 @@ async function start(demo?: string) {
         })
       ).data
     }
-    task.value = (await api.post<ReviewTask>(`/contracts/${contract.value.id}/review`)).data
-    await watchTask()
+    clearSelection()
+    await router.push(`/contracts/${uploaded.id}`)
   } catch (e) {
     error.value = errorMessage(e)
   } finally {
@@ -245,8 +220,6 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
-  stopped = true
-  clearTimeout(poll)
   selectedFiles.value.forEach(release)
 })
 </script>
@@ -255,9 +228,8 @@ onBeforeUnmount(() => {
   <div class="upload-page">
     <div class="page-heading">
       <div>
-        <span class="eyebrow">INTELLIGENT CONTRACT REVIEW</span>
-        <h1>让合同风险，清晰可见</h1>
-        <p>上传原始合同，获取有证据的风险分析与可执行的修改建议。</p>
+        <h1>提交合同及业务信息</h1>
+        <p>填写合同信息并上传文件；提交后进入法务审核池，AI 预审由法务领取后执行。</p>
       </div>
       <span class="tag-outline">
         {{ system.status?.llm.mock ? 'Mock 离线演示' : system.status?.llm.model || '当前模型待配置' }}
@@ -267,10 +239,9 @@ onBeforeUnmount(() => {
       <section class="panel upload-panel">
         <div class="section-heading">
           <h3>上传合同</h3>
-          <span class="muted">01 / 创建审核</span>
+          <span class="muted">01 / 提交材料</span>
         </div>
         <div
-          v-if="!task"
           class="dropzone"
           :class="{ dragging, selected: selectedFiles.length > 0 }"
           @dragover.prevent="dragging = true"
@@ -382,7 +353,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </div>
-        <div v-if="!task && selectedFiles.length" class="contract-meta">
+        <div v-if="selectedFiles.length" class="contract-meta">
           <div class="section-heading">
             <h3>合同基本信息</h3>
             <span class="muted">02 / 业务登记</span>
@@ -409,6 +380,14 @@ onBeforeUnmount(() => {
                 :value="option[0]"
               />
             </el-select>
+            <el-select v-model="meta.our_party_role" aria-label="我方身份">
+              <el-option
+                v-for="(label, value) in partyRoles"
+                :key="value"
+                :label="label"
+                :value="value"
+              />
+            </el-select>
           </div>
           <el-input
             v-model="meta.business_context"
@@ -422,8 +401,7 @@ onBeforeUnmount(() => {
             提交后系统自动执行 AI 预审，完成后进入全公司共享法务审核池。
           </p>
         </div>
-        <el-alert v-if="error" :title="error" type="error" show-icon :closable="false" class="upload-error" />        <el-progress v-if="uploading && !task" :percentage="uploadPercent" />
-        <ReviewProgress v-if="task" :task="task" />
+        <el-alert v-if="error" :title="error" type="error" show-icon :closable="false" class="upload-error" />        <el-progress v-if="uploading" :percentage="uploadPercent" />
         <div class="upload-actions">
           <div>
             <ShieldCheck :size="17" />
@@ -436,29 +414,19 @@ onBeforeUnmount(() => {
             </span>
           </div>
           <el-button
-            v-if="!task"
             type="primary"
             size="large"
             :disabled="!selectedFiles.length"
             :loading="uploading"
             @click="start()"
           >
-            开始智能审核
-            <ArrowRight :size="17" />
-          </el-button>
-          <el-button
-            v-else-if="contract"
-            type="primary"
-            size="large"
-            @click="router.push(`/contracts/${contract.id}`)"
-          >
-            查看{{ task.status === 'FAILED' ? '已保存结果' : '审核进度' }}
+            提交合同
             <ArrowRight :size="17" />
           </el-button>
         </div>
-        <div v-if="task?.status === 'RUNNING'" class="surface-note">
-          <LoaderCircle :size="16" class="spin" />
-          审核在后台持续进行，可以离开此页面。实际进度由服务端同步。
+        <div class="surface-note">
+          <ShieldCheck :size="16" />
+          提交后可在「合同管理」查看处理进度；法务领取后系统自动执行 AI 预审。
         </div>
       </section>
       <aside class="upload-aside">
@@ -506,14 +474,14 @@ onBeforeUnmount(() => {
           <h3>先体验一份示例合同</h3>
           <p>全部为合成演示数据，不代表真实企业交易或模型准确率。</p>
         </div>
-        <span class="tag-outline">SYNTHETIC DEMO</span>
+        <span class="tag-outline">演示样例</span>
       </div>
       <div class="demo-grid">
         <button
           v-for="demo in demos.slice(0, 6)"
           :key="demo.filename"
           class="demo-item"
-          :disabled="uploading || !!task"
+          :disabled="uploading"
           @click="start(demo.filename)"
         >
           <ScanLine v-if="demo.kind === 'scan'" :size="23" />

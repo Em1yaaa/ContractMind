@@ -264,6 +264,24 @@ class ReviewPipeline:
                     {"grade": score["grade"], **score["score_breakdown"]},
                 )
                 db.commit()
+                stage("SUGGESTIONS", 88, "匹配企业风险处理建议并由模型结合原文调整")
+                try:
+                    from app.services.suggestions import generate_suggestions
+
+                    suggestion_summary = generate_suggestions(db, contract, version, llm)
+                    warnings.extend(suggestion_summary["warnings"])
+                    stage_result(
+                        "SUGGESTIONS",
+                        "SUCCESS" if not suggestion_summary["warnings"] else "DEGRADED",
+                        (
+                            f"生成 {suggestion_summary['created']} 条修改建议，"
+                            f"其中企业建议匹配 {suggestion_summary['matched']} 条"
+                        ),
+                    )
+                except Exception as exc:  # suggestions must never fail the review
+                    logger.warning("suggestion_stage_failed", extra={"error": type(exc).__name__})
+                    warnings.append("风险处理建议生成失败，可在审核详情中手动重新生成")
+                    stage_result("SUGGESTIONS", "DEGRADED", "建议生成失败，已保留风险与标准条款结果")
                 stage("SUMMARY", 90, "基于结构化结果生成综合审核意见")
                 try:
                     summary = llm.call(
@@ -301,7 +319,9 @@ class ReviewPipeline:
                 # Business workflow: a finished AI pre-review hands the contract
                 # to the shared legal pool; later states are never overwritten.
                 if contract.workflow_status in (WF_AI_PROCESSING, WF_FAILED, WF_DRAFT):
-                    contract.workflow_status = WF_PENDING_LEGAL
+                    # First submission goes to the legal pool; a revised version
+                    # sent back by the requester waits for re-review instead.
+                    contract.workflow_status = contract.ai_review_target or WF_PENDING_LEGAL
                 task.finished_at, task.stage_description = utcnow(), "审核完成，请结合证据进行人工复核"
                 contract.warnings = list(dict.fromkeys(warnings + llm.warnings))
                 task.result_snapshot = {

@@ -1,19 +1,18 @@
 export type Level = 'HIGH' | 'MEDIUM' | 'LOW'
 export type ContractStatus = 'UPLOADED' | 'PARSING' | 'PARSED' | 'ANALYZING' | 'COMPLETED' | 'FAILED'
-export type Role = 'ADMIN' | 'BUSINESS' | 'REVIEWER' | 'APPROVER'
+export type Role = 'ADMIN' | 'BUSINESS' | 'REVIEWER'
 export type WorkflowStatus =
   | 'DRAFT'
   | 'AI_PROCESSING'
   | 'PENDING_LEGAL'
   | 'IN_LEGAL_REVIEW'
-  | 'PENDING_APPROVAL'
-  | 'REVISION_REQUIRED'
-  | 'APPROVED'
+  | 'WAITING_BUSINESS'
+  | 'PENDING_REREVIEW'
+  | 'PASSED'
   | 'REJECTED'
-  | 'ON_HOLD'
   | 'FAILED'
 export type ReviewConclusion = 'PASS' | 'REVISE' | 'SUPPLEMENT' | 'REJECT'
-export type ApprovalDecision = 'APPROVED' | 'RETURNED' | 'REJECTED' | 'ON_HOLD'
+export type BusinessDecision = 'AGREED' | 'UPLOADED' | 'NEED_MORE'
 export type BBox = [number, number, number, number]
 export interface User {
   id: number
@@ -65,6 +64,7 @@ export interface Contract {
   partner_name?: string
   amount?: string
   business_context?: string
+  our_party_role?: string
   owner_id?: number
   owner_name?: string
   claimed_by_id?: number | null
@@ -72,8 +72,6 @@ export interface Contract {
   claimed_at?: string | null
   last_conclusion?: ReviewConclusion | null
   last_conclusion_label?: string
-  approved_by_name?: string
-  approved_at?: string | null
 }
 export interface LegalReview {
   id: number
@@ -92,20 +90,19 @@ export interface LegalReview {
   submitted_at: string | null
   created_at: string
 }
-export interface ContractApproval {
+export interface BusinessResponse {
   id: number
   contract_id: number
-  contract_version: number
   review_id: number | null
-  approver_id: number | null
-  approver_name: string
-  decision: ApprovalDecision
+  contract_version: number
+  responded_by_id: number | null
+  responded_by_name: string
+  decision: BusinessDecision
   decision_label: string
   comment: string
-  decided_at: string | null
-  contract_name?: string
-  contract_workflow?: WorkflowStatus
+  created_at: string
   workflow_status?: WorkflowStatus
+  version?: number
 }
 export interface ContractVersionRow {
   id: number
@@ -118,6 +115,8 @@ export interface ContractVersionRow {
   uploaded_by_id: number | null
   uploaded_by_name: string
   change_note: string
+  origin: 'BUSINESS' | 'REVIEWER' | 'MIGRATION'
+  origin_label: string
   is_current: boolean
   created_at: string
 }
@@ -135,18 +134,19 @@ export interface ContractAttachmentRow {
 export interface WorkflowPermissions {
   can_claim: boolean
   can_submit_review: boolean
-  can_rereview: boolean
-  can_approve: boolean
+  can_upload_revision: boolean
+  can_business_respond: boolean
   can_upload_version: boolean
   can_upload_attachment: boolean
   can_view_internal_note: boolean
   can_delete: boolean
+  last_reviewer_name: string
 }
 export interface WorkflowState {
   contract: Contract
   open_review: LegalReview | null
   reviews: LegalReview[]
-  approvals: ContractApproval[]
+  responses: BusinessResponse[]
   versions: ContractVersionRow[]
   permissions: WorkflowPermissions
 }
@@ -156,8 +156,9 @@ export interface WorkflowSummary {
   workflow: Record<string, number>
   my_reviewing: number
   my_documents: number
-  pending_approval: number
+  waiting_business: number
   pool_size: number
+  rereview_size: number
 }
 export interface AuditLogRow {
   id: number
@@ -407,6 +408,7 @@ export interface SystemStatus {
   }
 }
 export interface Statistics {
+  role?: Role
   total_contracts: number
   completed: number
   in_progress: number
@@ -418,7 +420,18 @@ export interface Statistics {
   contract_types: Record<string, number>
   risk_levels: Record<string, number>
   top_risks: Record<string, number>
-  trend: { date: string; count: number }[]
+  workflow: Record<string, number>
+  pending_legal: number
+  waiting_business: number
+  pending_rereview: number
+  in_legal_review: number
+  passed: number
+  rejected: number
+  today_uploaded: number
+  today_reviewed: number
+  my_reviews: number
+  my_reviewing: number
+  trend: { date: string; count: number; created: number }[]
 }
 export interface Evaluation {
   id: number
@@ -464,4 +477,83 @@ export interface StandardClause {
   required: boolean
   risk_level_if_missing: Level
   enabled: boolean
+}
+
+
+export interface RiskSuggestionLibraryRow {
+  id?: number
+  risk_type: string
+  applicable_contract_types: string[]
+  party_role: string
+  condition_text: string
+  name: string
+  description: string
+  recommended_action: string
+  template_text: string
+  alternatives: { label: string; text: string }[]
+  is_mandatory: boolean
+  standard_clause_id: number | null
+  standard_clause_name?: string
+  standard_clause_text?: string
+  priority: number
+  enabled: boolean
+}
+
+export type SuggestionStatus =
+  | 'PROPOSED'
+  | 'ADOPTED'
+  | 'EDITED'
+  | 'ALTERNATIVE'
+  | 'REJECTED'
+  | 'PUBLISHED'
+
+export interface ContractRiskSuggestion {
+  id: number
+  contract_id: number
+  review_version: number
+  risk_finding_id: number | null
+  risk_type: string
+  risk_name: string
+  risk_level: Level
+  clause_number: string
+  source: 'ENTERPRISE' | 'AI_ONLY'
+  source_label: string
+  status: SuggestionStatus
+  status_label: string
+  final_text: string
+  alternatives: { label: string; text: string; library_id?: number }[]
+  published_at: string | null
+  reviewer_id: number | null
+  reviewer_name: string
+  library_id?: number | null
+  matched_library_ids?: number[]
+  enterprise_text?: string
+  standard_clause_id?: number | null
+  standard_text?: string
+  ai_text?: string
+  reviewer_note?: string
+  reject_reason?: string
+  generated_by?: string
+}
+
+export interface SuggestionOptions {
+  risk_types: { code: string; name: string }[]
+  contract_types: string[]
+  party_roles: { code: string; label: string }[]
+  actions: { code: string; label: string }[]
+  standard_clauses: { id: number; code: string; name: string }[]
+}
+
+
+export interface NotificationRow {
+  id: number
+  type: string
+  type_label: string
+  title: string
+  body: string
+  contract_id: number | null
+  actor_name: string
+  read: boolean
+  read_at: string | null
+  created_at: string
 }

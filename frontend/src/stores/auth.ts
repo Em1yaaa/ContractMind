@@ -10,7 +10,6 @@ export const useAuthStore = defineStore('auth', () => {
   const isAdmin = computed(() => role.value === 'ADMIN')
   const isBusiness = computed(() => role.value === 'BUSINESS')
   const isReviewer = computed(() => role.value === 'REVIEWER')
-  const isApprover = computed(() => role.value === 'APPROVER')
   function can(...roles: Role[]) {
     return Boolean(role.value) && roles.includes(role.value as Role)
   }
@@ -40,5 +39,5 @@ export const useAuthStore = defineStore('auth', () => {
       clear()
     }
   }
-  return { token, user, role, isAdmin, isBusiness, isReviewer, isApprover, can, login, loadUser, logout, clear }
+  return { token, user, role, isAdmin, isBusiness, isReviewer, can, login, loadUser, logout, clear }
 })

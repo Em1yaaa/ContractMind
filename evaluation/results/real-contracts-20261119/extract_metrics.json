@@ -1,0 +1,44 @@
+{
+ "per_category": {
+  "Uncapped Liability": {
+   "tp": 7,
+   "fp": 1,
+   "fn": 3,
+   "precision": 0.875,
+   "recall": 0.7,
+   "f1": 0.7778
+  },
+  "Cap On Liability": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.8889,
+   "f1": 0.9412
+  },
+  "Termination For Convenience": {
+   "tp": 11,
+   "fp": 2,
+   "fn": 0,
+   "precision": 0.8462,
+   "recall": 1.0,
+   "f1": 0.9167
+  },
+  "Ip Ownership Assignment": {
+   "tp": 8,
+   "fp": 12,
+   "fn": 13,
+   "precision": 0.4,
+   "recall": 0.381,
+   "f1": 0.3902
+  }
+ },
+ "micro": {
+  "tp": 42,
+  "fp": 15,
+  "fn": 18,
+  "precision": 0.7368,
+  "recall": 0.7,
+  "f1": 0.7179
+ }
+}

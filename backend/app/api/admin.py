@@ -7,7 +7,7 @@ from app.api.dependencies import DB, AdminUser
 from app.core.errors import AppError
 from app.core.security import hasher
 from app.core.workflow import ROLE_LABELS, ROLES
-from app.models import AuditLog, Contract, User
+from app.models import AuditLog, Contract, ContractBusinessResponse, ContractReview, User
 from app.repositories.contracts import serialize
 from app.schemas.workflow import PasswordReset, UserCreate, UserUpdate
 from app.services.audit import record_audit
@@ -147,6 +147,39 @@ def reset_password(
         # Returned exactly once so the administrator can hand it over securely.
         "password": password,
     }
+
+
+@router.delete("/users/{user_id}")
+def delete_user(user_id: int, request: Request, db: DB, user: AdminUser):
+    target = db.get(User, user_id)
+    if not target:
+        raise AppError("NOT_FOUND", "用户不存在", 404)
+    if target.id == user.id:
+        raise AppError("SELF_DELETE", "不能删除当前登录账号", 409)
+    if target.role == "ADMIN" and active_admin_count(db, target.id) == 0:
+        raise AppError("LAST_ADMIN", "必须保留至少一名启用的管理员", 409)
+    if db.scalar(select(func.count(Contract.id)).where(Contract.owner_id == target.id)):
+        raise AppError("USER_HAS_CONTRACTS", "该账号名下有合同记录，请先停用账号以保留历史", 409)
+    if db.scalar(
+        select(func.count(ContractReview.id)).where(ContractReview.reviewer_id == target.id)
+    ) or db.scalar(
+        select(func.count(ContractBusinessResponse.id)).where(
+            ContractBusinessResponse.responded_by_id == target.id
+        )
+    ):
+        raise AppError("USER_HAS_RECORDS", "该账号存在审核或协商记录，请先停用账号以保留历史", 409)
+    record_audit(
+        db,
+        user,
+        "USER_DELETE",
+        target_type="user",
+        target_id=target.id,
+        detail={"username": target.username, "role": target.role},
+        request=request,
+    )
+    db.delete(target)
+    db.commit()
+    return {"ok": True}
 
 
 @router.get("/audit-logs")

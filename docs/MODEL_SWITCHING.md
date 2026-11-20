@@ -12,9 +12,10 @@
 
 ```dotenv
 LLM_PROVIDER=local
-LOCAL_LLM_BASE_URL=https://local-llm.example/v1
+LOCAL_LLM_BASE_URL=https://your-llm-gateway.example/v1
 LOCAL_LLM_MODEL=Qwen3.8-27B-NVFP4
 LOCAL_LLM_API_KEY=在服务器私有环境文件中填写密钥
+LOCAL_LLM_TEMPERATURE=0.6
 LOCAL_LLM_SUPPORTS_THINKING=true
 LOCAL_LLM_CONTEXT_LENGTH=262144
 LOCAL_LLM_SUPPORTS_VISION=true
@@ -27,6 +28,8 @@ LOCAL_LLM_SUPPORTS_VISION=true
 ## 参数与错误处理
 
 云端 Qwen 保持既有 Thinking 策略。开启本地推理能力时，通过 vLLM `chat_template_kwargs.enable_thinking` 控制推理，以 `max_tokens` 传递包含推理和最终答案的总输出预算。vLLM 不使用云端专有的 `thinking_budget` 参数，不能声称本地推理过程有相同的独立预算硬限制。分类、要素和条款比对等任务按原任务策略关闭推理；风险分析和问答保留推理。
+
+自托管 vLLM 的 `generation_config.json` 默认 `temperature=1.0`，客户端不传温度时会沿用该高值。本地 Provider 使用独立的 `LOCAL_LLM_TEMPERATURE=0.6`，避免思考段发散；云端 Provider 继续使用全局 `LLM_TEMPERATURE`。服务端支持 `off/none`、`low/minimal`、`medium`、`high/xhigh/max` 四档思考行为，本系统只使用“开/关”两态，默认档位为 `medium`。
 
 响应只读取 `message.content` 作为最终结果，继续经过 Pydantic 验证。`reasoning` / `reasoning_content` 不作为证据或答案，也不写入日志。只返回推理、最终答案为空或输出截断时显式报错，不伪造成功。模型检查失败时前端保留旧选择，可重试。Mock 降级继续遵守原来的显式配置和提示。
 

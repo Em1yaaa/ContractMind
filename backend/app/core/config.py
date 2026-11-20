@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     local_llm_base_url: str = "http://127.0.0.1:8001/v1"
     local_llm_api_key: str = ""
     local_llm_model: str = ""
+    local_llm_temperature: float = Field(0.6, ge=0, le=2)
     local_llm_supports_thinking: bool = False
     local_llm_supports_json: bool = False
     local_llm_risk_enable_thinking: bool = False
@@ -58,6 +59,7 @@ class Settings(BaseSettings):
     llm_risk_max_tokens: int = Field(2200, ge=256)
     llm_comparison_max_tokens: int = Field(900, ge=256)
     llm_summary_max_tokens: int = Field(1400, ge=256)
+    llm_suggestion_max_tokens: int = Field(2000, ge=256)
     llm_chat_max_tokens: int = Field(1800, ge=256)
     llm_visual_max_tokens: int = Field(800, ge=256)
     llm_classification_enable_thinking: bool = False
@@ -150,6 +152,7 @@ class Settings(BaseSettings):
             "element_extraction": self.llm_element_max_tokens,
             "risk_analysis": self.llm_risk_max_tokens,
             "risk_recheck": self.llm_risk_max_tokens,
+            "risk_suggestion": self.llm_suggestion_max_tokens,
             "clause_comparison": self.llm_comparison_max_tokens,
             "missing_clause": self.llm_comparison_max_tokens,
             "review_summary": self.llm_summary_max_tokens,

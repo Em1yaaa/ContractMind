@@ -14,6 +14,8 @@
 - Qwen / Local / Mock 统一 Provider，结构化输出校验、有限重试、明确降级、Prompt 版本与调用记录。
 - JWT 登录、管理员/审核员权限、历史审核版本、持久化任务进度、上下文对话、可复制修订建议、反馈 JSON/JSONL 导出。
 - 完整 Vue 页面、真实 Dashboard 数据、系统连接测试、合成评测入口、Windows 脚本和可选 Docker。
+- 企业协同：ADMIN / BUSINESS / REVIEWER 三角色，共享法务审核池、领取与并发控制、多轮独立审核、业务版本 V1/V2…、法务修订稿与业务协商、仅法务可见的内部备注、用户与角色管理、操作日志。[协同流程与迁移说明](docs/COLLABORATION_WORKFLOW.md)
+- 风险处理建议库：管理员维护风险类型 / 合同类型 / 我方身份下的处理说明、推荐修改方式、建议文本、备选方案、必须修改或允许协商、关联标准条款；AI 审核时自动匹配并由模型结合原文调整，审核员采纳 / 编辑 / 选择备选 / 拒绝并发布，业务只看到正式发布的修改意见。[建议库说明](docs/RISK_SUGGESTIONS.md)
 
 已实际验证 Windows 上的 SQLite 全链路、独立 MySQL 8.0.26 迁移与审核、RapidOCR、93 项 pytest、5 项浏览器端到端测试以及 TypeScript / Vite 构建。当前项目已连接 Qwen 兼容接口；自动回归固定使用 Mock，不产生真实模型费用。本地推理服务、PaddleOCR 和视觉大模型仍需在对应部署环境验证。详见 [完成报告](docs/COMPLETION_REPORT.md)。
 
@@ -128,8 +130,30 @@ powershell -ExecutionPolicy Bypass -File scripts/build-server-package.ps1 `
 
 输出为 `dist-deploy/ContractMind-Server.zip`。服务器解压、配置、数据库导入、防火墙、启动和健康检查的顺序见 [SERVER_DEPLOYMENT.md](SERVER_DEPLOYMENT.md)。
 
-## 三种模型模式
+## 企业协同审核流程
 
+三类账号（登录后按角色显示菜单，权限全部在后端校验）：
+
+| 角色 | 主要入口 | 能做什么 |
+|---|---|---|
+| ADMIN 超级管理员 | 用户与角色、操作日志、全公司合同 | 账号/角色/密码管理、规则与标准维护、异常处理 |
+| BUSINESS 业务经办人 | 合同智能审核、我的合同 | 登记合同信息并上传；查看进度与法务意见；与对方协商后上传新版本或反馈协商结果 |
+| REVIEWER 法务审核员 | 共享审核池、合同管理 | 领取合同、查看 AI 结果、上传法务修订稿、提交审核结论、复审 |
+
+流程：经办人提交合同与业务信息（只上传，不触发模型分析）→ 进入共享审核池 → 法务领取时系统自动执行 AI 预审 → 法务审核（通过即结束流程；需要修改可上传法务修订稿并退回业务）→ 业务与对方协商（协商一致 / 上传对方版本 / 仍需修改）→ 法务复审（领取时对最新版本重新预审）→ 审核通过后进入签署、用印。法务结论即流程终点，不存在额外审批环节。详细规则、API 与数据库迁移见 [docs/COLLABORATION_WORKFLOW.md](docs/COLLABORATION_WORKFLOW.md)。
+
+界面按角色收敛：算力大屏、系统设置、系统运行状态、用户与角色、操作日志仅管理员可见；业务经办人仅保留提交合同、合同管理、AI 助手等与经办相关的入口；`/overview` 三角色统一为业务工作台（同一版式，按角色显示法务审核总览 / 我的合同总览 / 合同运营总览）；法务与经办人的数据大屏位于 `/board`，通过顶部「业务大屏 / 业务工作台」切换（管理员对应「算力大屏 / 业务工作台」）。左侧栏底部对全部角色展示当前模型与「企业合同智能审核引擎」标识。
+
+账号创建：管理员在「用户与角色」新建，或 `python -m app.scripts.create_user`（密码随机、只显示一次）；代码中不存在统一初始密码。
+
+## 规则与条款库、通知与账号管理
+
+- **规则与条款库**：左侧单一入口，页面内以标签切换「风险规则库 / 标准条款库 / 风险处理建议库」；旧地址 `/risk-rules`、`/standard-clauses`、`/risk-suggestions` 自动重定向到对应标签。
+- **通知中心**：右上角铃铛（全屏大屏内也有）展示合同审核通过 / 不予签署 / 需要修改 / 需要补充材料、业务协商一致 / 上传对方版本 / 仍需修改、业务提交新版本等事件，支持未读计数、单条已读、全部已读、点击跳转合同；数据来自 `notifications` 表。
+- **用户与角色**：管理员可新建、编辑、启停、重置密码，并**删除未被业务引用的账号**（有合同、审核或协商记录时拒绝删除并提示停用，以保留历史）。
+- 模型评测页面已下线（后端 `/api/v1/evaluations` 数据接口保留，便于历史结果查询，无前端入口）。
+
+## 三种模型模式
 离线演示：
 
 ```dotenv
@@ -193,7 +217,7 @@ pytest 使用独立临时数据库，并阻断真实模型 HTTP；不会删除�
 
 ## API 与开发文档
 
-Swagger `/docs`，ReDoc `/redoc`，健康接口 `/api/v1/health`。接口基址固定 `/api/v1`。Swagger 登录接口返回 Token，可复制到右上角 Authorize（仅 Token，不重复加 Bearer）。[API](docs/API.md) · [数据库](docs/DATABASE.md) · [架构](docs/ARCHITECTURE.md) · [评分](docs/RISK_SCORE.md) · [需求映射](docs/COMPETITION_REQUIREMENTS.md) · [Windows 部署](docs/DEPLOYMENT_WINDOWS.md)。
+Swagger `/docs`，ReDoc `/redoc`，健康接口 `/api/v1/health`。接口基址固定 `/api/v1`。Swagger 登录接口返回 Token，可复制到右上角 Authorize（仅 Token，不重复加 Bearer）。[API](docs/API.md) · [数据库](docs/DATABASE.md) · [架构](docs/ARCHITECTURE.md) · [评分](docs/RISK_SCORE.md) · [需求映射](docs/COMPETITION_REQUIREMENTS.md) · [Windows 部署](docs/DEPLOYMENT_WINDOWS.md) · [安全与脱敏说明](docs/SECURITY_AND_DESENSITIZATION.md)。
 
 ## 常见问题与限制
 

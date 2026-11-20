@@ -25,6 +25,7 @@ class OpenAICompatibleProvider(BaseLLMProvider):
             supports_streaming=True,
             context_length=settings.llm_context_length,
         )
+        self.temperature = settings.llm_temperature
 
     def configured(self) -> bool:
         return bool(self.model and self.base_url and (self.api_key or self.name == "local"))
@@ -65,7 +66,7 @@ class OpenAICompatibleProvider(BaseLLMProvider):
         body = {
             "model": self.model,
             "messages": messages,
-            "temperature": self.settings.llm_temperature,
+            "temperature": self.temperature,
             "stream": False,
         }
         body.update(self.generation_parameters(

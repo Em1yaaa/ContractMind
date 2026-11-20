@@ -22,8 +22,10 @@ async function submit() {
   error.value = ''
   try {
     await auth.login(form.username, form.password)
-    const target = String(route.query.redirect || '/')
-    await router.replace(target.startsWith('/') && !target.startsWith('//') ? target : '/')
+    const home = auth.isAdmin ? '/' : '/overview'
+    const requested = String(route.query.redirect || '')
+    const target = requested.startsWith('/') && !requested.startsWith('//') ? requested : home
+    await router.replace(target)
   } catch (e) {
     error.value = errorMessage(e)
   } finally {
@@ -38,11 +40,9 @@ async function submit() {
         <span class="brand-symbol"><ShieldCheck :size="27" /></span>
         <span>
           <strong>ContractMind</strong>
-          <small>SMART CONTRACT REVIEW</small>
         </span>
       </div>
       <div class="login-story-main">
-        <span class="eyebrow light">ENTERPRISE LEGAL INTELLIGENCE</span>
         <h1>
           让每一次签署，
           <br />
@@ -91,7 +91,6 @@ async function submit() {
     </section>
     <section class="login-form-area">
       <div class="login-form-box">
-        <span class="eyebrow">WELCOME TO YOUR WORKSPACE</span>
         <h2>登录工作台</h2>
         <p class="muted">继续你的合同审核工作</p>
         <el-alert v-if="error" :title="error" type="error" show-icon :closable="false" class="mb-24" />

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Plus, Search, Trash2, ArrowUpRight } from 'lucide-vue-next'
@@ -21,7 +21,7 @@ const contracts = ref<Contract[]>([]),
   type = ref(''),
   workflow = ref(String(route.query.workflow || ''))
 const heading = computed(() =>
-  auth.isBusiness ? '我的合同' : auth.isApprover ? '审批范围内的合同' : '全公司合同',
+  auth.isBusiness ? '我的合同' : '全公司合同',
 )
 const canUpload = computed(() => auth.can('BUSINESS', 'ADMIN'))
 const canDelete = computed(() => auth.can('ADMIN', 'BUSINESS'))
@@ -60,8 +60,8 @@ async function remove(row: Contract) {
 }
 function canRemove(row: Contract) {
   if (!canDelete.value) return false
-  if (auth.isAdmin) return row.workflow_status !== 'APPROVED'
-  return row.owner_id === auth.user?.id && row.workflow_status !== 'APPROVED'
+  if (auth.isAdmin) return row.workflow_status !== 'PASSED'
+  return row.owner_id === auth.user?.id && row.workflow_status !== 'PASSED'
 }
 watch(
   () => route.query.q,
@@ -76,16 +76,14 @@ onMounted(load)
   <div>
     <div class="page-heading">
       <div>
-        <span class="eyebrow">CONTRACT LIBRARY</span>
         <h1>{{ heading }}</h1>
         <p v-if="auth.isBusiness">你提交的合同、审核进度与修改反馈。</p>
         <p v-else-if="auth.isReviewer">全公司共享审核池与历史审核记录。</p>
-        <p v-else-if="auth.isApprover">已完成法务审核、进入审批环节的合同。</p>
         <p v-else>统一管理合同原件、审核结果、版本与协同记录。</p>
       </div>
       <el-button v-if="canUpload" type="primary" size="large" @click="router.push('/review')">
         <Plus :size="18" />
-        上传新合同
+        提交合同
       </el-button>
     </div>
     <section class="panel">
@@ -131,7 +129,7 @@ onMounted(load)
         :error="error"
         :empty="!contracts.length"
         title="没有找到合同"
-        description="调整搜索条件，或上传新合同开始审核。"
+        description="调整搜索条件，或提交合同开始法务审核。"
         @retry="load"
       >
         <el-table :data="contracts">

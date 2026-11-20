@@ -18,7 +18,9 @@ from app.api import (
     dashboard,
     demo,
     libraries,
+    notifications,
     relationships,
+    suggestions,
     system,
     workflow,
 )
@@ -147,6 +149,8 @@ for router in (
     auth.router,
     contracts.router,
     workflow.router,
+    suggestions.router,
+    notifications.router,
     admin.router,
     libraries.router,
     chats.router,

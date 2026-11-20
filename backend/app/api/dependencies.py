@@ -7,7 +7,7 @@ from app.core.config import Settings, get_settings
 from app.core.database import get_db
 from app.core.errors import AppError
 from app.core.security import current_user, require_admin, require_roles
-from app.core.workflow import ROLE_ADMIN, ROLE_APPROVER, ROLE_BUSINESS, ROLE_REVIEWER
+from app.core.workflow import ROLE_ADMIN, ROLE_BUSINESS, ROLE_REVIEWER
 from app.llm.factory import LLMFactory
 from app.models import User
 
@@ -16,8 +16,6 @@ CurrentUser = Annotated[User, Depends(current_user)]
 AdminUser = Annotated[User, Depends(require_admin)]
 BusinessUser = Annotated[User, Depends(require_roles(ROLE_BUSINESS, ROLE_ADMIN))]
 ReviewerUser = Annotated[User, Depends(require_roles(ROLE_REVIEWER, ROLE_ADMIN))]
-ApproverUser = Annotated[User, Depends(require_roles(ROLE_APPROVER, ROLE_ADMIN))]
-StaffUser = Annotated[User, Depends(require_roles(ROLE_REVIEWER, ROLE_APPROVER, ROLE_ADMIN))]
 
 
 def selected_model_settings(

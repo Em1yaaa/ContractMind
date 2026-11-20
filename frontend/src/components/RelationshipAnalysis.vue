@@ -212,7 +212,6 @@ function template() {
 <template>
   <section class="relationship-analysis" aria-label="企业关系与跨条款分析">
     <header class="relationship-intro">
-      <span class="relation-eyebrow">CONNECTED REVIEW</span>
       <h2>从单条风险，到关联证据</h2>
       <p>先核对主体，再联审条款。关联线索独立展示，不改变当前风险评分。</p>
     </header>

@@ -6,6 +6,7 @@ from starlette.datastructures import Headers
 from app.api.dependencies import DB, BusinessUser, CurrentUser
 from app.core.config import ROOT
 from app.core.errors import AppError
+from app.core.workflow import WF_PENDING_LEGAL
 from app.models import ContractVersion
 from app.repositories.contracts import serialize  # noqa: F401  (kept for compatibility)
 from app.services.upload import save_upload
@@ -50,6 +51,7 @@ async def demo_upload(filename: str, db: DB, user: BusinessUser):
     )
     try:
         contract = await save_upload(file, db, user)
+        contract.workflow_status = WF_PENDING_LEGAL
         db.add(
             ContractVersion(
                 contract_id=contract.id,
@@ -61,6 +63,7 @@ async def demo_upload(filename: str, db: DB, user: BusinessUser):
                 sha256=contract.sha256,
                 uploaded_by_id=user.id,
                 change_note="示例合同",
+                origin="BUSINESS",
                 is_current=True,
             )
         )

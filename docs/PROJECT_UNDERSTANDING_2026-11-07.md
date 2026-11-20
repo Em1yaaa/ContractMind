@@ -124,7 +124,7 @@ storage/  contracts|pages|crops|reports|relationships|temp（UUID 存储，不�
 |---|---|
 | 端口 | `APP_PORT=8001`、`FRONTEND_PORT=5174`（本机开发口 8000/5173 为另一套） |
 | 数据库 | MySQL 8 `smart_contract_review`（`scr` 账号，密码在 `.env`；SQLite 为显式开发选项，**不会**在 MySQL 失败时静默切库） |
-| 默认模型 | `LLM_PROVIDER=local` → `https://local-llm.example/v1`，`Qwen3.8-27B-NVFP4`（自托管，公网 HTTPS + Bearer，非离线） |
+| 默认模型 | `LLM_PROVIDER=local` → `https://<SELF_HOSTED_LLM_HOST>/v1`，`Qwen3.8-27B-NVFP4`（自托管，公网 HTTPS + Bearer，非离线） |
 | 备选模型 | `qwen` → dashscope 兼容模式，`qwen3.8-max-0902` |
 | 降级 | `LLM_ALLOW_MOCK_FALLBACK=false` |
 | 视觉 | `VISION_PROVIDER=none`（OpenCV 候选照常工作，VLM 关闭） |
@@ -133,7 +133,7 @@ storage/  contracts|pages|crops|reports|relationships|temp（UUID 存储，不�
 | 企业查询 | `QCC_API_KEY`（企查查 MCP；额度有限，用户明确要求少调） |
 | 上下文 | `LLM_CONTEXT_LENGTH=32768`，Local 侧 `LOCAL_LLM_CONTEXT_LENGTH=262144`，超时 180s，重试 0 |
 
-账号：演示管理员为 `admin`（口令见 `.env`；数据库只存 Argon2 哈希）；另可按需配置审核员账号（口令见本地环境文件）。对外材料若需账号请向用户索取，不写进文档。
+账号：演示管理员为 `admin`（口令见 `.env`；数据库只存 Argon2 哈希）；另可按需配置审核员账号（口令见本地环境文件）。对外材料若需账号请向项目维护者索取，不写进文档。
 
 ---
 

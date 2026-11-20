@@ -13,6 +13,9 @@ class LocalLLMProvider(OpenAICompatibleProvider):
             vision or settings.local_llm_supports_vision or settings.llm_supports_vision,
         )
         self.capabilities.supports_thinking = settings.local_llm_supports_thinking
+        # 自托管 vLLM 的 generation_config 默认 temperature=1.0；按服务方建议使用
+        # 0.6–0.7，避免思考段发散。云端 Provider 继续使用 LLM_TEMPERATURE。
+        self.temperature = settings.local_llm_temperature
         # JSON-in-text is still schema-validated by LLMService. Constrained
         # generation must be explicitly enabled for this server's capabilities.
         self.capabilities.supports_json = settings.local_llm_supports_json

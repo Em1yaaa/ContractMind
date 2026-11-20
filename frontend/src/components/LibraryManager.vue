@@ -170,7 +170,6 @@ onMounted(load)
   <div>
     <div class="page-heading">
       <div>
-        <span class="eyebrow">{{ isRule ? 'ENTERPRISE RISK POLICIES' : 'STANDARD CLAUSE LIBRARY' }}</span>
         <h1>{{ isRule ? '风险规则库' : '标准条款库' }}</h1>
         <p>
           {{

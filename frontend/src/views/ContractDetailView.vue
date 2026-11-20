@@ -5,8 +5,17 @@ import { ArrowLeft, Download, RefreshCw, ShieldCheck, ArrowRight, FileCheck2, In
 import { ElMessage } from 'element-plus'
 import type { EChartsOption } from 'echarts'
 import { api, download, errorMessage } from '../api/client'
-import type { ContractDetail, ContractElement, FocusTarget, ReviewTask, Risk, VisualFinding } from '../types'
+import type {
+  ContractDetail,
+  ContractElement,
+  ContractRiskSuggestion,
+  FocusTarget,
+  ReviewTask,
+  Risk,
+  VisualFinding,
+} from '../types'
 import { contractTypes, dateTime } from '../utils/format'
+import { useAuthStore } from '../stores/auth'
 import StatePanel from '../components/StatePanel.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import RiskPanel from '../components/RiskPanel.vue'
@@ -27,6 +36,7 @@ function locateRelationship(target: FocusTarget) {
 }
 const route = useRoute(),
   router = useRouter(),
+  auth = useAuthStore(),
   id = Number(route.params.id),
   detail = ref<ContractDetail>(),
   loading = ref(true),
@@ -37,6 +47,7 @@ const route = useRoute(),
   reviewing = ref(false),
   exporting = ref(false),
   history = ref<ReviewTask[]>([]),
+  suggestions = ref<ContractRiskSuggestion[]>([]),
   version = ref<number | undefined>(
     Number.isSafeInteger(Number(route.query.version)) && Number(route.query.version) > 0
       ? Number(route.query.version)
@@ -85,6 +96,7 @@ async function load(silent = false) {
       await api.get<ContractDetail>(`/contracts/${id}`, { params: { version: version.value } })
     ).data
     history.value = (await api.get<ReviewTask[]>(`/contracts/${id}/reviews`)).data
+    await loadSuggestions()
     if (active.value) {
       clearTimeout(timeout)
       timeout = setTimeout(() => load(true), 1200)
@@ -93,6 +105,15 @@ async function load(silent = false) {
     error.value = errorMessage(e)
   } finally {
     loading.value = false
+  }
+}
+async function loadSuggestions() {
+  try {
+    suggestions.value = (
+      await api.get<ContractRiskSuggestion[]>(`/contracts/${id}/risk-suggestions`)
+    ).data
+  } catch {
+    suggestions.value = []
   }
 }
 function locateRisk(risk: Risk) {
@@ -227,9 +248,14 @@ onBeforeUnmount(() => {
                 :label="`v${task.review_version} · ${task.provider}`"
               />
             </el-select>
-            <el-button :disabled="!!active" :loading="reviewing" @click="review">
+            <el-button
+              v-if="auth.can('ADMIN', 'REVIEWER')"
+              :disabled="!!active"
+              :loading="reviewing"
+              @click="review"
+            >
               <RefreshCw :size="15" />
-              {{ detail.review_version ? '重新审核' : '开始审核' }}
+              {{ detail.review_version ? '重新 AI 预审' : '执行 AI 预审' }}
             </el-button>
             <el-dropdown @command="exportReport">
               <el-button type="primary" :loading="exporting" :disabled="!detail.task">
@@ -244,6 +270,9 @@ onBeforeUnmount(() => {
               </template>
             </el-dropdown>
           </div>
+        </div>
+        <div v-if="!detail.task && auth.isBusiness" class="surface-note">
+          合同已提交。法务领取后会执行 AI 预审并给出审核意见，请留意流程状态。
         </div>
         <div v-if="detail.warnings.length" class="review-warning">
           <button @click="showWarnings = !showWarnings">
@@ -299,7 +328,6 @@ onBeforeUnmount(() => {
                     </div>
                   </div>
                   <div>
-                    <span class="eyebrow">REVIEW ASSESSMENT</span>
                     <h3 :class="{ danger: detail.risk_score > 60 }">
                       {{
                         detail.status === 'COMPLETED'
@@ -420,7 +448,16 @@ onBeforeUnmount(() => {
                 :elements="detail.elements"
                 @locate="locateElement"
               />
-              <RiskPanel v-else-if="tab === 'risks'" :risks="detail.risks" @locate="locateRisk" @ask="ask" />
+              <RiskPanel
+                v-else-if="tab === 'risks'"
+                :risks="detail.risks"
+                :contract-id="id"
+                :suggestions="suggestions"
+                :can-review="auth.can('ADMIN', 'REVIEWER')"
+                @locate="locateRisk"
+                @ask="ask"
+                @suggestions-changed="loadSuggestions"
+              />
               <ClauseComparison
                 v-else-if="tab === 'comparisons'"
                 :comparisons="detail.clause_comparisons"

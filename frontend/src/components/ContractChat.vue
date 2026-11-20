@@ -258,7 +258,7 @@ onBeforeUnmount(() => {
       <article v-for="message in messages" :key="message.id" class="chat-message" :class="message.role">
         <div class="chat-speaker">
           {{ message.role === 'user' ? '你' : '合同助手' }}
-          <span v-if="message.provider === 'mock'" class="tag-outline">MOCK</span>
+          <span v-if="message.provider === 'mock'" class="tag-outline">Mock</span>
           <small v-if="message.review_version">v{{ message.review_version }}</small>
         </div>
         <p>{{ message.content }}</p>

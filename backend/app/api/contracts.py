@@ -8,7 +8,13 @@ from sqlalchemy import func, select
 from app.api.dependencies import DB, BusinessUser, CurrentUser, ModelSettings
 from app.core.config import get_settings
 from app.core.errors import AppError
-from app.core.workflow import ROLE_ADMIN, ROLE_BUSINESS, ROLE_REVIEWER, WF_AI_PROCESSING
+from app.core.workflow import (
+    ROLE_ADMIN,
+    ROLE_BUSINESS,
+    ROLE_REVIEWER,
+    VERSION_ORIGIN_BUSINESS,
+    WF_PENDING_LEGAL,
+)
 from app.llm.factory import LLMFactory
 from app.models import Contract, ContractPage, ContractVersion, ReviewTask, RiskFinding, VisualFinding
 from app.report.service import ReportService
@@ -37,6 +43,7 @@ def apply_business_metadata(
     amount: str,
     contract_type: str,
     business_context: str,
+    our_party_role: str = "ANY",
 ) -> None:
     if name.strip():
         contract.name = name.strip()[:255]
@@ -45,6 +52,7 @@ def apply_business_metadata(
     if contract_type.strip():
         contract.contract_type = contract_type.strip().upper()[:40]
     contract.business_context = business_context.strip()[:4000]
+    contract.our_party_role = (our_party_role or "ANY").strip().upper()[:20] or "ANY"
     db.add(
         ContractVersion(
             contract_id=contract.id,
@@ -56,6 +64,7 @@ def apply_business_metadata(
             sha256=contract.sha256,
             uploaded_by_id=contract.owner_id,
             change_note="首次上传",
+            origin=VERSION_ORIGIN_BUSINESS,
             is_current=True,
         )
     )
@@ -74,7 +83,6 @@ async def upload(
     request: Request,
     db: DB,
     user: BusinessUser,
-    config: ModelSettings,
     file: UploadFile | None = File(None),
     files: list[UploadFile] | None = File(None),
     name: str = Form(""),
@@ -82,7 +90,7 @@ async def upload(
     amount: str = Form(""),
     contract_type: str = Form(""),
     business_context: str = Form(""),
-    auto_review: bool | None = Form(None),
+    our_party_role: str = Form("ANY"),
 ):
     batch = files or []
     uploads = ([file] if file else []) + batch
@@ -104,21 +112,19 @@ async def upload(
             amount=amount,
             contract_type=contract_type,
             business_context=business_context,
+            our_party_role=our_party_role,
         )
-        contract.workflow_status = WF_AI_PROCESSING
+        # Submitting a contract only files it: the AI pre-review is started by
+        # the legal reviewer when the contract is claimed from the shared pool.
+        contract.workflow_status = WF_PENDING_LEGAL
         db.commit()
-        # Business submissions enter the AI pre-review automatically; the flag
-        # only exists so maintenance accounts can stage a file without a run.
-        should_review = auto_review if auto_review is not None else user.role == ROLE_BUSINESS
-        if should_review:
-            start_pipeline(request, db, contract, config)
         record_audit(
             db,
             user,
             "CONTRACT_UPLOAD",
             target_type="contract",
             target_id=contract.id,
-            detail={"name": contract.name, "auto_review": should_review},
+            detail={"name": contract.name},
             request=request,
         )
         db.commit()
@@ -206,8 +212,8 @@ def remove_contract(contract_id: int, request: Request, db: DB, user: CurrentUse
         raise AppError("FORBIDDEN", "当前角色不能删除合同", 403)
     if user.role == ROLE_BUSINESS and contract.owner_id != user.id:
         raise AppError("CONTRACT_NOT_FOUND", "合同不存在或无权访问", 404)
-    if contract.workflow_status == "APPROVED":
-        raise AppError("CONTRACT_APPROVED", "已批准的合同不能删除，请联系管理员", 409)
+    if contract.workflow_status == "PASSED":
+        raise AppError("CONTRACT_PASSED", "审核已通过的合同不能删除，请联系管理员", 409)
     if db.scalar(
         select(ReviewTask.id).where(
             ReviewTask.contract_id == contract_id, ReviewTask.status.in_(["PENDING", "RUNNING"])
@@ -253,8 +259,9 @@ def start_review(
     user: CurrentUser,
     config: ModelSettings,
 ):
-    if user.role not in (ROLE_ADMIN, ROLE_BUSINESS, ROLE_REVIEWER):
-        raise AppError("FORBIDDEN", "当前角色不能发起 AI 审核", 403)
+    # AI analysis is a legal-review action; requesters only submit documents.
+    if user.role not in (ROLE_ADMIN, ROLE_REVIEWER):
+        raise AppError("FORBIDDEN", "只有法务审核员可以发起 AI 预审", 403)
     contract = get_contract(db, contract_id, user)
     if (
         db.scalar(
@@ -277,6 +284,7 @@ def review_status(contract_id: int, db: DB, user: CurrentUser):
     )
     return {
         "contract_status": contract.status,
+        "workflow_status": contract.workflow_status,
         "warnings": contract.warnings,
         "task": serialize(task) if task else None,
     }

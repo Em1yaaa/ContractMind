@@ -43,7 +43,6 @@ onMounted(load)
   <div>
     <div class="page-heading">
       <div>
-        <span class="eyebrow">HUMAN FEEDBACK / CONTINUOUS IMPROVEMENT</span>
         <h1>审核反馈数据</h1>
         <p>沉淀真实人工标注，关联风险、模型与 Prompt 版本，为后续优化提供依据。</p>
       </div>

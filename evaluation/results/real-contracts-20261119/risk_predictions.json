@@ -1,0 +1,204 @@
+{
+ "MorganStanleyDirectLendingFund_20191119_10-12GA_EX-10.5_11898508_EX-10.5_Trademark License Agreement": {
+  "title": "MorganStanleyDirectLendingFund_20191119_10-12GA_EX-10.5_11898508_EX-10.5_Trademark License Agreement",
+  "gold": [
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_all": [
+   "ASYMMETRIC_LIABILITY",
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_target": [
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "risk_count": 3,
+  "elapsed": 49.24
+ },
+ "PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement": {
+  "title": "PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement",
+  "gold": [
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_all": [
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_target": [
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "risk_count": 3,
+  "elapsed": 49.8
+ },
+ "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT": {
+  "title": "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT",
+  "gold": [
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_all": [
+   "ASYMMETRIC_LIABILITY",
+   "OVERBROAD_IP_OWNERSHIP"
+  ],
+  "predicted_target": [
+   "OVERBROAD_IP_OWNERSHIP"
+  ],
+  "risk_count": 2,
+  "elapsed": 49.52
+ },
+ "TUNIUCORP_03_06_2014-EX-10-COOPERATION AGREEMENT": {
+  "title": "TUNIUCORP_03_06_2014-EX-10-COOPERATION AGREEMENT",
+  "gold": [
+   "UNILATERAL_TERMINATION"
+  ],
+  "predicted_all": [
+   "ASYMMETRIC_LIABILITY",
+   "OVERBROAD_CONFIDENTIALITY",
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNILATERAL_MODIFICATION",
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_target": [
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "risk_count": 8,
+  "elapsed": 62.83
+ },
+ "KUBIENT,INC_07_02_2020-EX-10.14-MASTER SERVICES AGREEMENT_Part1": {
+  "title": "KUBIENT,INC_07_02_2020-EX-10.14-MASTER SERVICES AGREEMENT_Part1",
+  "gold": [
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_all": [
+   "LONG_PAYMENT_TERM",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_target": [
+   "UNLIMITED_LIABILITY"
+  ],
+  "risk_count": 2,
+  "elapsed": 47.0
+ },
+ "ADIANUTRITION,INC_04_01_2005-EX-10.D2-RESELLER AGREEMENT": {
+  "title": "ADIANUTRITION,INC_04_01_2005-EX-10.D2-RESELLER AGREEMENT",
+  "gold": [
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_all": [
+   "ASYMMETRIC_LIABILITY",
+   "OVERBROAD_CONFIDENTIALITY",
+   "UNILATERAL_MODIFICATION",
+   "UNILATERAL_TERMINATION"
+  ],
+  "predicted_target": [
+   "UNILATERAL_TERMINATION"
+  ],
+  "risk_count": 5,
+  "elapsed": 62.57
+ },
+ "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT": {
+  "title": "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
+  "gold": [
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNILATERAL_TERMINATION"
+  ],
+  "predicted_all": [],
+  "predicted_target": [],
+  "risk_count": 0,
+  "elapsed": 43.51
+ },
+ "ReedsInc_20191113_10-Q_EX-10.4_11888303_EX-10.4_Development Agreement": {
+  "title": "ReedsInc_20191113_10-Q_EX-10.4_11888303_EX-10.4_Development Agreement",
+  "gold": [
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_all": [
+   "OVERBROAD_IP_OWNERSHIP"
+  ],
+  "predicted_target": [
+   "OVERBROAD_IP_OWNERSHIP"
+  ],
+  "risk_count": 1,
+  "elapsed": 53.54
+ },
+ "CORALGOLDRESOURCES,LTD_05_28_2020-EX-4.1-CONSULTING AGREEMENT": {
+  "title": "CORALGOLDRESOURCES,LTD_05_28_2020-EX-4.1-CONSULTING AGREEMENT",
+  "gold": [
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNILATERAL_TERMINATION"
+  ],
+  "predicted_all": [
+   "ASYMMETRIC_LIABILITY",
+   "UNILATERAL_MODIFICATION"
+  ],
+  "predicted_target": [],
+  "risk_count": 3,
+  "elapsed": 58.21
+ },
+ "EuromediaHoldingsCorp_20070215_10SB12G_EX-10.B(01)_525118_EX-10.B(01)_Content License Agreement": {
+  "title": "EuromediaHoldingsCorp_20070215_10SB12G_EX-10.B(01)_525118_EX-10.B(01)_Content License Agreement",
+  "gold": [
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_all": [
+   "ASYMMETRIC_LIABILITY",
+   "UNILATERAL_TERMINATION"
+  ],
+  "predicted_target": [
+   "UNILATERAL_TERMINATION"
+  ],
+  "risk_count": 2,
+  "elapsed": 54.53
+ },
+ "MTITECHNOLOGYCORP_11_16_2004-EX-10.102-Reseller Agreement Premier Addendum": {
+  "title": "MTITECHNOLOGYCORP_11_16_2004-EX-10.102-Reseller Agreement Premier Addendum",
+  "gold": [
+   "UNILATERAL_TERMINATION",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_all": [
+   "ASYMMETRIC_LIABILITY",
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNILATERAL_MODIFICATION",
+   "UNILATERAL_TERMINATION"
+  ],
+  "predicted_target": [
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNILATERAL_TERMINATION"
+  ],
+  "risk_count": 4,
+  "elapsed": 60.84
+ },
+ "Loop Industries, Inc. - Marketing Agreement": {
+  "title": "Loop Industries, Inc. - Marketing Agreement",
+  "gold": [
+   "OVERBROAD_IP_OWNERSHIP",
+   "UNLIMITED_LIABILITY"
+  ],
+  "predicted_all": [
+   "ASYMMETRIC_LIABILITY",
+   "UNILATERAL_TERMINATION"
+  ],
+  "predicted_target": [
+   "UNILATERAL_TERMINATION"
+  ],
+  "risk_count": 2,
+  "elapsed": 48.81
+ }
+}

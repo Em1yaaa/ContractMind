@@ -4,10 +4,7 @@
       "D:\\DveSoftWare\\nvm4w\\nodejs\\node.exe",
       "D:\\Code\\workspace\\fwwb\\ContractMind\\frontend\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "chat-citations.spec.ts",
-      "contract-chat.spec.ts",
-      "model-switching.spec.ts",
-      "relationships.spec.ts"
+      "tests/workspace.spec.ts"
     ],
     "configFile": "D:\\Code\\workspace\\fwwb\\ContractMind\\frontend\\playwright.config.ts",
     "rootDir": "D:/Code/workspace/fwwb/ContractMind/frontend/tests",
@@ -69,13 +66,13 @@
   },
   "suites": [
     {
-      "title": "chat-citations.spec.ts",
-      "file": "chat-citations.spec.ts",
+      "title": "workspace.spec.ts",
+      "file": "workspace.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "citations have descriptive names, pages and an expandable original-text preview",
+          "title": "multiple contract images use visible natural order and remain a two-page review",
           "ok": true,
           "tags": [],
           "tests": [
@@ -90,12 +87,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1821,
+                  "duration": 21002,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-06T09:55:57.978Z",
+                  "startTime": "2026-11-11T10:41:20.109Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -103,13 +100,13 @@
               "status": "expected"
             }
           ],
-          "id": "3e1861ae63e13ad82118-b46b763668d171574558",
-          "file": "chat-citations.spec.ts",
-          "line": 148,
+          "id": "b163ed09f68681248ada-b1944cab6bd98a877d64",
+          "file": "workspace.spec.ts",
+          "line": 15,
           "column": 1
         },
         {
-          "title": "standalone citation opens the exact clause in its historical review version",
+          "title": "desktop pages, real scan review, evidence linking, chat and PDF download",
           "ok": true,
           "tags": [],
           "tests": [
@@ -124,12 +121,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2435,
+                  "duration": 17869,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-06T09:56:00.210Z",
+                  "startTime": "2026-11-11T10:41:41.417Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -137,13 +134,13 @@
               "status": "expected"
             }
           ],
-          "id": "3e1861ae63e13ad82118-347ab1f757c7bdad84b5",
-          "file": "chat-citations.spec.ts",
-          "line": 169,
+          "id": "b163ed09f68681248ada-02f8133d3c3dcaaeb45d",
+          "file": "workspace.spec.ts",
+          "line": 50,
           "column": 1
         },
         {
-          "title": "embedded chat reuses the current clause data and locates without an extra detail request",
+          "title": "rule creation takes effect in a fresh review",
           "ok": true,
           "tags": [],
           "tests": [
@@ -158,12 +155,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2079,
+                  "duration": 6088,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-06T09:56:02.670Z",
+                  "startTime": "2026-11-11T10:41:59.305Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -171,14 +168,14 @@
               "status": "expected"
             }
           ],
-          "id": "3e1861ae63e13ad82118-78ae1a58ff0c993e06dc",
-          "file": "chat-citations.spec.ts",
-          "line": 181,
+          "id": "b163ed09f68681248ada-9492bd4f0f3db00d6a65",
+          "file": "workspace.spec.ts",
+          "line": 111,
           "column": 1
         },
         {
-          "title": "failed reference loading is recoverable without replacing the answer",
-          "ok": true,
+          "title": "responsive layouts have no document horizontal overflow",
+          "ok": false,
           "tags": [],
           "tests": [
             {
@@ -191,27 +188,67 @@
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1953,
-                  "errors": [],
+                  "status": "failed",
+                  "duration": 12036,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\Code\\workspace\\fwwb\\ContractMind\\frontend\\tests\\workspace.spec.ts:156:102",
+                    "location": {
+                      "file": "D:\\Code\\workspace\\fwwb\\ContractMind\\frontend\\tests\\workspace.spec.ts",
+                      "column": 102,
+                      "line": 156
+                    },
+                    "snippet": "  154 |       await expect(page.getByRole('heading', { name: '算力资源与 Token 全维度监控' })).toBeVisible()\n  155 |     }\n> 156 |     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(\n      |                                                                                                      ^\n  157 |       true,\n  158 |     )\n  159 |     if (width === 390) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Code\\workspace\\fwwb\\ContractMind\\frontend\\tests\\workspace.spec.ts",
+                        "column": 102,
+                        "line": 156
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  154 |       await expect(page.getByRole('heading', { name: '算力资源与 Token 全维度监控' })).toBeVisible()\n  155 |     }\n> 156 |     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(\n      |                                                                                                      ^\n  157 |       true,\n  158 |     )\n  159 |     if (width === 390) {\n    at D:\\Code\\workspace\\fwwb\\ContractMind\\frontend\\tests\\workspace.spec.ts:156:102"
+                    }
+                  ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-06T09:56:04.783Z",
+                  "startTime": "2026-11-11T10:42:05.415Z",
                   "annotations": [],
-                  "attachments": []
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Code\\workspace\\fwwb\\ContractMind\\frontend\\test-results\\workspace-responsive-layou-2f0b0-ocument-horizontal-overflow\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Code\\workspace\\fwwb\\ContractMind\\frontend\\test-results\\workspace-responsive-layou-2f0b0-ocument-horizontal-overflow\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Code\\workspace\\fwwb\\ContractMind\\frontend\\test-results\\workspace-responsive-layou-2f0b0-ocument-horizontal-overflow\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Code\\workspace\\fwwb\\ContractMind\\frontend\\tests\\workspace.spec.ts",
+                    "column": 102,
+                    "line": 156
+                  }
                 }
               ],
-              "status": "expected"
+              "status": "unexpected"
             }
           ],
-          "id": "3e1861ae63e13ad82118-840d4d1d2d62ce756b94",
-          "file": "chat-citations.spec.ts",
-          "line": 195,
+          "id": "b163ed09f68681248ada-91257f1afe43cc3ced7a",
+          "file": "workspace.spec.ts",
+          "line": 136,
           "column": 1
         },
         {
-          "title": "unmatched and ambiguous references are never guessed or silently navigated",
+          "title": "system status distinguishes ready OCR and CV from optional VLM",
           "ok": true,
           "tags": [],
           "tests": [
@@ -223,15 +260,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1249,
+                  "duration": 1985,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-06T09:56:06.769Z",
+                  "startTime": "2026-11-11T10:42:19.052Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -239,547 +276,13 @@
               "status": "expected"
             }
           ],
-          "id": "3e1861ae63e13ad82118-c37fbb8dac9a86a8a972",
-          "file": "chat-citations.spec.ts",
-          "line": 208,
-          "column": 1
-        },
-        {
-          "title": "reference labels remain keyboard-accessible and wrap on small screens",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1377,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:08.068Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "3e1861ae63e13ad82118-e75a9021be70e6267181",
-          "file": "chat-citations.spec.ts",
-          "line": 219,
-          "column": 1
-        },
-        {
-          "title": "missing historical version does not borrow the current version",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1051,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:09.461Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "3e1861ae63e13ad82118-862b54fd892cfd3166ca",
-          "file": "chat-citations.spec.ts",
-          "line": 235,
-          "column": 1
-        },
-        {
-          "title": "a mismatched server version is rejected instead of showing unrelated text",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1045,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:10.528Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "3e1861ae63e13ad82118-f845aceede2e92d21445",
-          "file": "chat-citations.spec.ts",
-          "line": 244,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "contract-chat.spec.ts",
-      "file": "contract-chat.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "pending question, cumulative drafts, reasons and switching contracts",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1552,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:11.601Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "95383a51e0b67b4c0cef-e8f1a0a3d063af403632",
-          "file": "contract-chat.spec.ts",
-          "line": 87,
-          "column": 1
-        },
-        {
-          "title": "failed grounded response keeps question editable and shows recoverable error",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1176,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:13.165Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "95383a51e0b67b4c0cef-6bf77ee6083917b33edd",
-          "file": "contract-chat.spec.ts",
-          "line": 110,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "model-switching.spec.ts",
-      "file": "model-switching.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "startup defaults to local, allows cloud switching, and preserves it during the same run",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1846,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:14.384Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "42c2e09f8c1d87f0335d-f7aff63b1ff34065b3f1",
-          "file": "model-switching.spec.ts",
-          "line": 81,
-          "column": 1
-        },
-        {
-          "title": "an old saved cloud selection is cleared before checking startup status",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 959,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:16.245Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "42c2e09f8c1d87f0335d-81979c12c7f649d1210d",
-          "file": "model-switching.spec.ts",
-          "line": 91,
-          "column": 1
-        },
-        {
-          "title": "restarting the server restores local in an existing tab",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2030,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:17.221Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "42c2e09f8c1d87f0335d-d506e37f62e9a718984e",
-          "file": "model-switching.spec.ts",
-          "line": 103,
-          "column": 1
-        },
-        {
-          "title": "a restart just before review submission cannot reuse the old cloud header",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2319,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:19.264Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "42c2e09f8c1d87f0335d-ee1e56db95a0599c2366",
-          "file": "model-switching.spec.ts",
-          "line": 114,
-          "column": 1
-        },
-        {
-          "title": "unreachable default local is visible and never silently switches to cloud",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 978,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:21.597Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "42c2e09f8c1d87f0335d-9225d16b459132e1eca5",
-          "file": "model-switching.spec.ts",
-          "line": 129,
-          "column": 1
-        },
-        {
-          "title": "reviewer switches profiles, persists across refresh, and sends the selected review header",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2707,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:22.589Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "42c2e09f8c1d87f0335d-777b8e85b1307cb38a05",
-          "file": "model-switching.spec.ts",
-          "line": 137,
-          "column": 1
-        },
-        {
-          "title": "failed model check keeps the previous selection and shows a recoverable error",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1485,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:25.310Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "42c2e09f8c1d87f0335d-3cf5392dc0cf3c3dd017",
-          "file": "model-switching.spec.ts",
-          "line": 157,
-          "column": 1
-        },
-        {
-          "title": "model selector remains keyboard accessible without page overflow at desktop and mobile sizes",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1460,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:26.809Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "42c2e09f8c1d87f0335d-628920283d217bd736df",
-          "file": "model-switching.spec.ts",
+          "id": "b163ed09f68681248ada-21fb2267026439d0aad0",
+          "file": "workspace.spec.ts",
           "line": 167,
           "column": 1
         },
         {
-          "title": "an unavailable saved profile recovers to the server default instead of blocking the selector",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1071,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:28.281Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "42c2e09f8c1d87f0335d-b798fa3c39135ae769cc",
-          "file": "model-switching.spec.ts",
-          "line": 184,
-          "column": 1
-        },
-        {
-          "title": "immersive dashboard exposes the switcher and another tab keeps its own selection",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 7378,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:29.367Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "42c2e09f8c1d87f0335d-5db51c8816495940afa2",
-          "file": "model-switching.spec.ts",
-          "line": 193,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "relationships.spec.ts",
-      "file": "relationships.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "lazy entry, no external lookup on open, source navigation and unchanged score",
+          "title": "review history switches versions and clearing selects the current review",
           "ok": true,
           "tags": [],
           "tests": [
@@ -791,15 +294,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2265,
+                  "duration": 5823,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-06T09:56:36.777Z",
+                  "startTime": "2026-11-11T10:42:21.332Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -807,145 +310,9 @@
               "status": "expected"
             }
           ],
-          "id": "141b65b66f0b9e98b2dd-8af289f0cccaf353d705",
-          "file": "relationships.spec.ts",
-          "line": 199,
-          "column": 1
-        },
-        {
-          "title": "explicit consent, minimal default scope, confirmed red label and no automatic extra calls",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2111,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:39.059Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "141b65b66f0b9e98b2dd-7a9d28caae44c9d8c0c6",
-          "file": "relationships.spec.ts",
-          "line": 216,
-          "column": 1
-        },
-        {
-          "title": "recoverable error without inventing graph data",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1327,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:41.192Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "141b65b66f0b9e98b2dd-de1e35fae152d7c46e14",
-          "file": "relationships.spec.ts",
-          "line": 242,
-          "column": 1
-        },
-        {
-          "title": "responsive drawer and keyboard route at desktop and small widths",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2465,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:42.533Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "141b65b66f0b9e98b2dd-a05ae4c2e28c6e3b8932",
-          "file": "relationships.spec.ts",
-          "line": 250,
-          "column": 1
-        },
-        {
-          "title": "captured real QCC response renders without another paid query",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1950,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-06T09:56:45.013Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "141b65b66f0b9e98b2dd-405d7f3c1c5184e30109",
-          "file": "relationships.spec.ts",
-          "line": 266,
+          "id": "b163ed09f68681248ada-7f5869d646067ce251f1",
+          "file": "workspace.spec.ts",
+          "line": 182,
           "column": 1
         }
       ]
@@ -953,11 +320,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-06T09:55:56.913Z",
-    "duration": 50783.255000000005,
-    "expected": 25,
+    "startTime": "2026-11-11T10:41:19.641Z",
+    "duration": 67989.336,
+    "expected": 5,
     "skipped": 0,
-    "unexpected": 0,
+    "unexpected": 1,
     "flaky": 0
   }
 }

@@ -901,7 +901,9 @@
     min-height: 100svh;
     overflow: visible;
   }
-  .compute-dashboard { width: 100%; padding-bottom: 34px; }
+  .compute-dashboard { width: 100%; padding-bottom: 34px; overflow-x: clip; }
+  /* Decorative orbits extend beyond the viewport and would add a page scrollbar on phones. */
+  .space-orbit { display: none; }
   .compute-topbar {
     position: sticky;
     top: 0;
